@@ -1,0 +1,19 @@
+{
+  "name": "hr-scan-line",
+  "version": "1.0.0",
+  "description": "Auto-fetch LegacyHR attendance and push to LINE group",
+  "private": true,
+  "scripts": {
+    "start": "node src/run.js",
+    "dry-run": "node src/run.js --dry-run",
+    "test-parse": "node src/run.js --skip-fetch",
+    "hms-sync": "node src/push-hms-employees.js",
+    "hms-sync-dry": "node src/push-hms-employees.js --dry-run"
+  },
+  "dependencies": {
+    "playwright": "^1.45.0",
+    "xlsx": "^0.18.5",
+    "dayjs": "^1.11.10",
+    "dotenv": "^16.4.5"
+  }
+}

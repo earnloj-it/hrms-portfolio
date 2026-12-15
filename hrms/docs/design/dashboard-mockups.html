@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ภาพร่าง Dashboard ACME-HRMS — 3 แบบ (ข้อมูลสมมติ)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ภาพร่างเท่านั้น — ชื่อคน/หน่วยงาน/ตัวเลขทั้งหมดเป็นข้อมูลสมมติ ใช้โทนสีและภาษาภาพ "ตารางงาน" ของระบบจริง (ดู DESIGN.md) */
+:root {
+    --pb-deep: #0878a4; --pb-light: #a9ddf0; --pb-pale: #e6f5fb; --pb-navy: #0b2230;
+    --pb-ink: #0e1820; --pb-ink-2: #3c4a55; --pb-ink-3: #60707b; --pb-line: #d5dee4;
+    --pb-ground: #f6f9fa; --pb-shift: #e1eef3; --pb-ok: #1b7f4b; --pb-warn: #b45309; --pb-bad: #b42318;
+    --late: repeating-linear-gradient(135deg, #b45309 0 5px, #d98324 5px 10px);
+}
+* { box-sizing: border-box; margin: 0; }
+body { font-family: Anuphan, "Leelawadee UI", sans-serif; background: #dfe7eb; color: var(--pb-ink); font-variant-numeric: tabular-nums; line-height: 1.45; padding: 28px 0 60px; }
+.mock { width: 1180px; margin: 0 auto 56px; }
+.mock-tag { display: flex; align-items: baseline; gap: 14px; margin-bottom: 10px; }
+.mock-tag b { font-size: 1.5rem; }
+.mock-tag span { color: var(--pb-ink-2); font-size: 0.95rem; }
+.screen { background: var(--pb-ground); border: 1px solid var(--pb-line); border-radius: 14px; padding: 26px 28px 30px; display: grid; gap: 18px; }
+.top { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.top h1 { font-size: 1.6rem; font-weight: 700; }
+.top h1 small { font-size: 1rem; font-weight: 500; color: var(--pb-ink-2); margin-left: 8px; }
+.asof { font-size: 0.85rem; color: var(--pb-ink-2); }
+.asof i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--pb-ok); margin-right: 6px; }
+.panel { background: #fff; border: 1px solid var(--pb-line); border-radius: 12px; padding: 18px 20px; }
+.panel h2 { font-size: 1.02rem; font-weight: 700; display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+.panel h2 b { font-size: 1.25rem; }
+.panel h2 small { font-weight: 500; font-size: 0.8rem; color: var(--pb-ink-3); margin-left: auto; }
+.is-late { color: var(--pb-warn); } .is-miss { color: var(--pb-bad); } .is-leave { color: var(--pb-deep); } .is-muted { color: var(--pb-ink-3); }
+
+/* แท่งสัดส่วนคนทั้งบริษัท */
+.bar { display: flex; height: 26px; border-radius: 3px; overflow: hidden; gap: 2px; }
+.bar i { display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 0.8rem; font-weight: 700; color: #fff; min-width: 26px; }
+.bar .ok { background: var(--pb-deep); } .bar .late { background: var(--late); }
+.bar .leave { background: var(--pb-pale); border: 2px dashed var(--pb-deep); color: var(--pb-deep); }
+.bar .miss { background: #fff; border: 2px solid var(--pb-bad); color: var(--pb-bad); }
+.keys { display: flex; gap: 0; margin-top: 12px; }
+.keys div { flex: 1; padding: 0 16px; border-left: 1px solid var(--pb-line); }
+.keys div:first-child { padding-left: 0; border-left: 0; }
+.keys b { display: block; font-size: 1.9rem; font-weight: 700; line-height: 1.15; }
+.keys span { font-size: 0.85rem; color: var(--pb-ink-2); }
+.keys .sw { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+
+/* รายการคน */
+.list { display: grid; }
+.list .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: baseline; padding: 7px 0; border-top: 1px solid #e8eef1; font-size: 0.92rem; }
+.list .row:first-child { border-top: 0; }
+.list .row small { display: block; color: var(--pb-ink-3); font-size: 0.78rem; }
+.list .row em { font-style: normal; font-weight: 700; white-space: nowrap; }
+.list .grp { font-size: 0.78rem; font-weight: 700; color: var(--pb-ink-2); padding: 10px 0 2px; border-top: 1px solid #e8eef1; }
+.list .grp:first-child { border-top: 0; padding-top: 0; }
+.cols3 { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 18px; align-items: start; }
+
+/* ตารางรายหน่วยงาน */
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th { text-align: left; font-size: 0.78rem; color: var(--pb-ink-2); font-weight: 700; padding: 6px 10px; border-bottom: 1px solid var(--pb-line); }
+td { padding: 8px 10px; border-bottom: 1px solid #e8eef1; vertical-align: middle; }
+td.n, th.n { text-align: right; width: 84px; }
+td .mini { display: flex; height: 12px; gap: 1px; border-radius: 2px; overflow: hidden; min-width: 220px; }
+td .mini i { display: block; }
+.mini .ok { background: var(--pb-deep); } .mini .late { background: var(--late); }
+.mini .leave { background: var(--pb-pale); outline: 1.5px dashed var(--pb-deep); outline-offset: -1.5px; }
+.mini .miss { background: #fff; outline: 1.5px solid var(--pb-bad); outline-offset: -1.5px; } .mini .off { background: var(--pb-shift); }
+
+/* แบบ B: กระดานรายหน่วยงาน */
+.sumline { display: flex; align-items: center; gap: 22px; }
+.sumline p { font-size: 1.05rem; white-space: nowrap; } .sumline p b { font-size: 1.5rem; }
+.sumline .bar { flex: 1; height: 22px; }
+.sumline .tally { display: flex; gap: 16px; font-size: 0.9rem; color: var(--pb-ink-2); white-space: nowrap; } .sumline .tally b { font-size: 1.05rem; }
+.board { columns: 4; column-gap: 16px; }
+.dept { break-inside: avoid; margin-bottom: 16px; padding: 14px 14px 10px; }
+.dept h3 { display: flex; align-items: baseline; gap: 6px; font-size: 0.92rem; font-weight: 700; margin-bottom: 8px; }
+.dept h3 small { font-weight: 500; color: var(--pb-ink-3); font-size: 0.75rem; }
+.dept h3 span { margin-left: auto; font-size: 0.85rem; color: var(--pb-ink-2); font-weight: 600; }
+.who { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 4px 6px; margin: 0 -6px; border-radius: 3px; font-size: 0.88rem; }
+.who i { width: 12px; height: 12px; border-radius: 2px; background: var(--pb-deep); }
+.who span { color: var(--pb-ink-2); font-size: 0.82rem; }
+.who.late { background: #fff6ea; } .who.late i { background: var(--late); } .who.late span { color: var(--pb-warn); font-weight: 700; }
+.who.leave i { background: var(--pb-pale); border: 1.5px dashed var(--pb-deep); } .who.leave span { color: var(--pb-deep); }
+.who.miss { background: #fdf0ee; } .who.miss i { background: #fff; border: 1.5px solid var(--pb-bad); } .who.miss span { color: var(--pb-bad); font-weight: 700; }
+.who.off { color: var(--pb-ink-3); } .who.off i { background: var(--pb-shift); } .who.off span { color: var(--pb-ink-3); }
+.legend { display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.78rem; color: var(--pb-ink-2); }
+.legend i { display: inline-block; width: 14px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+
+/* แบบ C: แกนเวลาเช้า */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 18px; align-items: start; }
+.tl { --name: 170px; --tail: 150px; display: grid; gap: 0; }
+.tl-axis, .tl-row { display: grid; grid-template-columns: var(--name) minmax(0, 1fr) var(--tail); gap: 12px; align-items: center; }
+.tl-axis { font-size: 0.75rem; color: var(--pb-ink-3); padding-bottom: 6px; border-bottom: 1px solid var(--pb-line); }
+.tl-ticks { position: relative; height: 18px; }
+.tl-ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.tl-ticks span.start { color: var(--pb-ink); font-weight: 700; }
+.tl-row { border-bottom: 1px solid #e8eef1; }
+.tl-name { font-size: 0.9rem; font-weight: 600; padding: 8px 0; } .tl-name small { display: block; font-weight: 500; font-size: 0.75rem; color: var(--pb-ink-3); }
+.tl-track { position: relative; height: 54px; background: linear-gradient(90deg, transparent 0 var(--start), #fff3e2 var(--start) 100%); }
+.tl-track::before { content: ""; position: absolute; left: var(--start); top: 0; bottom: 0; width: 2px; background: var(--pb-ink); opacity: 0.55; }
+.tl-track b { position: absolute; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 2px; background: var(--pb-deep); }
+.tl-track b.late { background: #c2660c; }
+.tl-tail { display: flex; flex-wrap: wrap; gap: 4px; font-size: 0.78rem; }
+.tl-tail span { padding: 1px 7px; border-radius: 3px; white-space: nowrap; }
+.tl-tail .miss { border: 1.5px solid var(--pb-bad); color: var(--pb-bad); font-weight: 700; background: #fff; }
+.tl-tail .leave { border: 1.5px dashed var(--pb-deep); color: var(--pb-deep); background: var(--pb-pale); }
+.tl-tail .off { background: var(--pb-shift); color: var(--pb-ink-2); }
+.todo { display: flex; justify-content: space-between; padding: 9px 0; border-top: 1px solid #e8eef1; font-size: 0.92rem; }
+.todo:first-of-type { border-top: 0; } .todo b { color: var(--pb-deep); }
+.note { font-size: 0.85rem; color: var(--pb-ink-2); max-width: 1180px; margin: 0 auto 24px; width: 1180px; }
+</style>
+</head>
+<body>
+<p class="note"><b>ภาพร่าง Dashboard 3 แบบ</b> — ชื่อคน หน่วยงาน และตัวเลขเป็นข้อมูลสมมติ (82 คน เหมือนรายงานสแกนนิ้ว 09:15 น.) เลือกแบบที่อ่านง่ายที่สุด หรือบอกว่าอยากผสมส่วนไหนของแบบไหน</p>
+
+<section class="mock" id="a">
+    <div class="mock-tag"><b>แบบ A — รายงานเช้า</b><span>เรียงเหมือนรายงานใน LINE: ตัวเลขรวม → ใครสาย / ใครยังไม่สแกน / ใครลา → ตารางรายหน่วยงาน</span></div>
+    <div class="screen" id="screen-a"></div>
+</section>
+
+<section class="mock" id="b">
+    <div class="mock-tag"><b>แบบ B — กระดานรายหน่วยงาน</b><span>เห็นทุกคนในหน้าเดียว แยกตามหน่วยงาน พร้อมเวลาสแกนแรก — หาใครสักคนได้ทันที</span></div>
+    <div class="screen" id="screen-b"></div>
+</section>
+
+<section class="mock" id="c">
+    <div class="mock-tag"><b>แบบ C — แกนเวลาเช้า</b><span>แต่ละจุดคือ 1 คน วางตามเวลาสแกนเข้า เส้นดำ = เวลาเข้างาน 08:00 — ดูภาพรวมว่าหน่วยงานไหนมาช้า + รายการที่ต้องตามอยู่ด้านขวา</span></div>
+    <div class="screen" id="screen-c"></div>
+</section>
+
+<script>
+// ---------- ข้อมูลสมมติ ----------
+const NICK = ['ต้น','ฝน','บอย','เมย์','โอ๊ต','นุ่น','กอล์ฟ','แพร','เบียร์','มิ้นท์','เอก','จอย','ตั้ม','ปุ๊ก','หนึ่ง','ส้ม','อาร์ม','แนน','บิ๊ก','ฟ้า','ป๊อป','ก้อย','เต้ย','ออม','โจ้','น้ำ','ไก่','หญิง','ตูน','เปิ้ล','แบงค์','มุก','ดิว','แอน','เก่ง','พลอย','นัท','กิ๊ฟ','ท็อป','ปลา','เจมส์','ใหม่','บาส','อ้อ','ภูมิ','นก','เฟิร์ส','หมิว','โต้ง','แก้ว','ยอด','ตาล','ปอนด์','อิ๋ว','ชัย','ดาว','โก้','เจน','ศักดิ์','ติ๊ก','วิน','นิด','เด่น','แป้ง','หนุ่ม','อุ้ม','ไผ่','กานต์','มด','เล็ก','บุ๊ค','จิ๋ว','ตี๋','ปาล์ม','แมน','ขวัญ','เอ็ม','ฝ้าย','ดำ','อ้น','นิว','ปู'];
+const FIRST = ['สมชาย','วิภา','ธนพล','กมลชนก','ณัฐวุฒิ','ศิริพร','อนุชา','พรทิพย์','กิตติ','สุนิสา','วีระ','จันทร์เพ็ญ','ปกรณ์','รัตนา','ชัยวัฒน์','มาลี','ประเสริฐ','นงลักษณ์','สุรชัย','อรทัย','ธีรพงษ์','วันเพ็ญ','เอกชัย','สุภาพร'];
+const DEPTS = [['D001','สำนักงานใหญ่',9],['D005','บัญชี–การเงิน',6],['D008','จัดซื้อ',5],['D010','วิศวกรรม / ประมาณราคา',8],['D011','ไซต์งาน พระราม 9',18],['D012','ไซต์งาน บางนา',16],['D014','ไซต์งาน รังสิต',12],['D016','คลัง / เครื่องจักร',8]];
+// ลำดับคน (0–81) → สถานะพิเศษ
+const SPECIAL = {3:['late','08:12'],13:['late','08:04'],24:['late','08:21'],33:['late','08:47'],41:['late','08:09'],50:['late','08:16'],61:['late','08:33'],76:['late','08:06'],
+    7:['leave','ลาพักร้อน'],30:['leave','ลาป่วย'],57:['leave','ลากิจ'],
+    17:['miss'],36:['miss'],45:['miss'],63:['miss'],70:['miss'],
+    29:['off'],44:['off'],58:['off'],69:['off']};
+let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+const people = []; let n = 0;
+for (const [code, name, size] of DEPTS) for (let k = 0; k < size; k++, n++) {
+    const sp = SPECIAL[n] || ['ok'];
+    let time = null;
+    if (sp[0] === 'ok') { const m = 7 * 60 + 12 + Math.floor(rnd() * 47); time = String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }
+    if (sp[0] === 'late') time = sp[1];
+    people.push({ dept: code, deptName: name, nick: NICK[n], full: FIRST[n % FIRST.length] + ' (' + NICK[n] + ')', status: sp[0], time, note: sp[0] === 'leave' ? sp[1] : null });
+}
+const by = s => people.filter(p => p.status === s);
+const T = { all: people.length, ok: by('ok').length, late: by('late').length, leave: by('leave').length, miss: by('miss').length, off: by('off').length };
+T.expected = T.all - T.off; T.came = T.ok + T.late;
+const mins = t => +t.slice(0, 2) * 60 + +t.slice(3);
+const lateMin = t => mins(t) - 480;
+const deptRows = DEPTS.map(([code, name]) => { const ps = people.filter(p => p.dept === code); const c = s => ps.filter(p => p.status === s).length;
+    return { code, name, ps, ok: c('ok'), late: c('late'), leave: c('leave'), miss: c('miss'), off: c('off'), first: ps.filter(p => p.time).map(p => p.time).sort()[0] }; });
+const h = (strings, ...v) => strings.reduce((a, s, i) => a + s + (v[i] ?? ''), '');
+
+const TOP = h`<div class="top"><h1>วันนี้ <small>จันทร์ 30 พฤศจิกายน 2569</small></h1><span class="asof"><i></i>ข้อมูลสแกนนิ้วล่าสุด 09:15 น. · อัปเดตอัตโนมัติทุกเช้า</span></div>`;
+const BAR = h`<div class="bar"><i class="ok" style="flex:${T.ok}">${T.ok}</i><i class="late" style="flex:${T.late}">${T.late}</i><i class="leave" style="flex:${T.leave}">${T.leave}</i><i class="miss" style="flex:${T.miss}">${T.miss}</i></div>`;
+const lateList = by('late').sort((a, b) => mins(b.time) - mins(a.time)).map(p => h`<div class="row"><div>${p.full}<small>${p.deptName}</small></div><em class="is-late">${p.time} น. · สาย ${lateMin(p.time)} นาที</em></div>`).join('');
+const missList = deptRows.filter(d => d.miss).map(d => h`<div class="grp">${d.code} ${d.name}</div>` + d.ps.filter(p => p.status === 'miss').map(p => h`<div class="row"><div>${p.full}</div><em class="is-miss">ยังไม่สแกน</em></div>`).join('')).join('');
+const leaveList = by('leave').map(p => h`<div class="row"><div>${p.full}<small>${p.deptName}</small></div><em class="is-leave">${p.note}</em></div>`).join('');
+const TODO = h`<a class="todo"><span>ใบลารออนุมัติ</span><b>2 ใบ</b></a><a class="todo"><span>คำขอ OT รออนุมัติ</span><b>3 รายการ</b></a><a class="todo"><span>คำขอปรับเวลา</span><b>1 รายการ</b></a>`;
+
+// ---------- แบบ A ----------
+document.getElementById('screen-a').innerHTML = TOP + h`
+<div class="panel">
+    <h2>มาแล้ว <b>${T.came}</b> จากที่ต้องเข้างาน ${T.expected} คน <small>พนักงานทั้งหมด ${T.all} คน · หยุดประจำวันนี้ ${T.off} คน</small></h2>
+    ${BAR}
+    <div class="keys">
+        <div><b>${T.ok}</b><span><i class="sw" style="background:var(--pb-deep)"></i>มาตรงเวลา</span></div>
+        <div><b class="is-late">${T.late}</b><span><i class="sw" style="background:var(--late)"></i>สาย</span></div>
+        <div><b class="is-leave">${T.leave}</b><span><i class="sw" style="background:var(--pb-pale);border:1.5px dashed var(--pb-deep)"></i>ลา</span></div>
+        <div><b class="is-miss">${T.miss}</b><span><i class="sw" style="background:#fff;border:1.5px solid var(--pb-bad)"></i>ยังไม่สแกน / ขาด</span></div>
+    </div>
+</div>
+<div class="cols3">
+    <div class="panel"><h2><span class="is-late">สาย</span> <b>${T.late}</b> คน <small>เรียงจากสายมากสุด</small></h2><div class="list">${lateList}</div></div>
+    <div class="panel"><h2><span class="is-miss">ยังไม่สแกน</span> <b>${T.miss}</b> คน <small>แยกตามหน่วยงาน</small></h2><div class="list">${missList}</div></div>
+    <div style="display:grid;gap:18px">
+        <div class="panel"><h2><span class="is-leave">ลา</span> <b>${T.leave}</b> คน</h2><div class="list">${leaveList}</div></div>
+        <div class="panel"><h2>ต้องทำต่อ</h2>${TODO}</div>
+    </div>
+</div>
+<div class="panel">
+    <h2>รายหน่วยงาน <small>กดที่หน่วยงานเพื่อดูรายชื่อและเวลาสแกนของทุกคน</small></h2>
+    <table><thead><tr><th>หน่วยงาน</th><th>สัดส่วนคน</th><th class="n">มา / ต้องมา</th><th class="n">สาย</th><th class="n">ลา</th><th class="n">ยังไม่สแกน</th><th class="n">คนแรกเข้า</th></tr></thead><tbody>
+    ${deptRows.map(d => h`<tr><td><b>${d.name}</b> <span class="is-muted">${d.code}</span></td>
+        <td><div class="mini"><i class="ok" style="flex:${d.ok}"></i>${d.late ? `<i class="late" style="flex:${d.late}"></i>` : ''}${d.leave ? `<i class="leave" style="flex:${d.leave}"></i>` : ''}${d.miss ? `<i class="miss" style="flex:${d.miss}"></i>` : ''}${d.off ? `<i class="off" style="flex:${d.off}"></i>` : ''}</div></td>
+        <td class="n"><b>${d.ok + d.late}</b> / ${d.ps.length - d.off}</td><td class="n ${d.late ? 'is-late' : 'is-muted'}">${d.late || '–'}</td><td class="n ${d.leave ? 'is-leave' : 'is-muted'}">${d.leave || '–'}</td><td class="n ${d.miss ? 'is-miss' : 'is-muted'}">${d.miss || '–'}</td><td class="n">${d.first} น.</td></tr>`).join('')}
+    </tbody></table>
+</div>`;
+
+// ---------- แบบ B ----------
+const LEGEND = h`<div class="legend"><span><i style="background:var(--pb-deep)"></i>มาตรงเวลา</span><span><i style="background:var(--late)"></i>สาย</span><span><i style="background:var(--pb-pale);border:1.5px dashed var(--pb-deep)"></i>ลา</span><span><i style="background:#fff;border:1.5px solid var(--pb-bad)"></i>ยังไม่สแกน</span><span><i style="background:var(--pb-shift)"></i>หยุดประจำ</span></div>`;
+const order = { miss: 0, late: 1, leave: 2, ok: 3, off: 4 };
+document.getElementById('screen-b').innerHTML = TOP + h`
+<div class="panel sumline">
+    <p>มาแล้ว <b>${T.came}</b> / ${T.expected} คน</p>${BAR}
+    <div class="tally"><span>สาย <b class="is-late">${T.late}</b></span><span>ลา <b class="is-leave">${T.leave}</b></span><span>ยังไม่สแกน <b class="is-miss">${T.miss}</b></span><span>หยุดประจำ <b>${T.off}</b></span></div>
+</div>
+<div class="board">
+${deptRows.map(d => h`<div class="panel dept"><h3>${d.name} <small>${d.code}</small><span>${d.ok + d.late}/${d.ps.length - d.off}</span></h3>
+    ${[...d.ps].sort((a, b) => order[a.status] - order[b.status] || (a.time || '').localeCompare(b.time || '')).map(p => h`<div class="who ${p.status}"><i></i><div>${p.nick}</div><span>${p.status === 'miss' ? 'ยังไม่สแกน' : p.status === 'leave' ? p.note : p.status === 'off' ? 'หยุดประจำ' : p.time}</span></div>`).join('')}
+</div>`).join('')}
+</div>${LEGEND}`;
+
+// ---------- แบบ C ----------
+const A0 = 6 * 60 + 55, A1 = 9 * 60 + 8, pos = t => ((mins(t) - A0) / (A1 - A0) * 100).toFixed(2);
+const ticks = ['07:00', '07:15', '07:30', '07:45', '08:00', '08:15', '08:30', '08:45', '09:00'];
+document.getElementById('screen-c').innerHTML = TOP + h`
+<div class="panel sumline">
+    <p>มาแล้ว <b>${T.came}</b> / ${T.expected} คน</p>${BAR}
+    <div class="tally"><span>สาย <b class="is-late">${T.late}</b></span><span>ลา <b class="is-leave">${T.leave}</b></span><span>ยังไม่สแกน <b class="is-miss">${T.miss}</b></span><span>หยุดประจำ <b>${T.off}</b></span></div>
+</div>
+<div class="split">
+    <div class="panel">
+        <h2>เวลาสแกนเข้าของแต่ละหน่วยงาน <small>1 จุด = 1 คน · พื้นส้มอ่อน = หลังเวลาเข้างาน</small></h2>
+        <div class="tl" style="--start:${pos('08:00')}%">
+            <div class="tl-axis"><span></span><div class="tl-ticks">${ticks.map(t => `<span class="${t === '08:00' ? 'start' : ''}" style="left:${pos(t)}%">${t}</span>`).join('')}</div><span>ยังไม่มา / ลา</span></div>
+            ${deptRows.map(d => { const stack = {};
+                return h`<div class="tl-row"><div class="tl-name">${d.name}<small>มา ${d.ok + d.late} จาก ${d.ps.length - d.off} คน</small></div>
+                <div class="tl-track">${d.ps.filter(p => p.time).sort((a, b) => a.time.localeCompare(b.time)).map(p => { const slot = Math.floor(mins(p.time) / 2); const k = stack[slot] = (stack[slot] || 0) + 1; return `<b class="${p.status === 'late' ? 'late' : ''}" title="${p.nick} ${p.time}" style="left:${pos(p.time)}%;bottom:${6 + (k - 1) * 14}px"></b>`; }).join('')}</div>
+                <div class="tl-tail">${d.ps.filter(p => p.status === 'miss').map(p => `<span class="miss">${p.nick}</span>`).join('')}${d.ps.filter(p => p.status === 'leave').map(p => `<span class="leave">${p.nick} ลา</span>`).join('')}${d.off ? `<span class="off">หยุด ${d.off}</span>` : ''}</div></div>`; }).join('')}
+        </div>
+    </div>
+    <div style="display:grid;gap:18px">
+        <div class="panel"><h2><span class="is-miss">ยังไม่สแกน</span> <b>${T.miss}</b> คน</h2><div class="list">${by('miss').map(p => h`<div class="row"><div>${p.full}<small>${p.deptName}</small></div><em class="is-miss">ยังไม่สแกน</em></div>`).join('')}</div></div>
+        <div class="panel"><h2><span class="is-late">สาย</span> <b>${T.late}</b> คน</h2><div class="list">${by('late').sort((a, b) => mins(b.time) - mins(a.time)).map(p => h`<div class="row"><div>${p.full}<small>${p.deptName}</small></div><em class="is-late">${p.time} น.</em></div>`).join('')}</div></div>
+        <div class="panel"><h2>ต้องทำต่อ</h2>${TODO}</div>
+    </div>
+</div>`;
+</script>
+</body>
+</html>

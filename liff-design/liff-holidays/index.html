@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ปฏิทินวันหยุด · ACME HR (แบบร่าง)</title>
+<!-- แบบร่างหน้า "ปฏิทินวันหยุด" ใน LIFF (12 ธ.ค. 2569) — สไตล์ยกมาจาก resources/views/liff/layout.blade.php
+     ข้อมูลตัวอย่าง = ประกาศ HR.008.11-2569 วันหยุดประเพณี ประจำปี 2570 (หน้างาน) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    :root { --hr: #c2185b; --hr-deep: #8e0f41; --hr-pale: #fbe3ec; --ok: #14603a; --ok-pale: #e1f2e8; --ink: #1f1d1e; --ink-2: #47423f; --ink-3: #6b6468; --line: #e7e4e3; --ground: #f5f4f3; --soft: #efedec; --warn: #a54a06; --warn-pale: #fdeed9; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: var(--ground); color: var(--ink); font-family: 'Prompt', system-ui, sans-serif; font-size: 16px; line-height: 1.5; -webkit-text-size-adjust: 100%; }
+    .ic { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+    header, main { max-width: 34rem; margin: 0 auto; }
+    header { padding: 14px 16px 0; }
+    .brand { display: flex; justify-content: space-between; align-items: center; min-height: 44px; font-size: .82rem; color: var(--ink-3); }
+    .brand b { margin-right: 8px; font-size: .95rem; font-weight: 700; letter-spacing: .04em; color: var(--hr-deep); }
+    .back { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 15px 4px 7px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--hr-deep); font: inherit; font-size: .85rem; font-weight: 500; text-decoration: none; white-space: nowrap; cursor: pointer; }
+    .back.next { padding: 4px 5px 4px 13px; }
+    .back:disabled { color: #b5afb1; cursor: default; }
+    header h1 { margin: 10px 0 0; font-size: 1.45rem; font-weight: 600; line-height: 1.3; }
+    main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 14px 16px 28px; }
+    section { padding: 16px; background: #fff; border: 1px solid var(--line); border-radius: 20px; }
+    h2 { margin: 0 0 8px; font-size: 1rem; font-weight: 600; }
+    .muted { font-size: .82rem; font-weight: 400; color: var(--ink-3); }
+    p { margin: 0; }
+    .row { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); font-size: .95rem; }
+    h2 + .row, .row:first-child { border-top: 0; padding-top: 0; } .row:last-child { padding-bottom: 0; }
+    .row > div { flex: 1; min-width: 0; }
+    .row small { display: block; font-size: .8rem; color: var(--ink-3); }
+    .pill { display: inline-block; padding: 3px 12px; border-radius: 999px; background: var(--soft); color: var(--ink-2); font-size: .82rem; font-weight: 500; white-space: nowrap; }
+    .tabs { display: flex; gap: 4px; padding: 4px; background: #fff; border: 1px solid var(--line); border-radius: 999px; }
+    .tabs button { flex: 1; padding: 11px 10px; border: 0; border-radius: 999px; background: none; color: var(--ink-2); font: inherit; font-size: .88rem; cursor: pointer; }
+    .tabs [aria-selected=true] { background: var(--hr); color: #fff; font-weight: 500; }
+    :focus-visible { outline: 2px solid var(--hr); outline-offset: 2px; }
+
+    /* วันหยุดถัดไป */
+    .next-up { display: flex; gap: 14px; align-items: center; border-color: #f0c4d4; background: linear-gradient(135deg, #fff 30%, var(--hr-pale)); }
+    .next-up .muted { color: var(--hr-deep); }
+    .next-up b { display: block; font-size: 1.12rem; font-weight: 600; line-height: 1.35; }
+    .next-up > div { flex: 1; min-width: 0; }
+    .count { flex: none; min-width: 74px; padding: 8px 10px; border-radius: 16px; background: var(--hr); color: #fff; text-align: center; font-size: .78rem; line-height: 1.2; }
+    .count b { font-size: 1.7rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+    /* ปฏิทินเดือน — ใช้ .cal ตัวเดียวกับ "ปฏิทินเวลาทำงาน" */
+    .head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; }
+    .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; font-size: .9rem; }
+    .cal span { color: var(--ink-3); font-size: .75rem; }
+    .cal i { display: block; padding: 8px 0; border-radius: 10px; color: var(--ink-2); font-style: normal; font-variant-numeric: tabular-nums; }
+    .cal .sun { color: #b5afb1; }
+    .cal .trad { background: var(--hr); color: #fff; font-weight: 600; }
+    .cal .pay { background: var(--warn-pale); color: #7c3a06; font-weight: 600; }
+    .cal .today { outline: 2px solid var(--hr); outline-offset: -2px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; font-size: .78rem; color: var(--ink-3); }
+    .legend i { display: inline-block; width: 10px; height: 10px; margin-right: 5px; border-radius: 3px; }
+
+    /* รายการวันหยุด */
+    .date { flex: none; width: 46px; padding: 5px 0 6px; border-radius: 13px; background: var(--hr-pale); color: var(--hr-deep); text-align: center; font-size: .7rem; line-height: 1.15; }
+    .date b { display: block; font-size: 1.15rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .date.pay { background: var(--warn-pale); color: #7c3a06; }
+    .row.past { opacity: .5; }
+    .year h2 { display: flex; justify-content: space-between; align-items: baseline; margin: 18px 0 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .year h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+    .sum { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .sum div { padding: 10px 12px; border-radius: 14px; background: var(--hr-pale); color: var(--hr-deep); font-size: .8rem; }
+    .sum div + div { background: var(--warn-pale); color: #7c3a06; }
+    .sum b { display: block; font-size: 1.3rem; font-weight: 600; color: var(--ink); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol><symbol id="i-go" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol></svg>
+<header>
+    <div class="brand"><span><b>ACME HR</b>งานบุคคล</span><a class="back" href="#"><svg class="ic"><use href="#i-back"/></svg>หน้าแรก</a></div>
+    <h1>ปฏิทินวันหยุด</h1>
+</header>
+<main>
+    <section class="next-up">
+        <div>
+            <span class="muted">วันหยุดถัดไป</span>
+            <b id="nextName"></b>
+            <span class="muted" id="nextDate" style="color:var(--ink-2)"></span>
+        </div>
+        <div class="count">อีก<b id="nextIn"></b>วัน</div>
+    </section>
+
+    <div class="tabs" role="tablist">
+        <button role="tab" id="tabMonth" aria-selected="true">รายเดือน</button>
+        <button role="tab" id="tabYear" aria-selected="false">ทั้งปี 2570</button>
+    </div>
+
+    <div id="monthView" style="display:grid;gap:14px">
+        <section>
+            <div class="head">
+                <button class="back" id="prev" aria-label="เดือนก่อน"><svg class="ic"><use href="#i-back"/></svg>ก่อนหน้า</button>
+                <b id="monthName"></b>
+                <button class="back next" id="next" aria-label="เดือนถัดไป">ถัดไป<svg class="ic"><use href="#i-go"/></svg></button>
+            </div>
+            <div class="cal" id="cal"></div>
+            <div class="legend">
+                <span><i style="background:var(--hr)"></i>วันหยุดประเพณี</span>
+                <span><i style="background:var(--warn-pale);border:1px solid #efcf9f"></i>วันหยุดหลังจ่ายค่าแรง</span>
+                <span><i style="border:2px solid var(--hr)"></i>วันนี้</span>
+            </div>
+        </section>
+        <section>
+            <h2>วันหยุดเดือนนี้ <span class="muted" id="monthCount"></span></h2>
+            <div id="monthList"></div>
+        </section>
+    </div>
+
+    <div id="yearView" hidden style="display:grid;gap:14px">
+        <div class="sum">
+            <div><b id="sumTrad"></b>วันหยุดประเพณี</div>
+            <div><b id="sumPay"></b>วันหยุดหลังจ่ายค่าแรง</div>
+        </div>
+        <section class="year" id="yearList"></section>
+    </div>
+
+    <p class="muted" style="text-align:center">ปฏิทินไซต์งาน · ตามประกาศ HR.008.11-2569 · <a href="#" style="color:var(--hr-deep)">เปิดประกาศ</a></p>
+</main>
+<script>
+    // [เดือน, วัน, ชื่อ, ชนิด] — t = วันหยุดประเพณี, p = วันหยุดหลังจ่ายค่าแรง
+    const H = [
+        [1, 1, 'วันขึ้นปีใหม่', 't'], [1, 2, 'วันขึ้นปีใหม่', 't'], [1, 3, 'วันขึ้นปีใหม่', 't'], [1, 24, 'วันหยุดหลังจ่ายค่าแรง', 'p'],
+        [2, 7, 'วันหยุดหลังจ่ายค่าแรง', 'p'], [2, 21, 'วันหยุดหลังจ่ายค่าแรง / วันมาฆบูชา', 'p'],
+        [3, 7, 'วันหยุดหลังจ่ายค่าแรง', 'p'], [3, 21, 'วันหยุดหลังจ่ายค่าแรง', 'p'],
+        [4, 11, 'วันหยุดหลังจ่ายค่าแรง', 'p'], [4, 13, 'วันสงกรานต์', 't'], [4, 14, 'วันสงกรานต์', 't'], [4, 15, 'วันสงกรานต์', 't'], [4, 16, 'วันสงกรานต์', 't'], [4, 17, 'วันสงกรานต์', 't'], [4, 25, 'วันหยุดหลังจ่ายค่าแรง', 'p'],
+        [5, 1, 'วันแรงงานแห่งชาติ', 't'], [5, 9, 'วันหยุดหลังจ่ายค่าแรง', 'p'], [5, 20, 'วันวิสาขบูชา', 't'], [5, 23, 'วันหยุดหลังจ่ายค่าแรง', 'p'],
+        [6, 6, 'วันหยุดหลังจ่ายค่าแรง', 'p'], [6, 27, 'วันหยุดหลังจ่ายค่าแรง', 'p'],
+        [7, 11, 'วันหยุดหลังจ่ายค่าแรง', 'p'], [7, 18, 'วันอาสาฬหบูชา', 't'], [7, 19, 'วันเข้าพรรษา', 't'], [7, 25, 'วันหยุดหลังจ่ายค่าแรง', 'p'],
+        [8, 8, 'วันหยุดหลังจ่ายค่าแรง', 'p'], [8, 12, 'วันแม่แห่งชาติ', 't'], [8, 22, 'วันหยุดหลังจ่ายค่าแรง', 'p'],
+        [9, 12, 'วันหยุดหลังจ่ายค่าแรง', 'p'], [9, 26, 'วันหยุดหลังจ่ายค่าแรง', 'p'], [9, 30, 'วันสารทเดือนสิบ', 't'],
+        [10, 10, 'วันหยุดหลังจ่ายค่าแรง', 'p'], [10, 15, 'วันออกพรรษา', 't'], [10, 24, 'วันหยุดหลังจ่ายค่าแรง', 'p'],
+        [11, 7, 'วันหยุดหลังจ่ายค่าแรง', 'p'], [11, 13, 'วันลอยกระทง', 't'], [11, 21, 'วันหยุดหลังจ่ายค่าแรง', 'p'],
+        [12, 12, 'วันหยุดหลังจ่ายค่าแรง', 'p'], [12, 26, 'วันหยุดหลังจ่ายค่าแรง', 'p'], [12, 30, 'วันสิ้นปี', 't'], [12, 31, 'วันสิ้นปี', 't'],
+    ].map(([m, d, name, kind]) => ({ date: new Date(2027, m - 1, d), name, kind }));
+    const MONTHS = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+    const SHORT = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+    const DAYS = ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'], DAY = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
+    const $ = (id) => document.getElementById(id);
+    const today = new Date(new Date().toDateString());
+    const row = (h) => `<div class="row ${h.date < today ? 'past' : ''}"><span class="date ${h.kind === 'p' ? 'pay' : ''}"><b>${h.date.getDate()}</b>${SHORT[h.date.getMonth()]}</span><div>${h.name}<small>วัน${DAYS[h.date.getDay()]}</small></div></div>`;
+
+    // วันหยุดถัดไป: รวมวันที่ติดกันและชื่อเดียวกันเป็นช่วงเดียว
+    const upcoming = H.filter((h) => h.date >= today);
+    if (upcoming.length) {
+        const first = upcoming[0];
+        let last = first;
+        for (const h of upcoming.slice(1)) { if (h.name === first.name && (h.date - last.date) === 864e5) last = h; else break; }
+        const label = (d) => `${DAY[d.getDay()]} ${d.getDate()} ${SHORT[d.getMonth()]}`;
+        $('nextName').textContent = first.name;
+        $('nextDate').textContent = (last === first ? label(first.date) : `${label(first.date)} – ${label(last.date)}`) + ' ' + (first.date.getFullYear() + 543) + (last === first ? '' : ` · หยุด ${Math.round((last.date - first.date) / 864e5) + 1} วัน`);
+        $('nextIn').textContent = Math.round((first.date - today) / 864e5);
+    }
+
+    let month = today.getFullYear() === 2027 ? today.getMonth() : 0;
+    const drawMonth = () => {
+        const mine = H.filter((h) => h.date.getMonth() === month), first = new Date(2027, month, 1), size = new Date(2027, month + 1, 0).getDate();
+        $('monthName').textContent = `${MONTHS[month]} 2570`;
+        $('prev').disabled = month === 0; $('next').disabled = month === 11;
+        let html = ['จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส', 'อา'].map((n) => `<span>${n}</span>`).join('') + '<i></i>'.repeat((first.getDay() + 6) % 7);
+        for (let d = 1; d <= size; d++) {
+            const date = new Date(2027, month, d), h = mine.find((x) => x.date.getDate() === d);
+            const cls = [h ? (h.kind === 'p' ? 'pay' : 'trad') : date.getDay() === 0 ? 'sun' : '', +date === +today ? 'today' : ''].join(' ');
+            html += `<i class="${cls}" ${h ? `aria-label="${d} ${h.name}"` : ''}>${d}</i>`;
+        }
+        $('cal').innerHTML = html;
+        $('monthCount').textContent = mine.length ? `${mine.length} วัน` : '';
+        $('monthList').innerHTML = mine.map(row).join('') || '<p class="muted">เดือนนี้ไม่มีวันหยุดตามประกาศ</p>';
+    };
+    $('prev').onclick = () => { month--; drawMonth(); };
+    $('next').onclick = () => { month++; drawMonth(); };
+    drawMonth();
+
+    $('sumTrad').textContent = H.filter((h) => h.kind === 't').length + ' วัน';
+    $('sumPay').textContent = H.filter((h) => h.kind === 'p').length + ' วัน';
+    $('yearList').innerHTML = MONTHS.map((name, m) => {
+        const mine = H.filter((h) => h.date.getMonth() === m);
+        return mine.length ? `<h2>${name} <span class="muted">${mine.length} วัน</span></h2>` + mine.map(row).join('') : '';
+    }).join('');
+
+    const tab = (year) => {
+        $('monthView').hidden = year; $('yearView').hidden = ! year;
+        $('tabMonth').setAttribute('aria-selected', ! year); $('tabYear').setAttribute('aria-selected', year);
+    };
+    $('tabMonth').onclick = () => tab(false);
+    $('tabYear').onclick = () => tab(true);
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- เครื่องหมายสำรอง (ไม่ใช่โลโก้จริง) — ใช้เป็นไอคอน PWA/favicon จนกว่าจะวาง acme-mark.png -->
+  <rect width="512" height="512" rx="96" fill="#0B2230"/>
+  <rect x="88" y="136" width="140" height="240" rx="12" fill="#A9DDF0"/>
+  <rect x="258" y="136" width="166" height="240" rx="72" fill="#12A0CF"/>
+</svg>

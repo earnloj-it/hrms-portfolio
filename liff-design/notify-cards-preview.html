@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ตัวอย่างการ์ดแจ้งเตือน HR — สีแดง/เหลือง/เขียว</title>
+<style>
+  :root { --red:#B42318; --yellow:#F5C518; --green:#1B7F4B; --ink:#1A1A1A; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Sarabun","Noto Sans Thai","Leelawadee UI",system-ui,sans-serif; background:#8FA8D4; color:var(--ink); }
+  .top { position:sticky; top:0; z-index:2; background:#fff; padding:12px 16px; border-bottom:1px solid #ddd; }
+  .top h1 { margin:0; font-size:17px; }
+  .top p { margin:4px 0 0; font-size:13px; color:#555; }
+  .legend { display:flex; gap:12px; flex-wrap:wrap; margin-top:8px; font-size:13px; }
+  .legend span::before { content:""; display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:5px; vertical-align:-1px; background:var(--c); }
+  .chat { max-width:440px; margin:0 auto; padding:12px 12px 40px; }
+  .group { margin:22px 0 8px; text-align:center; }
+  .group span { background:rgba(0,0,0,.28); color:#fff; font-size:13px; padding:4px 12px; border-radius:999px; }
+  .msg { display:flex; gap:8px; align-items:flex-start; margin:10px 0; }
+  .ava { flex:none; width:36px; height:36px; border-radius:50%; background:#fff url('') center/cover; display:grid; place-items:center; font-size:12px; font-weight:700; color:var(--green); }
+  .card { width:100%; max-width:330px; background:#fff; border-radius:18px; overflow:hidden; box-shadow:0 1px 2px rgba(0,0,0,.12); }
+  .head { padding:12px 16px; font-weight:700; font-size:15px; color:#fff; display:flex; justify-content:space-between; gap:8px; }
+  .red .head { background:var(--red); }
+  .yellow .head { background:var(--yellow); color:var(--ink); }
+  .green .head { background:var(--green); }
+  .body { padding:14px 16px 6px; font-size:15px; line-height:1.55; white-space:pre-line; }
+  .body .k { color:#666; }
+  .btns { padding:8px 12px 12px; display:grid; gap:8px; }
+  .btn { border-radius:10px; padding:10px; text-align:center; font-size:15px; background:#DDE0E6; }
+  .btn.p { background:#16121A; color:#fff; }
+  .meta { font-size:11px; color:#eef; margin-top:auto; padding-bottom:2px; white-space:nowrap; }
+  .who { font-size:11px; color:#fff; opacity:.85; margin:0 0 2px 44px; }
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>ตัวอย่างการ์ดแจ้งเตือน HR · สีใหม่</h1>
+  <p>ผู้รับตัวอย่าง: 65005 · ข้อมูลในการ์ดเป็นข้อมูลจำลองทั้งหมด</p>
+  <div class="legend">
+    <span style="--c:var(--red)">แดง = ต้องทำทันที</span>
+    <span style="--c:var(--yellow)">เหลือง = ต้องทำ ไม่รีบ</span>
+    <span style="--c:var(--green)">เขียว = แจ้งให้ทราบ</span>
+  </div>
+</div>
+<div class="chat" id="chat"></div>
+<script>
+const G = [
+ ['1. ลงเวลา', [
+  ['green','N00','ลงเวลาสำเร็จ','พนักงาน','เข้างาน 07:52\nสถานที่\tไซต์บางนา\nเข้างาน\t07:52\nพักกลางวัน\t—\nออกงาน\t—',[]],
+  ['yellow','N01','เตือนลงเวลา','พนักงาน','ยังไม่พบเวลาเข้างาน\nวันที่\tพฤ. 11 ธ.ค. 2569\nถ้าลืมลงเวลา ยื่นใบบันทึกเวลาได้เลย',['ยื่นใบบันทึกเวลา','ดูเวลาวันนี้']],
+  ['yellow','N01','เตือนลงเวลา','พนักงาน','ยังไม่ลงเวลากลับเข้างาน\nพักออก\t12:01\nถ้าลืมลงเวลา ยื่นใบบันทึกเวลาได้เลย',['ยื่นใบบันทึกเวลา','ดูเวลาวันนี้']],
+  ['yellow','N03','เตือนลงเวลา','พนักงาน','ยังไม่พบเวลาออกงาน\nเข้างาน\t07:52\nถ้าลืมลงเวลา ยื่นใบบันทึกเวลาได้เลย',['ยื่นใบบันทึกเวลา','ดูเวลาวันนี้']],
+  ['yellow','N03','เตือนลงเวลา','พนักงาน','ยังไม่พบเวลาเลิก OT\nOT อนุมัติ\t17:00–19:00\nถ้าลืมลงเวลา ยื่นใบบันทึกเวลาได้เลย',['ยื่นใบบันทึกเวลา','ดูเวลาวันนี้']],
+ ]],
+ ['2. ยืนยันการสแกน', [
+  ['red','N43','สแกนผิดปกติรอยืนยัน','พนักงาน','เวลา 10:14 ที่เครื่องสแกนใบหน้า เป็นการสแกนของคุณหรือไม่',['ใช่','ไม่ใช่']],
+  ['red','N44','ยืนยันช่วงพักกลางวัน','พนักงาน','วันนี้คุณอยู่ในสถานที่ทำงานช่วงพักกลางวันใช่หรือไม่',['ใช่','ไม่ใช่']],
+  ['red','N45','ยืนยันชั่วโมง OT','พนักงาน','ทำ OT 2 ชม. เลิกเวลา 19:04 ตามเวลาสแกนออก',['ถูกต้อง','ไม่ถูกต้อง']],
+  ['yellow','N44','ยืนยันแทนลูกทีม: อยู่ในสถานที่ทำงานช่วงพักกลางวัน','หัวหน้า','สมชาย ใจดี · 10/12/2026 ไม่ได้ตอบภายใน 24 ชม.',['ใช่','ไม่ใช่']],
+  ['yellow','N45','OT ไม่ได้รับการยืนยันจากพนักงาน','หัวหน้า','สมชาย ใจดี · 10/12/2026 — ทำ OT 2 ชม. เลิกเวลา 19:04 ระบบใช้ชั่วโมงตามที่คำนวณ',['ดูทีม']],
+ ]],
+ ['3. OT', [
+  ['red','N12','OT ฉุกเฉิน รอคุณยินยอม','พนักงาน','หัวหน้างานขอให้ทำ OT วันนี้\nวันที่\tพฤ. 11 ธ.ค. 2569\nเวลา\t17:00–19:00\nผู้ขอ\tวิชัย มั่นคง\nกดยินยอมหรือไม่ยินยอมก่อนเริ่มทำ',['เปิดคำขอ OT']],
+  ['yellow','N13','ออกงานเกินเวลา ไม่มี OT อนุมัติ','หัวหน้า','ทีมของคุณ 2 คน\nวันที่\tพ. 10 ธ.ค. 2569\nสมชาย ใจดี\tออก 18:40\nสมศรี ขยัน\tออก 18:55\nเวลาหลังเลิกงานไม่นับเป็น OT ถ้าเป็นงานจริง ให้สร้างคำขอ OT ล่วงหน้า',['ดูหน้าอนุมัติ']],
+ ]],
+ ['4. รออนุมัติ', [
+  ['red','N47','คำขอ OT รออนุมัติ','หัวหน้า','สมชาย ใจดี\nวันที่\tพฤ. 11 ธ.ค. 2569\nเวลา\t17:00–19:00\nงาน\tเทพื้นชั้น 3',['อนุมัติ']],
+  ['red','N47','คำขอ OT วันนี้ยังรออนุมัติ','หัวหน้า','สมชาย ใจดี\nวันที่\tพฤ. 11 ธ.ค. 2569\nเวลา\t17:00–19:00',['อนุมัติ']],
+  ['red','N15','ใบลารออนุมัติ','หัวหน้า','สมศรี ขยัน\nประเภท\tลาป่วย\nวันที่\tพฤ. 11 ธ.ค. 2569 (1 วัน)',['อนุมัติ']],
+  ['yellow','N15','ใบลารออนุมัติ','หัวหน้า','สมศรี ขยัน\nประเภท\tลาพักร้อน\nวันที่\tจ. 22 – อ. 23 ธ.ค. 2569 (2 วัน)',['อนุมัติ']],
+  ['yellow','N05','ใบบันทึกเวลารออนุมัติ','หัวหน้า','สมชาย ใจดี\nวันที่\tพ. 10 ธ.ค. 2569\nเวลาออก\t18:59\nเหตุผล\tเครื่องสแกนใช้งานไม่ได้',['อนุมัติ']],
+  ['yellow','N17','ใบลาผ่านลำดับ 1 รออนุมัติลำดับ 2','HR / กรรมการ','สมศรี ขยัน\nประเภท\tลาพักร้อน\nวันที่\tจ. 22 – อ. 23 ธ.ค. 2569',['อนุมัติ']],
+  ['yellow','N17','ใบลาค้างอนุมัติ 4 ชม.','หัวหน้า','สมศรี ขยัน\nประเภท\tลาพักร้อน\nวันที่\tจ. 22 – อ. 23 ธ.ค. 2569',['อนุมัติ']],
+  ['yellow','N06','ใบบันทึกเวลาค้างอนุมัติ 24 ชม.','หัวหน้า','สมชาย ใจดี\nวันที่\tพ. 10 ธ.ค. 2569\nเวลาออก\t18:59',['อนุมัติ']],
+  ['yellow','N17','ใบลาของคุณยังรออนุมัติ','พนักงาน','ประเภท\tลาพักร้อน\nวันที่\tจ. 22 – อ. 23 ธ.ค. 2569',['ดูรายการ']],
+  ['red','N17','ด่วน ใบลาค้างเกิน 48 ชม. อนุมัติแทนได้','หัวหน้าลำดับถัดไป','สมศรี ขยัน\nประเภท\tลาพักร้อน\nวันที่\tจ. 22 – อ. 23 ธ.ค. 2569',['อนุมัติ']],
+ ]],
+ ['5. ผลอนุมัติ', [
+  ['green','N19','ใบลาอนุมัติแล้ว','พนักงาน','ประเภท\tลาพักร้อน\nวันที่\tจ. 22 – อ. 23 ธ.ค. 2569',['ดูรายการ']],
+  ['yellow','N19','ใบลาไม่อนุมัติ — ช่วงนั้นเทคอนกรีต','พนักงาน','ประเภท\tลาพักร้อน\nวันที่\tจ. 22 – อ. 23 ธ.ค. 2569',['ดูรายการ']],
+  ['green','N07','ใบบันทึกเวลาอนุมัติแล้ว','พนักงาน','วันที่\tพ. 10 ธ.ค. 2569\nเวลาออก\t18:59',['ดูรายการ']],
+  ['green','N48','คำขอ OT อนุมัติแล้ว','พนักงาน','วันที่\tพฤ. 11 ธ.ค. 2569\nเวลา\t17:00–19:00',['ดูรายการ']],
+  ['yellow','N48','คำขอ OT ไม่อนุมัติ','พนักงาน','วันที่\tพฤ. 11 ธ.ค. 2569\nเวลา\t17:00–19:00',['ดูรายการ']],
+ ]],
+ ['6. ประกาศ', [
+  ['green','N31','ประกาศใหม่','ทุกคน','วันหยุดสิ้นปี 2569\nบริษัทหยุด 31 ธ.ค. 2569 – 1 ม.ค. 2570',['อ่านและรับทราบ']],
+ ]],
+ ['7. ประวัติพนักงาน', [
+  ['yellow','N57','แบบฟอร์มประวัติยังไม่ครบ','พนักงาน','กรอกให้ครบภายใน 15 ธ.ค. 2569\nยังขาด: ผู้ติดต่อฉุกเฉิน, ใบขับขี่',['กรอกประวัติ']],
+  ['yellow','N57','ลูกทีมยังกรอกประวัติไม่ครบ','หัวหน้า','พ้นกำหนดแล้ว สมชาย ใจดี, สมศรี ขยัน',[]],
+  ['yellow','N57','แบบฟอร์มประวัติพ้นกำหนด','HR','ยังกรอกไม่ครบ 12 คน',[]],
+  ['yellow','N58','ใบอนุญาตใกล้หมดอายุ','พนักงาน','ใบขับขี่ ท.2 หมดอายุ 5 ม.ค. 2570 · ต่ออายุแล้วแก้วันหมดอายุในแบบฟอร์มประวัติ',['แก้ไขใบอนุญาต']],
+  ['yellow','N58','ใบอนุญาตพนักงานใกล้หมดอายุ','HR','สมชาย ใจดี · ใบขับขี่ ท.2 หมดอายุ 5 ม.ค. 2570',[]],
+ ]],
+];
+const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const chat = document.getElementById('chat');
+let n = 0, total = G.reduce((a, g) => a + g[1].length, 0);
+for (const [name, cards] of G) {
+  chat.insertAdjacentHTML('beforeend', `<div class="group"><span>${name}</span></div>`);
+  for (const [tone, code, title, to, body, btns] of cards) {
+    n++;
+    const b = esc(body).split('\n').map(l => l.includes('\t') ? `<span class="k">${l.split('\t')[0]}</span>  ${l.split('\t')[1]}` : l).join('\n');
+    chat.insertAdjacentHTML('beforeend', `
+      <div class="who">${code} · ถึง${to} · ${n}/${total}</div>
+      <div class="msg"><div class="ava">PB</div>
+        <div class="card ${tone}">
+          <div class="head"><span>HR · ${esc(title)}</span></div>
+          <div class="body">${b}</div>
+          ${btns.length ? `<div class="btns">${btns.map((t, i) => `<div class="btn ${i ? '' : 'p'}">${esc(t)}</div>`).join('')}</div>` : '<div style="height:10px"></div>'}
+        </div>
+        <div class="meta">10:48</div>
+      </div>`);
+  }
+}
+</script>
+</body>
+</html>

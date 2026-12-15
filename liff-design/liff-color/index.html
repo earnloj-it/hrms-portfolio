@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACME HR LIFF — เทียบโทนสี</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; padding: 24px; background: #e9e6e7; font-family: 'Prompt', system-ui, sans-serif; color: #1f1d1e; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .sub { color: #5d5659; margin: 0 0 20px; font-size: 14px; }
+  .row { display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; }
+  .col { width: 320px; }
+  .tag { font-weight: 600; font-size: 15px; margin-bottom: 2px; }
+  .note { font-size: 12.5px; color: #5d5659; min-height: 54px; margin-bottom: 8px; line-height: 1.45; }
+  .sw { display: flex; gap: 4px; margin-bottom: 10px; }
+  .sw span { flex: 1; height: 22px; border-radius: 4px; font-size: 9.5px; display: flex; align-items: flex-end; padding: 2px 3px; color: #fff; text-shadow: 0 0 2px rgba(0,0,0,.5); }
+
+  /* phone */
+  .phone { background: var(--ground); border-radius: 18px; padding: 14px; box-shadow: 0 6px 20px rgba(0,0,0,.08); }
+  .brand { font-size: 12px; font-weight: 700; color: var(--brand-ink); margin-bottom: 10px; }
+  .brand small { font-weight: 400; color: var(--ink-3); margin-left: 4px; }
+  .id { background: var(--hero); color: #fff; border-radius: 16px; padding: 14px; }
+  .id .who { display: flex; gap: 10px; align-items: center; }
+  .av { width: 40px; height: 40px; border-radius: 10px; background: rgba(255,255,255,.18); display: grid; place-items: center; font-weight: 600; }
+  .id b { display: block; font-size: 15px; }
+  .id .m { font-size: 11.5px; opacity: .85; }
+  .today { background: #fff; color: var(--ink); border-radius: 10px; padding: 9px 10px; margin-top: 12px; display: flex; justify-content: space-between; align-items: center; }
+  .today small { display: block; font-size: 10.5px; color: var(--ink-3); }
+  .today strong { font-size: 14px; }
+  .pill { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
+  .ok { background: var(--ok-pale); color: var(--ok); }
+  .warn { background: var(--warn-pale); color: var(--warn); }
+  .h { font-size: 12.5px; font-weight: 600; color: var(--ink-2); margin: 14px 0 6px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+  .li { display: flex; align-items: center; gap: 9px; padding: 9px 10px; font-size: 12.5px; }
+  .li + .li { border-top: 1px solid var(--line); }
+  .li .ic { width: 28px; height: 28px; border-radius: 8px; background: var(--warn-pale); color: var(--warn); display: grid; place-items: center; }
+  .li .ic svg { width: 15px; height: 15px; }
+  .li span.t { flex: 1; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .tile { text-align: center; font-size: 10.5px; color: var(--ink); position: relative; }
+  .tile .b { width: 46px; height: 46px; margin: 0 auto 4px; border-radius: 12px; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; color: var(--icon); }
+  .tile .b svg { width: 20px; height: 20px; }
+  .tile i { position: absolute; top: -4px; right: 6px; background: var(--badge); color: #fff; font-style: normal; font-size: 9.5px; font-weight: 600; min-width: 16px; height: 16px; border-radius: 8px; display: grid; place-items: center; }
+  .btn { margin-top: 14px; background: var(--cta); color: #fff; text-align: center; padding: 11px; border-radius: 12px; font-weight: 600; font-size: 14px; }
+
+  .cur  { --ground:#f7eff2; --brand-ink:#8e0f41; --hero:linear-gradient(160deg,#c2185b,#8e0f41); --ink:#1c1218; --ink-2:#4d3f46; --ink-3:#75666d; --line:#eadde2; --icon:#c2185b; --badge:#c2185b; --cta:#c2185b; --ok:#1b7f4b; --ok-pale:#e1f2e8; --warn:#a54a06; --warn-pale:#fdeed9; }
+  .a    { --ground:#f5f4f3; --brand-ink:#a3134b; --hero:linear-gradient(160deg,#c2185b,#8e0f41); --ink:#1f1d1e; --ink-2:#47423f; --ink-3:#6b6468; --line:#e7e4e3; --icon:#c2185b; --badge:#c2185b; --cta:#c2185b; --ok:#14603a; --ok-pale:#e1f2e8; --warn:#a54a06; --warn-pale:#fdeed9; }
+  .b    { --ground:#f6f3f4; --brand-ink:#7a0e3a; --hero:#7a0e3a; --ink:#1f1a1c; --ink-2:#4a4145; --ink-3:#6b6468; --line:#e8e1e4; --icon:#7a0e3a; --badge:#c2185b; --cta:#7a0e3a; --ok:#14603a; --ok-pale:#e1f2e8; --warn:#a54a06; --warn-pale:#fdeed9; }
+  .c    { --ground:#f4f5f7; --brand-ink:#2b2f5a; --hero:linear-gradient(160deg,#2b2f5a,#1d2042); --ink:#151827; --ink-2:#3c4152; --ink-3:#5b6472; --line:#e2e5eb; --icon:#2b2f5a; --badge:#c2185b; --cta:#2b2f5a; --ok:#14603a; --ok-pale:#e1f2e8; --warn:#a54a06; --warn-pale:#fdeed9; }
+  .c .id { border-top: 4px solid #c2185b; }
+</style>
+</head>
+<body>
+<h1>ACME HR (LIFF) — เทียบโทนสีหน้าแรก</h1>
+<p class="sub">ทุกแบบใช้ฟอนต์ Prompt และโครงหน้าเดิม เปลี่ยนเฉพาะสี · ตัวเลือกแนะนำ = A</p>
+
+<div class="row" id="row"></div>
+
+<template id="tpl">
+  <div class="phone">
+    <div class="brand">ACME HR<small>งานบุคคล</small></div>
+    <div class="id">
+      <div class="who"><div class="av">ธ</div><div><b>นายธนากร ปัญญาดี</b><span class="m">รหัส 70012 · ฝ่ายทรัพยากรบุคคล</span></div></div>
+      <div class="today"><div><small>วันนี้ เสาร์ 5 ธ.ค.</small><strong>เข้า 07:54 · ออก 17:11</strong></div><span class="pill ok">มาปกติ</span></div>
+    </div>
+    <div class="h">ต้องติดตาม</div>
+    <div class="card">
+      <div class="li"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M9 12l2 2 4-4"/></svg></span><span class="t">รายการรอคุณอนุมัติ</span><span class="pill warn">1 รายการ</span></div>
+      <div class="li"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11v2a1 1 0 001 1h3l5 4V6L7 10H4a1 1 0 00-1 1z"/><path d="M16 9a4 4 0 010 6"/></svg></span><span class="t">ประกาศที่ต้องอ่าน</span><span class="pill warn">2 เรื่อง</span></div>
+    </div>
+    <div class="h">เมนู</div>
+    <div class="grid">
+      <div class="tile"><div class="b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>ลางาน</div>
+      <div class="tile"><div class="b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>แจ้งเวลา</div>
+      <div class="tile"><div class="b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg></div>ข้อมูลฉัน</div>
+      <div class="tile"><i>1</i><div class="b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M9 12l2 2 4-4"/></svg></div>อนุมัติ</div>
+    </div>
+    <div class="btn">ยื่นใบลา</div>
+  </div>
+</template>
+
+<script>
+const opts = [
+  ['cur', 'ปัจจุบัน', 'ชมพูทั้งหน้า: พื้นอมชมพู เส้นอมชมพู ไอคอนบานเย็น — สะดุดตาแต่ดูหวาน ป้าย "มาปกติ" contrast 4.32 ไม่ผ่าน 4.5', ['#c2185b','#8e0f41','#f7eff2','#eadde2']],
+  ['a', 'A · บานเย็นเฉพาะจุด (แนะนำ)', 'เก็บ #C2185B ไว้ที่บัตรพนักงาน ปุ่ม ไอคอน ป้ายตัวเลข เปลี่ยนพื้นและเส้นเป็นเทาอุ่น — ยังผูกกับแท็บ HR สีเดิม แต่ดูเป็นงานมากขึ้น แก้แค่ตัวแปรสีใน layout', ['#c2185b','#8e0f41','#f5f4f3','#e7e4e3']],
+  ['b', 'B · บานเย็นเข้ม', 'ใช้ #7A0E3A (เบอร์รี่เข้ม) เป็นหลัก บานเย็นสดเหลือแค่ป้ายตัวเลข — ดูสุขุมแบบองค์กร แต่สีห่างจากแท็บ HR ในริชเมนูนิดหน่อย', ['#7a0e3a','#c2185b','#f6f3f4','#e8e1e4']],
+  ['c', 'C · กรมท่า + เส้นบานเย็น', 'ตามที่สกิลแนะนำสาย HR/องค์กร (navy = trust) บานเย็นเหลือเส้นบนบัตรและป้าย — เป็นทางการที่สุด แต่ไม่ตรงกับแท็บ HR ที่ตกลงไว้ ต้องเปลี่ยนสีแท็บด้วย', ['#2b2f5a','#c2185b','#f4f5f7','#e2e5eb']],
+];
+const row = document.getElementById('row'), tpl = document.getElementById('tpl');
+for (const [cls, tag, note, sw] of opts) {
+  const col = document.createElement('div'); col.className = 'col';
+  col.innerHTML = `<div class="tag">${tag}</div><div class="note">${note}</div><div class="sw">${sw.map(c=>`<span style="background:${c}">${c}</span>`).join('')}</div>`;
+  const ph = tpl.content.firstElementChild.cloneNode(true); ph.classList.add(cls); col.appendChild(ph); row.appendChild(col);
+}
+</script>
+</body>
+</html>

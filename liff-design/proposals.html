@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACME-HRMS — 3 แนวทางออกแบบ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Bai+Jamjuree:wght@400;500;600;700&family=Chakra+Petch:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ข้อเสนอ 3 แนวทาง — ข้อมูลในภาพเป็นข้อมูลตัวอย่าง (synthetic) ทั้งหมด · โลโก้/มาสคอตเป็นตำแหน่งวาง รอไฟล์ต้นฉบับ */
+:root{
+  --pb-deep:#0878A4; --pb:#12A0CF; --pb-light:#A9DDF0; --pb-pale:#E6F5FB; --ink:#0E1820; --ink-2:#3C4A55; --line:#D5DEE4; --paper:#FFFFFF; --ground:#F3F6F8;
+  --ok:#1B7F4B; --warn:#B45309; --bad:#B42318;
+}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Noto Sans Thai',system-ui,sans-serif;color:var(--ink);background:var(--ground);line-height:1.55}
+.wrap{max-width:1320px;margin:0 auto;padding:40px 28px 80px}
+header.top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+header.top h1{font-size:1.75rem;font-weight:700;letter-spacing:-.01em}
+header.top p{color:var(--ink-2);max-width:62ch}
+.note{font-size:.85rem;color:var(--ink-2);border:1px dashed var(--line);padding:10px 14px;border-radius:8px;background:#fff}
+section.dir{margin-top:64px}
+section.dir>h2{font-size:1.45rem;font-weight:700;display:flex;align-items:baseline;gap:14px}
+section.dir>h2 span{font-size:.95rem;font-weight:500;color:var(--ink-2)}
+.pitch{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;margin:12px 0 24px}
+.pitch p{max-width:70ch;color:var(--ink-2)}
+.pitch ul{padding-left:1.1em;color:var(--ink-2);font-size:.92rem}
+.pitch li{margin:.2em 0}
+.stage{display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:start}
+.phone{width:300px;height:620px;border-radius:34px;border:10px solid #10161b;overflow:hidden;background:#fff;box-shadow:0 18px 40px -18px rgba(14,24,32,.45);position:relative}
+.desk{border-radius:12px;border:1px solid #c6d0d7;overflow:hidden;background:#fff;box-shadow:0 18px 40px -22px rgba(14,24,32,.4);min-height:620px;display:flex;flex-direction:column}
+.chrome{height:30px;background:#e9eef1;border-bottom:1px solid #d3dbe0;display:flex;align-items:center;gap:6px;padding:0 12px;font-size:.72rem;color:#5b6872}
+.chrome i{width:9px;height:9px;border-radius:50%;background:#c3ccd2;display:block}
+.chrome b{margin-left:10px;font-weight:500}
+.logo{display:inline-flex;align-items:center;gap:8px}
+.logo svg{display:block}
+.num{font-variant-numeric:tabular-nums}
+@media (max-width:980px){.stage,.pitch{grid-template-columns:1fr}.phone{margin:0 auto}}
+
+/* ================= A — ตารางงาน (bar-chart schedule) ================= */
+.A{font-family:'Anuphan','Noto Sans Thai',sans-serif}
+.A .app{display:grid;grid-template-columns:208px 1fr;flex:1;min-height:0}
+.A nav{background:#0B2230;color:#CFE6F0;padding:16px 12px;font-size:.88rem}
+.A nav .logo{color:#fff;font-weight:700;margin:2px 6px 18px}
+.A nav h6{font-size:.72rem;font-weight:500;color:#7FA5B7;margin:16px 8px 6px}
+.A nav a{display:flex;justify-content:space-between;padding:7px 10px;border-radius:6px;color:inherit;text-decoration:none}
+.A nav a.on{background:var(--pb-deep);color:#fff}
+.A nav a em{font-style:normal;background:#F2C14E;color:#2b2100;border-radius:9px;padding:0 7px;font-size:.72rem;font-weight:700}
+.A main{padding:20px 24px;background:#F6F9FA;min-width:0}
+.A h3{font-size:1.15rem;font-weight:700}
+.A .sub{color:var(--ink-2);font-size:.85rem}
+.A .axis,.A .row{display:grid;grid-template-columns:190px 1fr 64px;align-items:center;gap:12px}
+.A .axis{margin-top:18px;font-size:.7rem;color:#60707b}
+.A .ticks{display:grid;grid-template-columns:repeat(14,1fr)}
+.A .ticks span{border-left:1px solid #cfd9df;padding-left:3px}
+.A .grp{margin-top:14px;font-size:.78rem;font-weight:600;color:var(--pb-deep);display:flex;gap:10px;align-items:center}
+.A .grp::after{content:"";flex:1;height:1px;background:#cfd9df}
+.A .row{padding:5px 0;font-size:.86rem;border-bottom:1px solid #e6ecef}
+.A .who small{display:block;color:#60707b;font-size:.72rem}
+.A .track{position:relative;height:22px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/14 - 1px),#dfe7eb calc(100%/14 - 1px),#dfe7eb calc(100%/14))}
+.A .shift{position:absolute;top:0;bottom:0;left:14.28%;width:64.28%;background:#E1EEF3}
+.A .bar{position:absolute;top:4px;height:14px;border-radius:3px;background:var(--pb-deep)}
+.A .bar.late{background:repeating-linear-gradient(135deg,#B45309 0 5px,#d98324 5px 10px)}
+.A .bar.ot{background:#0B2230}
+.A .bar.leave{background:none;border:2px dashed var(--pb-deep);top:3px;height:16px}
+.A .bar.now{background:linear-gradient(90deg,var(--pb-deep) 70%,var(--pb-light))}
+.A .tot{text-align:right;font-weight:600}
+.A .legend{display:flex;gap:18px;font-size:.75rem;color:var(--ink-2);margin-top:12px;flex-wrap:wrap}
+.A .legend i{display:inline-block;width:22px;height:9px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.A .mob{padding:18px 18px 0;height:100%;display:flex;flex-direction:column;background:#F6F9FA}
+.A .mob .hd{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--ink-2)}
+.A .clock{font-size:3.2rem;font-weight:700;letter-spacing:-.02em;line-height:1;margin-top:18px}
+.A .where{font-size:.92rem;margin-top:6px;color:var(--ok);font-weight:600}
+.A .day{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.A .day b{font-size:.82rem}
+.A .day .track{margin-top:10px;height:26px}
+.A .day .ticks{font-size:.62rem;color:#60707b;margin-top:4px;grid-template-columns:repeat(7,1fr)}
+.A .btn{margin-top:auto;margin-bottom:22px;border:0;border-radius:14px;background:var(--pb-deep);color:#fff;font:700 1.25rem 'Anuphan';padding:20px;box-shadow:0 10px 18px -10px rgba(8,120,164,.8)}
+.A .selfie{display:flex;gap:12px;align-items:center;margin-top:16px;font-size:.85rem}
+.A .selfie div{width:54px;height:54px;border-radius:50%;background:var(--pb-pale);border:2px solid var(--pb-deep);display:grid;place-items:center;color:var(--pb-deep);font-weight:700}
+
+/* ================= B — กริดก่อสร้าง (construction grid specimen) ================= */
+.B{--cell:28px;font-family:'Noto Sans Thai',sans-serif}
+.B .grid{background-color:#fff;background-image:linear-gradient(#CDEAF5 1px,transparent 1px),linear-gradient(90deg,#CDEAF5 1px,transparent 1px);background-size:var(--cell) var(--cell)}
+.B .disp{font-family:'Chakra Petch',sans-serif;font-weight:700;letter-spacing:-.02em;line-height:.95}
+.B .app{flex:1;display:grid;grid-template-columns:calc(var(--cell)*7) 1fr;min-height:0}
+.B nav{border-right:2px solid var(--ink);padding:calc(var(--cell)) 0 0;font-size:.86rem;background:#fff}
+.B nav .logo{padding:0 16px;height:calc(var(--cell)*2);white-space:nowrap;font-size:.9rem;font-family:'Chakra Petch';font-weight:700}
+.B nav a{display:flex;justify-content:space-between;align-items:center;height:var(--cell);padding:0 var(--cell);color:var(--ink);text-decoration:none;border-top:1px solid #CDEAF5}
+.B nav a.on{background:var(--pb-deep);color:#fff}
+.B nav a em{font:700 .8rem 'Chakra Petch';font-style:normal}
+.B nav h6{height:var(--cell);padding:0 var(--cell);display:flex;align-items:end;font-size:.7rem;font-weight:600;color:var(--pb-deep);margin-top:var(--cell)}
+.B main{padding:var(--cell);min-width:0}
+.B .head{display:flex;justify-content:space-between;align-items:end;height:calc(var(--cell)*2)}
+.B .head h3{font-size:1.1rem;font-weight:700}
+.B .big{display:grid;grid-template-columns:repeat(4,1fr);margin-top:var(--cell);border:2px solid var(--ink);background:#fff}
+.B .big div{padding:10px 14px;height:calc(var(--cell)*4);border-right:1px solid var(--ink);display:flex;flex-direction:column;justify-content:space-between}
+.B .big div:last-child{border-right:0}
+.B .big div.fill{background:var(--pb-deep);color:#fff}
+.B .big .disp{font-size:3.4rem}
+.B .big small{font-size:.8rem;font-weight:500}
+.B table{width:100%;border-collapse:collapse;margin-top:var(--cell);font-size:.86rem;background:rgba(255,255,255,.92)}
+.B th{height:var(--cell);text-align:left;font-weight:600;font-size:.74rem;border-bottom:2px solid var(--ink);padding:0 8px;color:var(--ink-2)}
+.B td{height:var(--cell);padding:0 8px;border-bottom:1px solid #CDEAF5}
+.B td.n,.B th.n{text-align:right;font-family:'Chakra Petch';font-weight:600}
+.B .st{font-size:.76rem;font-weight:600;padding:1px 8px;border:1.5px solid currentColor}
+.B .st.ok{color:var(--ok)} .B .st.w{color:var(--warn)} .B .st.b{color:var(--bad)} .B .st.i{color:var(--pb-deep)}
+.B .mob{height:100%;display:flex;flex-direction:column;--cell:28px}
+.B .mob .top{display:flex;justify-content:space-between;padding:14px 16px 0;font-size:.78rem;font-weight:600}
+.B .mob .disp.time{font-size:5.7rem;padding:30px 14px 0;color:var(--ink)}
+.B .mob .disp.time span{color:var(--pb-deep)}
+.B .mob .meta{padding:6px 16px;font-size:.9rem}
+.B .mob .meta b{display:block;font-size:1.05rem}
+.B .mob .cells{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink);margin-top:auto}
+.B .mob .cells button{height:calc(var(--cell)*4);border:0;border-right:2px solid var(--ink);font:700 1.3rem 'Noto Sans Thai';background:var(--pb-deep);color:#fff}
+.B .mob .cells button+button{border-right:0;background:#fff;color:var(--ink)}
+.B .mob .strip{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink);font-size:.74rem;background:#fff}
+.B .mob .strip div{padding:8px 10px;border-right:1px solid var(--ink)}
+.B .mob .strip div:last-child{border:0}
+.B .mob .strip b{display:block;font:700 1.15rem 'Chakra Petch'}
+
+/* ================= C — ป้ายหน้างาน (site label grammar) ================= */
+.C{font-family:'Bai Jamjuree','Noto Sans Thai',sans-serif}
+.C .hz{background:repeating-linear-gradient(135deg,#0E1820 0 10px,#fff 10px 20px)}
+.C .app{flex:1;display:grid;grid-template-columns:220px 1fr;min-height:0}
+.C nav{background:#0E1820;color:#fff;padding:14px 0;font-size:.9rem;display:flex;flex-direction:column}
+.C nav .logo{padding:4px 16px 14px;font-weight:700}
+.C nav a{display:flex;align-items:center;gap:10px;padding:8px 16px;color:#C9D3DA;text-decoration:none;font-weight:500}
+.C nav a::before{content:"";width:8px;height:8px;border:1.5px solid #5d6c77}
+.C nav a.on{color:#fff;background:#18262F}
+.C nav a.on::before{background:var(--pb);border-color:var(--pb)}
+.C nav a em{margin-left:auto;font-style:normal;background:#fff;color:#0E1820;font-weight:700;font-size:.72rem;padding:0 6px}
+.C nav .foot{margin-top:auto;height:14px}
+.C main{padding:22px 26px;background:#fff;min-width:0}
+.C .plate{display:inline-block;border:2.5px solid #0E1820;padding:2px 12px;font-weight:700;font-size:1.25rem;letter-spacing:.01em}
+.C .plate.s{font-size:.78rem;border-width:2px;padding:0 8px}
+.C .plate.blue{background:var(--pb-deep);border-color:var(--pb-deep);color:#fff}
+.C .bar4{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:18px;border:2.5px solid #0E1820}
+.C .bar4 div{padding:12px 14px;border-right:2.5px solid #0E1820}
+.C .bar4 div:last-child{border:0}
+.C .bar4 b{display:block;font-size:2.3rem;font-weight:700;line-height:1}
+.C .bar4 span{font-size:.82rem;font-weight:600}
+.C .bar4 .alert{background:#0E1820;color:#fff;position:relative}
+.C .bar4 .alert::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:repeating-linear-gradient(135deg,#F2C14E 0 8px,#0E1820 8px 16px)}
+.C table{width:100%;border-collapse:collapse;margin-top:20px;font-size:.88rem}
+.C th{text-align:left;font-size:.76rem;font-weight:700;padding:6px 8px;border-bottom:2.5px solid #0E1820}
+.C td{padding:7px 8px;border-bottom:1px solid #d9e0e5}
+.C td.n,.C th.n{text-align:right}
+.C tr.off td{color:#7b8790;background:repeating-linear-gradient(135deg,transparent 0 9px,#eef1f3 9px 18px)}
+.C .tag{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.78rem}
+.C .tag::before{content:"";width:10px;height:10px;background:currentColor;border-radius:50%}
+.C .tag.ok{color:var(--ok)} .C .tag.w{color:var(--warn)} .C .tag.b{color:var(--bad)} .C .tag.i{color:var(--pb-deep)}
+.C .mob{height:100%;display:flex;flex-direction:column;background:#fff}
+.C .mob .band{height:16px}
+.C .mob .in{padding:16px 18px;flex:1;display:flex;flex-direction:column}
+.C .mob .site{margin-top:14px}
+.C .mob .clock{font-size:4rem;font-weight:700;line-height:1;margin-top:14px}
+.C .mob .date{font-weight:600;color:var(--ink-2)}
+.C .mob .okline{margin-top:14px;border:2.5px solid var(--ok);color:var(--ok);padding:8px 12px;font-weight:700;font-size:.92rem}
+.C .mob button{border:2.5px solid #0E1820;font:700 1.35rem 'Bai Jamjuree';padding:20px;width:100%}
+.C .mob .go{margin-top:auto;background:var(--pb-deep);border-color:var(--pb-deep);color:#fff}
+.C .mob .out{margin-top:10px;background:#fff;color:#0E1820}
+.C .mob .mascot{display:flex;gap:10px;align-items:center;margin-top:16px;font-size:.84rem;font-weight:500}
+.C .mob .mascot i{width:46px;height:46px;border-radius:50%;border:2.5px dashed #0E1820;display:grid;place-items:center;font-style:normal;font-size:.62rem;text-align:center;line-height:1.1}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div>
+    <h1>ACME-HRMS — 3 แนวทางออกแบบ</h1>
+    <p>ทั้งสามแบบยึดสีฟ้า PB จากโลโก้ พื้นสว่าง (อ่านกลางแดดที่หน้างานได้ และ HR นั่งดูทั้งวันไม่ล้า) และใช้มาสคอตเฉพาะจุด — ต่างกันที่ "ภาษาภาพ" ของทั้งระบบ แต่ละแบบแสดง 2 จอที่ใช้บ่อยสุด: ลงเวลาบนมือถือ และหน้าเวลาวันนี้ของ HR</p>
+  </div>
+  <div class="note">ข้อมูลในภาพเป็น<strong>ข้อมูลตัวอย่าง</strong> · โลโก้/มาสคอตเป็นตำแหน่งวาง — ใช้ไฟล์จริงเมื่อได้ต้นฉบับ</div>
+</header>
+
+<!-- ============ A ============ -->
+<section class="dir A">
+  <h2>A · ตารางงาน <span>เวลาทุกคนคือแท่งบนแกนเวลา เหมือน bar chart แผนงานก่อสร้าง</span></h2>
+  <div class="pitch">
+    <p>คนก่อสร้างอ่านแผนงานแบบแท่ง (bar chart / Gantt) กันทุกสัปดาห์ แบบนี้เอาภาษานั้นมาใช้กับเวลาทำงาน: หนึ่งคนหนึ่งวันคือหนึ่งแท่งบนแกน 06–20 น. แถบฟ้าอ่อนคือช่วงกะ มาสายเป็นลายส้ม OT เป็นแท่งเข้มต่อท้าย ลาเป็นกรอบประ — มองแวบเดียวรู้ทั้งไซต์ ไม่ต้องอ่านตัวเลขทีละช่อง บนมือถือ พนักงานเห็นแท่งของวันนี้ยาวขึ้นเรื่อย ๆ</p>
+    <ul>
+      <li>เด่น: หน้า HR อ่านเร็วที่สุด เห็นความผิดปกติเป็นรูปทรง</li>
+      <li>ใช้ได้ทั้งระบบ: ลา = แท่งบนปฏิทิน, OT = แท่งต่อท้าย, งวด = แถบเดือน</li>
+      <li>ความเสี่ยง: ต้องทำ component แท่งเวลาเองบน Filament (ตารางปกติยังมีให้สลับดู)</li>
+    </ul>
+  </div>
+  <div class="stage">
+    <div class="phone"><div class="mob">
+      <div class="hd"><span class="logo"><svg width="26" height="20" viewBox="0 0 26 20"><rect x="0" y="2" width="11" height="16" fill="#A9DDF0"/><rect x="13" y="2" width="13" height="16" rx="6" fill="#0878A4"/></svg> ACME-HRMS</span><span>65005 · สมชาย</span></div>
+      <div class="clock num">07:52</div>
+      <div class="where">อยู่ในพื้นที่ · หน้างาน Alpha (ห่าง 38 ม.)</div>
+      <div class="day"><b>วันนี้ พฤหัสบดี 17 ก.ย. 2569</b>
+        <div class="track"><div class="shift"></div><div class="bar now" style="left:13.5%;width:3%"></div></div>
+        <div class="ticks"><span>06</span><span>08</span><span>10</span><span>12</span><span>14</span><span>16</span><span>18</span></div>
+      </div>
+      <div class="selfie"><div>รูป</div><span>ถ่ายรูปตัวเองแล้ว · แตะเพื่อถ่ายใหม่</span></div>
+      <button class="btn">ลงเวลาเข้างาน</button>
+    </div></div>
+
+    <div class="desk"><div class="chrome"><i></i><i></i><i></i><b>hr.example.com/admin/attendance</b></div>
+      <div class="app">
+        <nav>
+          <div class="logo"><svg width="26" height="20" viewBox="0 0 26 20"><rect x="0" y="2" width="11" height="16" fill="#A9DDF0"/><rect x="13" y="2" width="13" height="16" rx="6" fill="#12A0CF"/></svg> ACME HR</div>
+          <a href="#">ภาพรวม</a>
+          <h6>ลงเวลา</h6><a class="on" href="#">เวลาวันนี้</a><a href="#">การสแกน</a><a href="#">งวดเวลา</a>
+          <h6>ลา / OT</h6><a href="#">ใบลา <em>3</em></a><a href="#">คำขอ OT <em>1</em></a><a href="#">ปรับเวลา</a>
+          <h6>พนักงาน</h6><a href="#">ทะเบียนพนักงาน</a><a href="#">หน่วยงาน</a>
+        </nav>
+        <main>
+          <h3>เวลาวันนี้ · พฤหัสบดี 17 ก.ย. 2569</h3>
+          <div class="sub">มาแล้ว 61 จาก 74 คน · สาย 4 · ลา 3 · ยังไม่สแกน 6</div>
+          <div class="axis"><span></span><div class="ticks"><span>06</span><span>07</span><span>08</span><span>09</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span></div><span></span></div>
+
+          <div class="grp">D012 ฝ่ายก่อสร้างโครงการ Alpha</div>
+          <div class="row"><div class="who">สมชาย ใจมั่น<small>65005 · โฟร์แมน</small></div><div class="track"><div class="shift"></div><div class="bar" style="left:13.5%;width:65%"></div><div class="bar ot" style="left:80%;width:12%"></div></div><div class="tot num">10:40</div></div>
+          <div class="row"><div class="who">วิไล ทองดี<small>65012 · วิศวกรสนาม</small></div><div class="track"><div class="shift"></div><div class="bar late" style="left:14.3%;width:3.2%"></div><div class="bar" style="left:17.5%;width:61%"></div></div><div class="tot num">8:33</div></div>
+          <div class="row"><div class="who">อนันต์ ศรีสุข<small>65020 · สโตร์</small></div><div class="track"><div class="shift"></div><div class="bar leave" style="left:14.3%;width:64.2%"></div></div><div class="tot">ลาป่วย</div></div>
+          <div class="grp">D018 ฝ่ายก่อสร้างโครงการ Bravo</div>
+          <div class="row"><div class="who">ประเสริฐ แก้วมณี<small>66003 · ผู้จัดการโครงการ</small></div><div class="track"><div class="shift"></div><div class="bar" style="left:12.8%;width:66%"></div></div><div class="tot num">9:14</div></div>
+          <div class="row"><div class="who">กมล บุญเรือง<small>66017 · โฟร์แมน</small></div><div class="track"><div class="shift"></div><div class="bar" style="left:13.9%;width:30%"></div></div><div class="tot" style="color:var(--warn)">ไม่ครบ</div></div>
+          <div class="row"><div class="who">สุนีย์ พรหมมา<small>66021 · ธุรการไซต์</small></div><div class="track"><div class="shift"></div></div><div class="tot" style="color:var(--bad)">ขาด</div></div>
+          <div class="legend"><span><i style="background:#E1EEF3"></i>ช่วงกะ</span><span><i style="background:var(--pb-deep)"></i>เวลาทำงาน</span><span><i style="background:repeating-linear-gradient(135deg,#B45309 0 5px,#d98324 5px 10px)"></i>สาย</span><span><i style="background:#0B2230"></i>OT อนุมัติแล้ว</span><span><i style="border:2px dashed var(--pb-deep);height:7px"></i>ลา</span></div>
+        </main>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ B ============ -->
+<section class="dir B">
+  <h2>B · กริดก่อสร้าง <span>ทุกอย่างวางบนกริดฟ้าแบบกระดาษกราฟ ตัวเลขใหญ่ประกอบจากช่องกริด</span></h2>
+  <div class="pitch">
+    <p>โลโก้ PB เองก็เป็นรูปทรงเรขาคณิตที่ "ก่อ" ขึ้นจากบล็อก แบบนี้ขยายความคิดนั้นทั้งระบบ: พื้นเป็นกริดฟ้าจางแบบกระดาษเขียนแบบที่มองเห็นจริง ทุกองค์ประกอบสูงเป็นจำนวนช่องพอดี เส้นดำหนาแบ่งพื้นที่เหมือน title block ของแบบก่อสร้าง ตัวเลขสำคัญ (เวลา, จำนวนคน) ใช้ตัวเหลี่ยมขนาดมหึมาที่เข้าชุดกับ wordmark "ACME" — หน้าลงเวลามือถือคือเวลาตัวโตเต็มจอกับปุ่มสองช่อง</p>
+    <ul>
+      <li>เด่น: เป็นเอกลักษณ์ที่สุด ดูเป็นบริษัทวิศวกรรม จำได้ตั้งแต่แรกเห็น</li>
+      <li>ใช้ได้ทั้งระบบ: ตาราง/ฟอร์ม/เมนูลงล็อกกริดเดียวกัน หนาแน่นได้โดยไม่รก</li>
+      <li>ความเสี่ยง: เส้นกริดต้องจางพอ ไม่งั้นรบกวนตารางข้อมูลยาว ๆ (แก้ด้วยพื้นขาวทึบใต้ตาราง)</li>
+    </ul>
+  </div>
+  <div class="stage">
+    <div class="phone"><div class="mob grid">
+      <div class="top"><span class="logo"><svg width="26" height="20" viewBox="0 0 26 20"><rect x="0" y="2" width="11" height="16" fill="#A9DDF0"/><rect x="13" y="2" width="13" height="16" rx="6" fill="#0878A4"/></svg> ACME</span><span>65005</span></div>
+      <div class="disp time num">07<span>:</span>52</div>
+      <div class="meta"><b>หน้างาน Alpha</b>อยู่ในพื้นที่ · ห่างจุด 38 ม. · ถ่ายรูปแล้ว</div>
+      <div class="strip"><div>เข้า<b>—</b></div><div>ออก<b>—</b></div><div>ลาคงเหลือ<b>6 วัน</b></div></div>
+      <div class="cells"><button>เข้างาน</button><button>ออกงาน</button></div>
+    </div></div>
+
+    <div class="desk"><div class="chrome"><i></i><i></i><i></i><b>hr.example.com/admin</b></div>
+      <div class="app grid">
+        <nav>
+          <div class="logo"><span class="logo"><svg width="26" height="20" viewBox="0 0 26 20"><rect x="0" y="2" width="11" height="16" fill="#A9DDF0"/><rect x="13" y="2" width="13" height="16" rx="6" fill="#0878A4"/></svg> ACME HR</span></div>
+          <a class="on" href="#">ภาพรวม</a>
+          <h6>ลงเวลา</h6><a href="#">เวลาวันนี้</a><a href="#">การสแกน</a><a href="#">งวดเวลา</a>
+          <h6>ลา / OT</h6><a href="#">ใบลา <em>3</em></a><a href="#">คำขอ OT <em>1</em></a><a href="#">ปรับเวลา</a>
+          <h6>พนักงาน</h6><a href="#">ทะเบียนพนักงาน</a><a href="#">หน่วยงาน</a>
+        </nav>
+        <main>
+          <div class="head"><h3>วันนี้ · พฤหัสบดี 17 ก.ย. 2569</h3><span style="font-size:.8rem">งวด ก.ย. 2569 · เปิดอยู่</span></div>
+          <div class="big">
+            <div class="fill"><small>มาแล้ว</small><span class="disp num">61</span></div>
+            <div><small>สาย</small><span class="disp num">04</span></div>
+            <div><small>ยังไม่สแกน</small><span class="disp num">06</span></div>
+            <div><small>รอฉันอนุมัติ</small><span class="disp num">04</span></div>
+          </div>
+          <table>
+            <tr><th>รหัส</th><th>หน่วยงาน</th><th class="n">คน</th><th class="n">มา</th><th class="n">สาย</th><th class="n">ลา</th><th class="n">ยังไม่สแกน</th><th>สถานะ</th></tr>
+            <tr><td>D010</td><td>ฝ่ายก่อสร้างโครงการ Foxtrot</td><td class="n">7</td><td class="n">7</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td><span class="st ok">ครบ</span></td></tr>
+            <tr><td>D012</td><td>ฝ่ายก่อสร้างโครงการ Alpha</td><td class="n">6</td><td class="n">5</td><td class="n">1</td><td class="n">1</td><td class="n">0</td><td><span class="st w">มีสาย</span></td></tr>
+            <tr><td>D013</td><td>ฝ่ายก่อสร้างโครงการ The Echo</td><td class="n">3</td><td class="n">3</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td><span class="st ok">ครบ</span></td></tr>
+            <tr><td>D018</td><td>ฝ่ายก่อสร้างโครงการ Bravo Bravo</td><td class="n">17</td><td class="n">13</td><td class="n">2</td><td class="n">1</td><td class="n">3</td><td><span class="st b">ขาด 3</span></td></tr>
+            <tr><td>D007</td><td>ฝ่ายทรัพยากรบุคคล</td><td class="n">6</td><td class="n">6</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td><span class="st ok">ครบ</span></td></tr>
+            <tr><td>D009</td><td>หน่วยงานรถส่วนกลาง</td><td class="n">11</td><td class="n">8</td><td class="n">1</td><td class="n">0</td><td class="n">3</td><td><span class="st i">ออกนอกพื้นที่</span></td></tr>
+          </table>
+        </main>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ C ============ -->
+<section class="dir C">
+  <h2>C · ป้ายหน้างาน <span>ภาษาป้ายไซต์ก่อสร้าง: แผ่นป้ายขอบดำ ตัวหนา ลายทแยงเตือน จุดสีบอกสถานะ</span></h2>
+  <div class="pitch">
+    <p>ทุกคนในบริษัทเดินผ่านป้ายไซต์งานทุกวัน — ป้ายบังคับสีฟ้า ป้ายชื่อโซนขอบดำ แถบทแยงเตือนอันตราย แบบนี้ใช้ไวยากรณ์เดียวกัน: หัวข้อทุกหน้าคือ "แผ่นป้าย" ขอบดำหนา สิ่งที่ต้องระวัง (ยังไม่สแกน, งวดล็อก, เครื่องออฟไลน์) ได้แถบทแยงเหลือง-ดำ แถวที่ใช้ไม่ได้ถูกขีดทแยงจาง สีฟ้า PB สงวนไว้ให้ "สิ่งที่ต้องทำ" เท่านั้น ตัวหนังสือหนา คอนทราสต์สูงสุดในสามแบบ อ่านกลางแดดดีที่สุด</p>
+    <ul>
+      <li>เด่น: ชัด ตรง แข็งแรง คนหน้างานคุ้นตาทันที ปุ่มใหญ่กดง่าย</li>
+      <li>ใช้ได้ทั้งระบบ: ป้าย = หัวข้อ/สถานะ/แจ้งเตือน, ลายทแยง = เตือน/ปิดใช้, จุดสี = สถานะ</li>
+      <li>ความเสี่ยง: ดู "ดุ" กว่าแบบอื่น — ใช้มาสคอตช่วยลดความแข็งในหน้าพนักงาน</li>
+    </ul>
+  </div>
+  <div class="stage">
+    <div class="phone"><div class="mob">
+      <div class="band hz"></div>
+      <div class="in">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span class="logo" style="font-weight:700"><svg width="26" height="20" viewBox="0 0 26 20"><rect x="0" y="2" width="11" height="16" fill="#A9DDF0"/><rect x="13" y="2" width="13" height="16" rx="6" fill="#0878A4"/></svg> ACME</span><span class="plate s">65005</span></div>
+        <div class="site"><span class="plate">ลงเวลา</span></div>
+        <div class="clock num">07:52</div>
+        <div class="date">พฤหัสบดี 17 ก.ย. 2569</div>
+        <div class="okline">อยู่ในพื้นที่ — หน้างาน Alpha · 38 ม.</div>
+        <div class="mascot"><i>มาสคอต<br>+ รูปคุณ</i><span>ถ่ายรูปแล้ว พร้อมลงเวลา</span></div>
+        <button class="go">เข้างาน</button>
+        <button class="out">ออกงาน</button>
+      </div>
+    </div></div>
+
+    <div class="desk"><div class="chrome"><i></i><i></i><i></i><b>hr.example.com/admin</b></div>
+      <div class="app">
+        <nav>
+          <div class="logo"><span class="logo"><svg width="26" height="20" viewBox="0 0 26 20"><rect x="0" y="2" width="11" height="16" fill="#A9DDF0"/><rect x="13" y="2" width="13" height="16" rx="6" fill="#12A0CF"/></svg> ACME HR</span></div>
+          <a class="on" href="#">ภาพรวม</a><a href="#">เวลาวันนี้</a><a href="#">การสแกน</a><a href="#">งวดเวลา</a>
+          <a href="#">ใบลา <em>3</em></a><a href="#">คำขอ OT <em>1</em></a><a href="#">ปรับเวลา</a>
+          <a href="#">ทะเบียนพนักงาน</a><a href="#">หน่วยงาน</a><a href="#">รายงาน</a>
+          <div class="foot hz" style="opacity:.35"></div>
+        </nav>
+        <main>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="plate">ภาพรวมวันนี้</span><span class="plate s blue">งวด ก.ย. 2569 · เปิดอยู่</span></div>
+          <div class="bar4">
+            <div><b class="num">61</b><span>มาแล้ว จาก 74</span></div>
+            <div><b class="num">4</b><span>สาย</span></div>
+            <div class="alert"><b class="num">6</b><span>ยังไม่สแกน</span></div>
+            <div><b class="num">4</b><span>รอฉันอนุมัติ</span></div>
+          </div>
+          <table>
+            <tr><th>พนักงาน</th><th>หน่วยงาน</th><th class="n">เข้า</th><th class="n">ออก</th><th class="n">สาย (นาที)</th><th>สถานะ</th></tr>
+            <tr><td>65005 สมชาย ใจมั่น</td><td>Alpha</td><td class="n num">07:52</td><td class="n num">—</td><td class="n"></td><td><span class="tag ok">มาปกติ</span></td></tr>
+            <tr><td>65012 วิไล ทองดี</td><td>Alpha</td><td class="n num">08:27</td><td class="n num">—</td><td class="n num">27</td><td><span class="tag w">สาย</span></td></tr>
+            <tr><td>65020 อนันต์ ศรีสุข</td><td>Alpha</td><td class="n">—</td><td class="n">—</td><td class="n"></td><td><span class="tag i">ลาป่วย</span></td></tr>
+            <tr><td>66003 ประเสริฐ แก้วมณี</td><td>Bravo Bravo</td><td class="n num">07:41</td><td class="n num">—</td><td class="n"></td><td><span class="tag ok">มาปกติ</span></td></tr>
+            <tr><td>66021 สุนีย์ พรหมมา</td><td>Bravo Bravo</td><td class="n">—</td><td class="n">—</td><td class="n"></td><td><span class="tag b">ยังไม่สแกน</span></td></tr>
+            <tr class="off"><td>64008 ธีระ วงศ์ไทย</td><td>Delta</td><td class="n">—</td><td class="n">—</td><td class="n"></td><td>วันหยุดประจำสัปดาห์</td></tr>
+          </table>
+        </main>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+</body>
+</html>

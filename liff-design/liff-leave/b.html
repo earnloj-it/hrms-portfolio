@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แบบ B · แถวรายการ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+  /* B · แถวรายการ: หนึ่งเรื่องหนึ่งแถว ชื่อซ้าย ค่าที่เลือกขวา แบบหน้าตั้งค่าในมือถือ — ไม่มีหัวช่อง ไม่มีกล่องกรอกซ้อน */
+  main { gap: 6px; }
+  h2 { margin: 12px 4px 2px; font-size: .82rem; font-weight: 500; color: var(--ink-3); }
+  h2:first-child { margin-top: 0; }
+  .group { overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: 20px; }
+  .f { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 0 14px 0 16px; transition: background .2s; }
+  .f + .f { border-top: 1px solid var(--line); }
+  .f > span { flex: none; color: var(--ink-2); font-size: .93rem; }
+  .f select, .f input { flex: 1; min-width: 0; padding: 15px 0; border: 0; border-radius: 0; background-color: transparent; font-weight: 500; text-align: right; text-align-last: right; text-overflow: ellipsis; }
+  .f select { padding-right: 28px; background-position: right 0 center; }
+  .f select:focus, .f input:focus { box-shadow: none; }
+  .f:focus-within { background: var(--hr-pale); }
+  .f select:invalid, .f .empty { color: var(--hr); font-weight: 500; }
+  .f.ro b { flex: 1; font-weight: 500; text-align: right; font-variant-numeric: tabular-nums; }
+  .f.sub { padding-left: 30px; } .f.sub > span::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 10px; border-left: 1.5px solid var(--field); border-bottom: 1.5px solid var(--field); border-radius: 0 0 0 3px; vertical-align: 3px; }
+  .hint { margin: 6px 6px 0; font-size: .8rem; color: var(--ink-3); }
+  .f input[type=file] { padding: 12px 0; font-size: .85rem; color: var(--ink-3); }
+  ::file-selector-button { margin-right: 8px; padding: 4px 12px; border: 1px solid #e3b7c7; border-radius: 999px; background: #fff; color: var(--hr-deep); font: inherit; font-weight: 500; }
+  .total { font-size: .8rem; color: var(--ink-3); font-weight: 400; }
+  button { margin-top: 14px; }
+  .edit { display: block; margin-top: 8px; color: var(--hr-deep); font-size: .92rem; font-weight: 500; text-align: center; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span><b>ACME HR</b>งานบุคคล</span><a class="back" href="#"><svg class="ic" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg>ลางาน</a></div>
+  <h1 id="title">ยื่นใบลา</h1>
+</header>
+<main id="form">
+  <h2>ลาเรื่องอะไร</h2>
+  <div class="group">
+    <label class="f"><span>ประเภท</span><select id="type" required></select></label>
+    <label class="f sub" id="rRow"><span>สาเหตุ</span><select id="reason" required></select></label>
+    <label class="f sub" id="wRow"><span>ผู้เกี่ยวข้อง</span><select id="who" required></select></label>
+  </div>
+  <p class="hint" id="whyHint">ลากิจเลือกได้เฉพาะเหตุในรายการ เหตุอื่นใช้ลาพักร้อน</p>
+  <h2>ลาเมื่อไร</h2>
+  <div class="group">
+    <label class="f"><span>ตั้งแต่</span><input id="start" type="date" value="2026-12-14"></label>
+    <label class="f"><span>ถึง</span><input id="end" type="date" value="2026-12-14"></label>
+    <label class="f"><span>ช่วงเวลา</span><select id="part"></select></label>
+    <label class="f sub" id="hRow"><span>จำนวนชั่วโมง</span><select id="hours"></select></label>
+    <div class="f ro"><span>ใช้สิทธิ</span><b id="tally"></b></div>
+  </div>
+  <button id="check">ตรวจสอบ</button>
+</main>
+<main id="sum" hidden>
+  <h2>สรุป</h2>
+  <div class="group" id="facts"></div>
+  <h2>ก่อนส่ง</h2>
+  <div class="group">
+    <label class="f"><span>ผู้ปฏิบัติงานแทน</span><select id="sub" required></select></label>
+    <label class="f"><span>หลักฐาน</span><input id="file" type="file"></label>
+  </div>
+  <p class="hint" id="fileHint"></p>
+  <button>ยืนยันส่งใบลา</button>
+  <a class="edit" href="#" id="back">แก้ไข</a>
+</main>
+<script src="base.js"></script>
+<script>
+  const s = { type: 1, reason: 'งานศพบุคคลในครอบครัว', who: 'มารดา', start: '2026-12-14', end: '2026-12-14', part: 'full', hours: 2 };
+  fill($('#type'), TYPES.map((t) => [t.name, t.id]), 'เลือก', s.type);
+  fill($('#hours'), [1, 2, 3, 4, 5, 6, 7].map((h) => [`${h} ชั่วโมง`, h]), null, s.hours);
+  fill($('#sub'), TEAM.map((n) => [n]), 'เลือกจากทีม');
+  function draw() {
+    const t = typeOf(s.type), list = t?.why ? REASONS[t.why] : [];
+    $('#rRow').hidden = $('#wRow').hidden = $('#whyHint').hidden = !list.length;
+    fill($('#reason'), list.map(([n]) => [n]), 'เลือก', s.reason);
+    s.reason = $('#reason').value;
+    fill($('#who'), (list.find(([n]) => n === s.reason)?.[1] ?? []).map((n) => [n]), 'เลือก', s.who);
+    s.who = $('#who').value;
+    if (t?.noHour && s.part === 'hour') s.part = 'full';
+    fill($('#part'), Object.entries(PARTS).filter(([v]) => !(v === 'hour' && t?.noHour)).map(([v, n]) => [n, v]), null, s.part);
+    $('#hRow').hidden = s.part !== 'hour';
+    const f = figures(s);
+    $('#tally').innerHTML = `${num(f.days)} <span class="total">· ${f.after === null ? t.left : 'เหลือ ' + num(f.after)}</span>`;
+  }
+  for (const [id, key, cast] of [['type', 'type', Number], ['reason', 'reason', String], ['who', 'who', String], ['part', 'part', String], ['hours', 'hours', Number], ['end', 'end', String]])
+    $('#' + id).onchange = (e) => { s[key] = cast(e.target.value); if (key === 'reason') s.who = ''; draw(); };
+  $('#start').onchange = (e) => { s.start = e.target.value; if (s.end < s.start) $('#end').value = s.end = s.start; draw(); };
+  $('#check').onclick = () => {
+    const t = typeOf(s.type), f = figures(s);
+    $('#facts').innerHTML = [['ประเภท', t.name], ...(t.why ? [['สาเหตุ', s.reason], ['ผู้เกี่ยวข้อง', s.who]] : []),
+      ['วันที่', s.start === s.end ? thaiDate(s.start) : `${thaiDate(s.start)} – ${thaiDate(s.end)}`], ['ช่วงเวลา', PARTS[s.part]], ['ใช้สิทธิ', num(f.days)],
+      ...(f.after === null ? [] : [['คงเหลือหลังลา', num(f.after)]]), ['วันลารวมทั้งปี', `${num(f.year)} <span class="total">/ เกณฑ์ 16</span>`]]
+      .map(([k, v]) => `<div class="f ro"><span>${k}</span><b>${v}</b></div>`).join('');
+    $('#fileHint').textContent = t.proof ? 'ประเภทนี้ต้องแนบหลักฐาน' : 'หลักฐานแนบภายหลังได้ที่หน้าลางาน';
+    $('#form').hidden = true; $('#sum').hidden = false; $('#title').textContent = 'ตรวจสอบใบลา'; scrollTo(0, 0);
+  };
+  $('#back').onclick = (e) => { e.preventDefault(); $('#form').hidden = false; $('#sum').hidden = true; $('#title').textContent = 'ยื่นใบลา'; };
+  draw();
+</script>
+</body>
+</html>

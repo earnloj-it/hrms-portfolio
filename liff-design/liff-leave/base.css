@@ -1,0 +1,29 @@
+/* ฐานเดียวกับ acme-hrms/resources/views/liff/layout.blade.php (แบบ "บัตรพนักงาน") — ใช้เฉพาะตัวอย่างหน้าลา */
+:root { --hr: #c2185b; --hr-deep: #8e0f41; --hr-pale: #fbe3ec; --ok: #1b7f4b; --ok-pale: #e1f2e8; --ink: #1c1218; --ink-2: #4d3f46; --ink-3: #75666d; --line: #eadde2; --ground: #f7eff2; --soft: #f1e7eb; --warn: #a54a06; --warn-pale: #fdeed9; --bad: #b42318; --bad-pale: #fde7e4; --field: #d6c3cb;
+  --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e0f41' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9.5l6 6 6-6'/%3E%3C/svg%3E"); }
+* { box-sizing: border-box; }
+::selection { background: var(--hr); color: #fff; }
+html { scrollbar-width: none; }
+body { margin: 0; background: var(--ground); color: var(--ink); font-family: 'Prompt', system-ui, sans-serif; font-size: 16px; line-height: 1.5; caret-color: var(--hr); accent-color: var(--hr); -webkit-text-size-adjust: 100%; }
+.ic { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+header, main { max-width: 34rem; margin: 0 auto; }
+header { padding: 14px 16px 0; }
+.brand { display: flex; justify-content: space-between; align-items: center; min-height: 34px; font-size: .82rem; color: var(--ink-3); }
+.brand b { margin-right: 8px; font-size: .95rem; font-weight: 700; letter-spacing: .04em; color: var(--hr-deep); }
+.back { display: inline-flex; align-items: center; gap: 2px; padding: 4px 13px 4px 7px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--hr-deep); font-size: .85rem; font-weight: 500; text-decoration: none; }
+.back .ic { width: 18px; height: 18px; }
+h1 { margin: 10px 0 0; font-size: 1.45rem; font-weight: 600; line-height: 1.3; }
+main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 14px 16px 28px; }
+section { padding: 16px; background: #fff; border: 1px solid var(--line); border-radius: 20px; }
+label { display: block; margin: 16px 0 6px; font-size: .9rem; font-weight: 500; }
+label:first-child { margin-top: 0; }
+select, input { width: 100%; min-width: 0; padding: 12px 14px; border: 1px solid var(--field); border-radius: 12px; background: #fff; color: var(--ink); font: inherit; }
+select { appearance: none; padding-right: 42px; background: #fff var(--chev) right 12px center / 20px no-repeat; }
+select:focus, input:focus { outline: 0; border-color: var(--hr); box-shadow: 0 0 0 3px var(--hr-pale); }
+:focus-visible { outline: 2px solid var(--hr); outline-offset: 2px; }
+.muted { font-size: .82rem; color: var(--ink-3); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+button { display: block; width: 100%; padding: 15px; border: 1px solid var(--hr); border-radius: 14px; background: var(--hr); color: #fff; font: inherit; font-weight: 600; cursor: pointer; box-shadow: 0 12px 18px -14px rgba(142, 15, 65, .9); transition: transform .18s cubic-bezier(.16, 1, .3, 1); }
+button:active { transform: scale(.98); }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

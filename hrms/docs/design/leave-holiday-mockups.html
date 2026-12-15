@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ภาพร่าง ปฏิทินลา + วันหยุดประจำปี ในหน้าเดียว ACME-HRMS — 3 แบบ (ชื่อคนลาเป็นชื่อสมมติ)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ภาพร่างรวม "วันหยุดประจำปี" เข้าหน้า "ปฏิทินลา" — วันหยุด 18 วันของปี 2569 เป็นข้อมูลจริง; ชื่อคนลาเป็นชื่อสมมติ; ภาษาภาพ "ตารางงาน" ตาม DESIGN.md */
+:root {
+    --pb-deep: #0878a4; --pb-light: #a9ddf0; --pb-pale: #e6f5fb; --pb-navy: #0b2230;
+    --pb-ink: #0e1820; --pb-ink-2: #3c4a55; --pb-ink-3: #60707b; --pb-line: #d5dee4;
+    --pb-ground: #f6f9fa; --pb-shift: #e1eef3; --pb-ok: #1b7f4b; --pb-warn: #b45309; --pb-bad: #b42318;
+}
+* { box-sizing: border-box; margin: 0; }
+body { font-family: Anuphan, "Noto Sans Thai", "Leelawadee UI", sans-serif; background: #dfe7eb; color: var(--pb-ink); font-size: 15px; font-variant-numeric: tabular-nums; line-height: 1.5; padding: 28px 0 60px; }
+button, input, select { font: inherit; color: inherit; }
+ul { list-style: none; padding: 0; }
+.mock { width: 1580px; margin: 0 auto 64px; }
+.mock-tag { margin-bottom: 12px; display: flex; align-items: baseline; gap: 14px; }
+.mock-tag b { font-size: 1.6rem; }
+.mock-tag span { color: var(--pb-ink-2); }
+.pair { display: flex; gap: 28px; align-items: flex-start; }
+.screen, .phone { background: var(--pb-ground); border: 1px solid var(--pb-line); border-radius: 14px; display: grid; gap: 14px; align-content: start; }
+.screen { width: 1136px; padding: 26px 28px 28px; }
+.phone { width: 390px; padding: 18px 14px 20px; }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.top h1 { font-size: 1.7rem; font-weight: 700; line-height: 1.2; }
+.phone .top h1 { font-size: 1.35rem; }
+.btn { border: 1px solid var(--pb-line); background: #fff; border-radius: 8px; height: 40px; padding: 0 14px; font-weight: 600; white-space: nowrap; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.btn.is-main { background: var(--pb-deep); border-color: var(--pb-deep); color: #fff; }
+.btn.is-quiet { border-color: transparent; background: none; color: var(--pb-deep); padding-inline: 6px; }
+.btn.is-small { height: 32px; padding: 0 10px; font-size: 0.85rem; }
+.chev { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* แถบเครื่องมือ: เดือน + ตัวกรอง + สลับมุมมอง */
+.bar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: space-between; }
+.nav { display: inline-flex; gap: 6px; align-items: center; }
+.nav .btn { width: 40px; padding: 0; justify-content: center; color: var(--pb-deep); }
+.nav .btn.is-label { width: auto; padding: 0 14px; color: var(--pb-ink); font-size: 1.05rem; font-weight: 700; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pick { height: 40px; border: 1px solid var(--pb-line); border-radius: 8px; background: #fff; padding: 0 10px 0 12px; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; color: var(--pb-ink-2); }
+.seg { display: inline-flex; }
+.seg button { height: 40px; padding: 0 13px; border: 1px solid var(--pb-line); background: #fff; white-space: nowrap; cursor: pointer; margin-left: -1px; }
+.seg button:first-child { border-radius: 8px 0 0 8px; margin-left: 0; }
+.seg button:last-child { border-radius: 0 8px 8px 0; }
+.seg button.is-on { position: relative; background: var(--pb-deep); border-color: var(--pb-deep); color: #fff; font-weight: 600; }
+.phone .bar { gap: 8px; }
+.phone .nav { width: 100%; }
+.phone .nav .is-label { flex: 1; justify-content: center; }
+.phone .filters { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+.phone .pick { justify-content: space-between; height: 44px; }
+.phone .seg { grid-column: 1 / -1; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
+.phone .seg button { height: 44px; padding: 0 4px; }
+
+.sum { display: flex; flex-wrap: wrap; gap: 4px 26px; font-size: 0.9rem; color: var(--pb-ink-2); }
+.sum b { color: var(--pb-ink); font-weight: 700; }
+.sum .is-pending, .sum .is-pending b { color: var(--pb-warn); }
+.sum i { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--pb-bad); }
+.sum a { color: var(--pb-deep); font-weight: 600; text-decoration: underline; text-decoration-color: var(--pb-light); text-underline-offset: 3px; }
+.phone .sum { flex-direction: column; }
+
+/* ปฏิทินเดือน */
+.cal { border: 1px solid var(--pb-line); border-radius: 12px; background: #fff; }
+.cal-head, .cal-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.dow { padding: 7px 10px; font-size: 0.78rem; font-weight: 700; color: var(--pb-ink-2); background: var(--pb-ground); border-bottom: 1px solid var(--pb-line); }
+.dow:first-child { border-top-left-radius: 11px; } .dow:last-child { border-top-right-radius: 11px; color: var(--pb-ink-3); }
+.dow + .dow, .day + .day { border-left: 1px solid var(--pb-line); }
+.day { position: relative; min-width: 0; min-height: 104px; padding: 5px 6px 8px; display: flex; flex-direction: column; gap: 4px; }
+.cal-week + .cal-week .day { border-top: 1px solid var(--pb-line); }
+.cal-week:last-child .day:first-child { border-bottom-left-radius: 11px; } .cal-week:last-child .day:last-child { border-bottom-right-radius: 11px; }
+.day.is-off { background: var(--pb-shift); }
+.day.is-out { background: var(--pb-ground); }
+.day.is-out .num b { color: var(--pb-ink-3); font-weight: 500; }
+.num { display: flex; align-items: center; gap: 6px; min-height: 26px; font-size: 0.72rem; color: var(--pb-ink-2); }
+.num b { min-width: 26px; font-size: 0.95rem; font-weight: 600; line-height: 26px; text-align: center; color: var(--pb-ink); }
+.num span { margin-left: auto; white-space: nowrap; }
+.day.is-today { box-shadow: inset 0 3px 0 var(--pb-bad); }
+.day.is-today .num b { background: var(--pb-bad); color: #fff; border-radius: 999px; }
+/* วันหยุดบริษัท = แถบทึบสีกรมท่า (ทั้งบริษัทหยุด) ต่างจากใบลา = กรอบประ (รายคน) */
+.hol { display: block; padding: 3px 7px 4px; border-radius: 3px; background: var(--pb-navy); color: #fff; font-size: 0.78rem; font-weight: 600; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hol small { font-weight: 400; opacity: 0.8; font-size: 0.7rem; }
+.chip { display: block; padding: 3px 7px 4px; border-radius: 3px; border: 1.5px dashed var(--pb-deep); background: var(--pb-pale); font-size: 0.8rem; line-height: 1.3; overflow: hidden; }
+.chip b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chip small { display: block; font-size: 0.7rem; color: var(--pb-ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chip em { font-style: normal; font-weight: 600; color: var(--pb-warn); }
+.chip.is-unpaid { border-color: var(--pb-navy); background: #e3e8eb; }
+.chip.is-pending { border-color: var(--pb-warn); background: #fff8ef; }
+.chip.is-am { background: linear-gradient(90deg, var(--pb-pale) 50%, #fff 50%); }
+.add { margin-top: auto; align-self: flex-start; border: 1px dashed var(--pb-ink-3); background: #fff; border-radius: 3px; padding: 1px 7px; font-size: 0.74rem; font-weight: 600; color: var(--pb-deep); cursor: pointer; }
+
+/* ปฏิทินย่อบนมือถือ: ตัวเลขวัน + จำนวนคนลา; วันหยุด = พื้นกรมท่า */
+.cal.is-compact .dow { padding: 6px 0; text-align: center; }
+.cal.is-compact .day { min-height: 46px; padding: 4px 0 5px; align-items: center; gap: 1px; }
+.cal.is-compact .num { min-height: 0; }
+.cal.is-compact .num b { min-width: 24px; line-height: 24px; font-size: 0.9rem; }
+.cal.is-compact .day.is-hol .num b { background: var(--pb-navy); color: #fff; border-radius: 4px; }
+.cal.is-compact .n { font-size: 0.68rem; font-weight: 700; color: var(--pb-deep); line-height: 1; }
+.cal.is-compact .n.is-pending { color: var(--pb-warn); }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.78rem; color: var(--pb-ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 22px; height: 11px; border-radius: 2px; }
+.k-leave { border: 1.5px dashed var(--pb-deep); background: var(--pb-pale); }
+.k-pending { border: 1.5px dashed var(--pb-warn); background: #fff8ef; }
+.k-hol { background: var(--pb-navy); }
+.k-sun { background: var(--pb-shift); }
+
+/* รายการวันหยุด (ใช้ร่วมทุกแบบ) */
+.hl li { display: grid; grid-template-columns: 5.6rem minmax(0, 1fr) auto; gap: 8px; align-items: baseline; padding: 5px 12px; font-size: 0.86rem; }
+.hl time { color: var(--pb-ink-2); white-space: nowrap; }
+.hl time b { color: var(--pb-ink); font-weight: 700; }
+.hl span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hl em { font-style: normal; font-size: 0.72rem; font-weight: 600; color: var(--pb-ink-2); white-space: nowrap; }
+.hl em.is-co { color: var(--pb-warn); }
+.hl .is-past, .hl .is-past time b { color: var(--pb-ink-3); }
+.hl .is-next { background: var(--pb-pale); }
+.hl .is-next span { font-weight: 700; }
+
+/* A: ปฏิทิน + แผงวันหยุดทั้งปีด้านขวา */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 272px; gap: 16px; align-items: start; }
+.side { background: #fff; border: 1px solid var(--pb-line); border-radius: 12px; overflow: hidden; }
+.side-head { padding: 12px 12px 10px; display: grid; gap: 8px; border-bottom: 1px solid var(--pb-line); }
+.side-head h2 { font-size: 1rem; font-weight: 700; display: flex; align-items: center; justify-content: space-between; }
+.side-head h2 small { font-size: 0.8rem; font-weight: 500; color: var(--pb-ink-2); }
+.side-head div { display: flex; gap: 6px; align-items: center; justify-content: space-between; }
+.yr { display: inline-flex; align-items: center; gap: 2px; font-weight: 700; }
+.yr button { width: 28px; height: 28px; border: 0; background: none; color: var(--pb-deep); display: grid; place-items: center; cursor: pointer; border-radius: 6px; }
+.side h3 { padding: 8px 12px 2px; font-size: 0.72rem; font-weight: 700; color: var(--pb-deep); }
+.side .hl { padding-bottom: 8px; }
+.side .hl li { grid-template-columns: 4.4rem minmax(0, 1fr) auto; padding-block: 4px; }
+.split.is-a .day { min-height: 100px; }
+
+/* B: มุมมอง "วันหยุดทั้งปี" = 12 เดือนย่อ */
+.year-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.year-head p { font-size: 0.9rem; color: var(--pb-ink-2); }
+.year-head p b { color: var(--pb-ink); }
+.year { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.mon { background: #fff; border: 1px solid var(--pb-line); border-radius: 12px; padding: 10px 10px 8px; display: grid; gap: 6px; align-content: start; }
+.mon h3 { font-size: 0.95rem; font-weight: 700; display: flex; align-items: baseline; justify-content: space-between; padding: 0 4px; }
+.mon h3 small { font-size: 0.75rem; font-weight: 500; color: var(--pb-ink-2); }
+.mon.is-now h3 a { color: var(--pb-deep); }
+.mon h3 em { font-style: normal; font-size: 0.7rem; font-weight: 700; color: var(--pb-bad); margin-left: 6px; }
+.mini { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 0.8rem; row-gap: 1px; }
+.mini u { text-decoration: none; font-size: 0.66rem; font-weight: 700; color: var(--pb-ink-3); padding-bottom: 2px; }
+.mini s { text-decoration: none; height: 26px; display: grid; place-items: center; }
+.mini s.is-sun { color: var(--pb-ink-3); }
+.mini s b { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 4px; font-weight: 700; }
+.mini s.is-pub b { background: var(--pb-navy); color: #fff; }
+.mini s.is-co b { background: #fff; color: var(--pb-navy); box-shadow: inset 0 0 0 2px var(--pb-navy); }
+.mini s.is-today b { box-shadow: inset 0 0 0 2px var(--pb-bad); border-radius: 999px; font-weight: 600; }
+.mon .hl { border-top: 1px solid var(--pb-line); padding-top: 4px; }
+.mon .hl li { grid-template-columns: 1.5rem minmax(0, 1fr) auto; padding: 2px 4px; font-size: 0.8rem; }
+.mon .none { border-top: 1px solid var(--pb-line); padding: 6px 4px 2px; font-size: 0.78rem; color: var(--pb-ink-3); }
+.k-pub { background: var(--pb-navy); width: 14px !important; height: 14px !important; border-radius: 3px; }
+.k-co { background: #fff; box-shadow: inset 0 0 0 2px var(--pb-navy); width: 14px !important; height: 14px !important; border-radius: 3px; }
+.phone .list { background: #fff; border: 1px solid var(--pb-line); border-radius: 12px; overflow: hidden; }
+.phone .list h3 { padding: 9px 12px 2px; font-size: 0.75rem; font-weight: 700; color: var(--pb-deep); }
+.phone .list .hl li { padding-block: 7px; font-size: 0.92rem; }
+
+/* C: แถบวันหยุดของเดือน + ตั้งวันหยุดจากช่องวัน */
+.strip { background: #fff; border: 1px solid var(--pb-line); border-radius: 12px; padding: 8px 8px 8px 14px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 0.88rem; }
+.strip > b { font-weight: 700; margin-right: 2px; }
+.strip .h { display: inline-flex; gap: 6px; align-items: baseline; padding: 3px 9px; border-radius: 3px; background: var(--pb-navy); color: #fff; font-weight: 600; font-size: 0.82rem; }
+.strip .h small { font-weight: 400; opacity: 0.8; }
+.strip .next { color: var(--pb-ink-2); }
+.strip .btn { margin-left: auto; }
+.pop { position: absolute; z-index: 5; top: 34px; left: 6px; width: 264px; background: #fff; border: 1px solid var(--pb-line); border-radius: 10px; box-shadow: 0 10px 28px rgb(11 34 48 / 0.18); padding: 12px; display: grid; gap: 9px; font-size: 0.86rem; }
+.pop h4 { font-size: 0.92rem; font-weight: 700; }
+.pop label { display: grid; gap: 3px; font-size: 0.76rem; font-weight: 600; color: var(--pb-ink-2); }
+.pop input { height: 36px; border: 1.5px solid var(--pb-deep); border-radius: 6px; padding: 0 9px; font-size: 0.9rem; font-weight: 400; color: var(--pb-ink); }
+.pop .seg button { height: 34px; flex: 1; font-size: 0.82rem; padding: 0 6px; }
+.pop .seg { display: flex; }
+.pop footer { display: flex; justify-content: flex-end; gap: 6px; }
+.day.is-picked { box-shadow: inset 0 0 0 2px var(--pb-deep); }
+.phone .strip { padding: 10px 12px; display: grid; gap: 6px; }
+.phone .strip .btn { margin: 2px 0 0; justify-content: center; }
+.phone .strip .h { justify-content: flex-start; }
+
+.agenda { display: grid; gap: 8px; }
+.agenda section { background: #fff; border: 1px solid var(--pb-line); border-radius: 10px; padding: 8px 10px 10px; display: grid; gap: 5px; }
+.agenda h3 { font-size: 0.88rem; font-weight: 700; display: flex; gap: 8px; align-items: baseline; }
+.agenda h3 span { margin-left: auto; font-size: 0.76rem; font-weight: 500; color: var(--pb-ink-2); }
+.note { font-size: 0.85rem; color: var(--pb-ink-2); margin-top: 10px; max-width: 1136px; }
+.note b { color: var(--pb-ink); }
+</style>
+</head>
+<body>
+
+<div class="mock" id="mock-A">
+    <div class="mock-tag"><b>แบบ A</b><span>วันหยุดทั้งปีเป็นแผงอยู่ข้างปฏิทิน — เห็นพร้อมกันตลอด กดวันหยุดในแผง = กระโดดไปเดือนนั้น</span></div>
+    <div class="pair">
+        <div class="screen">
+            <div class="top"><h1>ปฏิทินลาและวันหยุด</h1></div>
+            <div class="bar" data-bar="2"></div>
+            <div class="sum" data-sum></div>
+            <div class="split is-a">
+                <div data-cal></div>
+                <aside class="side">
+                    <div class="side-head">
+                        <h2>วันหยุดประจำปี <small>18 วัน</small></h2>
+                        <div><span class="yr"><button aria-label="ปีก่อน"><svg class="chev" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>2569<button aria-label="ปีถัดไป"><svg class="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></span><button class="btn is-main is-small">เพิ่มวันหยุด</button></div>
+                    </div>
+                    <div data-hlist="side"></div>
+                </aside>
+            </div>
+            <div class="legend" data-legend></div>
+        </div>
+        <div class="phone">
+            <div class="top"><h1>ปฏิทินลาและวันหยุด</h1></div>
+            <div class="bar" data-bar="2"></div>
+            <div data-cal="compact"></div>
+            <div class="list"><h3>วันหยุดเดือนนี้ 3 วัน</h3><div data-hlist="month"></div><div style="padding:4px 8px 8px"><button class="btn is-quiet">ดูวันหยุดทั้งปี 2569 (18 วัน)</button></div></div>
+            <div class="agenda" data-agenda="3"></div>
+        </div>
+    </div>
+    <p class="note"><b>ได้:</b> ไม่ต้องสลับหน้าเลย เห็นวันหยุดที่จะถึงตลอดเวลา · <b>แลกกับ:</b> ช่องวันในปฏิทินแคบลงราว 1 ใน 4 ชื่อประเภทลายาวๆ ถูกตัด และจอเล็กกว่า 1280 แผงต้องลงไปอยู่ใต้ปฏิทิน</p>
+</div>
+
+<div class="mock" id="mock-B">
+    <div class="mock-tag"><b>แบบ B</b><span>เพิ่มมุมมองที่สาม "วันหยุดทั้งปี" ในปุ่มสลับเดิม — เห็น 12 เดือนในจอเดียว กดวันที่เพื่อเพิ่ม/แก้ กดชื่อเดือนเพื่อไปดูคนลาเดือนนั้น</span></div>
+    <div class="pair">
+        <div class="screen">
+            <div class="top"><h1>ปฏิทินลาและวันหยุด</h1></div>
+            <div class="bar" data-bar="3y"></div>
+            <div class="year-head">
+                <p>ปี 2569 มีวันหยุด <b>18</b> วัน · นักขัตฤกษ์ <b>12</b> · วันหยุดบริษัท <b>6</b> · วันหยุดถัดไป <b>เสาร์ 5 ธ.ค. วันพ่อแห่งชาติ</b> (อีก 2 วัน)</p>
+                <button class="btn is-main">เพิ่มวันหยุด</button>
+            </div>
+            <div class="year" data-year></div>
+            <div class="legend"><span><i class="k-pub"></i>วันหยุดนักขัตฤกษ์</span><span><i class="k-co"></i>วันหยุดบริษัท</span><span>ตัวเลขสีจาง = วันอาทิตย์</span><span>กดวันที่ = เพิ่มหรือแก้วันหยุด</span></div>
+        </div>
+        <div class="phone">
+            <div class="top"><h1>ปฏิทินลาและวันหยุด</h1></div>
+            <div class="bar" data-bar="3y"></div>
+            <div class="year-head"><p>ปี 2569 มีวันหยุด <b>18</b> วัน · ถัดไป <b>ส. 5 ธ.ค.</b></p><button class="btn is-main is-small">เพิ่มวันหยุด</button></div>
+            <div class="list" data-hlist="grouped"></div>
+        </div>
+    </div>
+    <p class="note"><b>ได้:</b> ปฏิทินลากว้างเท่าเดิม และได้ภาพวันหยุดทั้งปีจริงๆ (เห็นว่าวันหยุดตกวันไหนของสัปดาห์ ติดเสาร์-อาทิตย์ไหม) · <b>แลกกับ:</b> ต้องกดสลับมุมมอง 1 ครั้งเมื่อจะจัดการวันหยุด — ในมุมมองปฏิทินเดือน วันหยุดยังขึ้นเป็นแถบในช่องวันเหมือนแบบ C</p>
+</div>
+
+<div class="mock" id="mock-C">
+    <div class="mock-tag"><b>แบบ C</b><span>ไม่มีรายการแยก — วันหยุดอยู่ในปฏิทินเดือนเลย กดช่องวันเพื่อตั้งเป็นวันหยุด มีแถบสรุปวันหยุดของเดือนอยู่บนปฏิทิน</span></div>
+    <div class="pair">
+        <div class="screen">
+            <div class="top"><h1>ปฏิทินลาและวันหยุด</h1></div>
+            <div class="bar" data-bar="2"></div>
+            <div class="strip"><b>วันหยุดเดือนนี้ 3 วัน</b><span class="h"><small>ส. 5</small>วันพ่อแห่งชาติ</span><span class="h"><small>พ. 30</small>วันสิ้นปี</span><span class="h"><small>พฤ. 31</small>วันสิ้นปี</span><button class="btn is-small">วันหยุดทั้งปี 18 วัน <svg class="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div>
+            <div class="sum" data-sum></div>
+            <div data-cal="pop"></div>
+            <div class="legend" data-legend></div>
+        </div>
+        <div class="phone">
+            <div class="top"><h1>ปฏิทินลาและวันหยุด</h1></div>
+            <div class="bar" data-bar="2"></div>
+            <div class="strip"><b>วันหยุดเดือนนี้ 3 วัน</b><span class="h"><small>ส. 5</small>วันพ่อแห่งชาติ</span><span class="h"><small>พ. 30 – พฤ. 31</small>วันสิ้นปี</span><button class="btn is-small">วันหยุดทั้งปี 18 วัน</button></div>
+            <div data-cal="compact"></div>
+            <div class="agenda" data-agenda="4"></div>
+        </div>
+    </div>
+    <p class="note"><b>ได้:</b> หน้าเรียบที่สุด ตั้งวันหยุดได้ตรงวันที่มองอยู่ · <b>แลกกับ:</b> จะดูทั้งปีต้องกดเปิดรายการ (เป็นแผ่นเลื่อนออกมา) และตอนตั้งวันหยุดปีใหม่ทั้งชุดต้องเลื่อนทีละเดือนหรือเพิ่มจากรายการนั้น</p>
+</div>
+
+<script>
+const MONTHS = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+const MS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+const DOW = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
+const DOW_FULL = ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'];
+const TODAY = '2026-12-03';
+// วันหยุดปี 2569 ตามข้อมูลจริงในระบบ (18 วัน)
+const HOL = [
+    ['2026-01-01', 'วันขึ้นปีใหม่', 'public'], ['2026-01-02', 'วันหยุดทำการเพิ่มเป็นกรณีพิเศษ', 'public'], ['2026-01-03', 'วันหยุดปีใหม่', 'company'],
+    ['2026-03-03', 'วันมาฆบูชา', 'public'], ['2026-04-13', 'วันสงกรานต์', 'public'], ['2026-04-14', 'วันสงกรานต์', 'public'], ['2026-04-15', 'วันหยุดสงกรานต์', 'public'],
+    ['2026-04-16', 'วันหยุดสงกรานต์', 'company'], ['2026-04-17', 'วันหยุดสงกรานต์', 'company'], ['2026-05-01', 'วันแรงงานแห่งชาติ', 'public'],
+    ['2026-07-29', 'วันอาสาฬหบูชา', 'public'], ['2026-07-30', 'วันเข้าพรรษา', 'public'], ['2026-08-08', 'กิจกรรม Outing', 'company'], ['2026-08-12', 'วันแม่แห่งชาติ', 'public'],
+    ['2026-10-26', 'วันออกพรรษา', 'company'], ['2026-12-05', 'วันพ่อแห่งชาติ', 'public'], ['2026-12-30', 'วันสิ้นปี', 'company'], ['2026-12-31', 'วันสิ้นปี', 'public'],
+].map(([date, name, type]) => ({ date, name, type, d: new Date(date + 'T00:00:00') }));
+const holOn = Object.fromEntries(HOL.map(h => [h.date, h]));
+// คนลาเดือน ธ.ค. 2569 — ชื่อสมมติ
+const LEAVE = [
+    [1, 'สมศรี (ศรี)', 'ลากิจไม่รับค่าจ้าง', 'is-unpaid'], [1, 'วิชัย (ชัย)', 'ลาพักร้อน', ''], [2, 'วิชัย (ชัย)', 'ลาพักร้อน', ''],
+    [3, 'อรทัย (อร)', 'ลาป่วย · ครึ่งเช้า', 'is-am'], [4, 'ประยุทธ (ยุทธ)', 'ลากิจได้รับค่าจ้าง', ''],
+    [7, 'ธนากร (กร)', 'ลาพักร้อน', ''], [7, 'มานี (นี)', 'ลาพักร้อน', ''], [8, 'มานี (นี)', 'ลาพักร้อน', ''], [8, 'สุรชัย (เอก)', 'ลากิจ', 'is-pending'], [9, 'มานี (นี)', 'ลาพักร้อน', ''],
+    [14, 'กมล (มล)', 'ลาพักร้อน', 'is-pending'], [15, 'กมล (มล)', 'ลาพักร้อน', 'is-pending'], [16, 'กมล (มล)', 'ลาพักร้อน', 'is-pending'], [16, 'ปิยะ (โอ๊ต)', 'ลาป่วยมีใบรับรองแพทย์', ''],
+    [17, 'กมล (มล)', 'ลาพักร้อน', 'is-pending'], [18, 'กมล (มล)', 'ลาพักร้อน', 'is-pending'], [28, 'พิชิต (ชิต)', 'ลาพักร้อน', ''], [29, 'พิชิต (ชิต)', 'ลาพักร้อน', ''],
+];
+const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const chip = ([, name, type, cls]) => `<span class="chip ${cls}"><b>${name}</b><small>${type.replace(' · ', ' · ')}${cls === 'is-pending' ? '<em> · รออนุมัติ</em>' : ''}</small></span>`;
+const svg = d => `<svg class="chev" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
+
+function bar(kind) {
+    const seg = kind === '3y'
+        ? '<div class="seg"><button>ปฏิทิน</button><button>แท่งรายคน</button><button class="is-on">วันหยุดทั้งปี</button></div>'
+        : '<div class="seg"><button class="is-on">ปฏิทิน</button><button>แท่งรายคน</button></div>';
+    const label = kind === '3y' ? 'ปี 2569' : 'ธันวาคม 2569';
+    const filters = kind === '3y' ? '' : `<span class="pick">ทุกหน่วยงาน ${svg('m6 9 6 6 6-6')}</span><span class="pick">ทุกประเภทลา ${svg('m6 9 6 6 6-6')}</span>`;
+    return `<div class="nav"><button class="btn" aria-label="ก่อนหน้า">${svg('m15 6-6 6 6 6')}</button><button class="btn is-label">${label}</button><button class="btn" aria-label="ถัดไป">${svg('m9 6 6 6-6 6')}</button></div><div class="filters">${filters}${seg}</div>`;
+}
+
+function calendar(mode) {
+    const compact = mode === 'compact';
+    const head = [1, 2, 3, 4, 5, 6, 0].map(i => `<div class="dow">${compact ? DOW[i] : DOW_FULL[i]}</div>`).join('');
+    let weeks = '';
+    const cursor = new Date('2026-11-30T00:00:00');
+    for (let w = 0; w < 5; w++) {
+        let row = '';
+        for (let i = 0; i < 7; i++) {
+            const key = iso(cursor), inMonth = cursor.getMonth() === 11, day = cursor.getDate();
+            const holiday = holOn[key] || (key >= '2027-01-01' && key <= '2027-01-01' ? null : null);
+            const people = inMonth ? LEAVE.filter(l => l[0] === day) : [];
+            const cls = ['day', inMonth ? '' : 'is-out', cursor.getDay() === 0 || holiday ? 'is-off' : '', holiday ? 'is-hol' : '', key === TODAY ? 'is-today' : '', mode === 'pop' && key === '2026-12-11' ? 'is-picked' : ''].join(' ');
+            if (compact) {
+                const pending = people.some(l => l[3] === 'is-pending');
+                row += `<div class="${cls}"><div class="num"><b>${day}</b></div>${people.length ? `<span class="n ${pending ? 'is-pending' : ''}">${people.length} คน</span>` : ''}</div>`;
+            } else {
+                const pop = mode === 'pop' && key === '2026-12-11' ? `<div class="pop"><h4>ศุกร์ 11 ธ.ค. 2569</h4><label>ตั้งเป็นวันหยุด — ชื่อวันหยุด<input value="วันหยุดชดเชยวันรัฐธรรมนูญ"></label><div class="seg"><button class="is-on">นักขัตฤกษ์</button><button>วันหยุดบริษัท</button></div><footer><button class="btn is-quiet is-small">ยกเลิก</button><button class="btn is-main is-small">บันทึกวันหยุด</button></footer></div>` : '';
+                const add = mode === 'pop' && key === '2026-12-22' ? '<button class="add">+ วันหยุด</button>' : '';
+                row += `<div class="${cls}"><div class="num"><b>${day}</b>${people.length ? `<span>${people.length} คน</span>` : ''}</div>${holiday ? `<span class="hol">${holiday.name}</span>` : ''}${people.map(chip).join('')}${add}${pop}</div>`;
+            }
+            cursor.setDate(day + 1);
+        }
+        weeks += `<div class="cal-week">${row}</div>`;
+    }
+    return `<div class="cal ${compact ? 'is-compact' : ''}"><div class="cal-head">${head}</div>${weeks}</div>`;
+}
+
+const typeTag = h => `<em class="${h.type === 'company' ? 'is-co' : ''}">${h.type === 'company' ? 'บริษัท' : 'นักขัตฤกษ์'}</em>`;
+const state = h => h.date < TODAY ? 'is-past' : (h.date === '2026-12-05' ? 'is-next' : '');
+function holidayList(mode) {
+    if (mode === 'month') {
+        return `<ul class="hl">${HOL.filter(h => h.d.getMonth() === 11).map(h => `<li class="${state(h)}"><time>${DOW[h.d.getDay()]} <b>${h.d.getDate()}</b> ${MS[11]}</time><span>${h.name}</span>${typeTag(h)}</li>`).join('')}</ul>`;
+    }
+    let out = '';
+    for (let m = 0; m < 12; m++) {
+        const items = HOL.filter(h => h.d.getMonth() === m);
+        if (!items.length) continue;
+        out += `<h3>${MONTHS[m]}</h3><ul class="hl">${items.map(h => `<li class="${state(h)}"><time>${DOW[h.d.getDay()]} <b>${h.d.getDate()}</b>${mode === 'side' ? '' : ' ' + MS[m]}</time><span title="${h.name}">${h.name}</span>${mode === 'side' ? (h.type === 'company' ? typeTag(h) : '<em></em>') : typeTag(h)}</li>`).join('')}</ul>`;
+    }
+    return out;
+}
+
+function year() {
+    let out = '';
+    for (let m = 0; m < 12; m++) {
+        const first = new Date(2026, m, 1), days = new Date(2026, m + 1, 0).getDate(), lead = (first.getDay() + 6) % 7;
+        const items = HOL.filter(h => h.d.getMonth() === m);
+        let cells = [1, 2, 3, 4, 5, 6, 0].map(i => `<u>${DOW[i]}</u>`).join('') + '<s></s>'.repeat(lead);
+        for (let d = 1; d <= days; d++) {
+            const date = new Date(2026, m, d), h = holOn[iso(date)];
+            cells += `<s class="${date.getDay() === 0 ? 'is-sun' : ''} ${h ? (h.type === 'company' ? 'is-co' : 'is-pub') : ''} ${iso(date) === TODAY ? 'is-today' : ''}">${h || iso(date) === TODAY ? `<b>${d}</b>` : d}</s>`;
+        }
+        const list = items.length
+            ? `<ul class="hl">${items.map(h => `<li class="${state(h)}"><time><b>${h.d.getDate()}</b></time><span title="${h.name}">${h.name}</span>${h.type === 'company' ? typeTag(h) : '<em></em>'}</li>`).join('')}</ul>`
+            : '<p class="none">ไม่มีวันหยุด</p>';
+        out += `<section class="mon ${m === 11 ? 'is-now' : ''}"><h3><a>${MONTHS[m]}${m === 11 ? '<em>เดือนนี้</em>' : ''}</a><small>${items.length ? items.length + ' วัน' : ''}</small></h3><div class="mini">${cells}</div>${list}</section>`;
+    }
+    return out;
+}
+
+function agenda(limit) {
+    const days = [...new Set(LEAVE.map(l => l[0]))].filter(d => d >= 3).slice(0, limit);
+    return days.map(d => {
+        const date = new Date(2026, 11, d), people = LEAVE.filter(l => l[0] === d);
+        return `<section><h3>${DOW_FULL[date.getDay()]} ${d} ธ.ค.${d === 3 ? ' · วันนี้' : ''}<span>${people.length} คน</span></h3>${people.map(chip).join('')}</section>`;
+    }).join('');
+}
+
+document.querySelectorAll('[data-bar]').forEach(el => el.innerHTML = bar(el.dataset.bar));
+document.querySelectorAll('[data-cal]').forEach(el => el.innerHTML = calendar(el.dataset.cal));
+document.querySelectorAll('[data-hlist]').forEach(el => el.innerHTML = holidayList(el.dataset.hlist));
+document.querySelectorAll('[data-year]').forEach(el => el.innerHTML = year());
+document.querySelectorAll('[data-agenda]').forEach(el => el.innerHTML = agenda(+el.dataset.agenda));
+document.querySelectorAll('[data-sum]').forEach(el => el.innerHTML = '<p>เดือนนี้ลา <b>10</b> คน · รวม <b>17.5</b> วัน · <span class="is-pending">รออนุมัติ <b>2</b> ใบ</span></p><p><i></i><b>วันนี้</b> ลา 1 คน — <a>อรทัย (อร)</a></p>');
+document.querySelectorAll('[data-legend]').forEach(el => el.innerHTML = '<span><i class="k-leave"></i>ใบลา (รายคน)</span><span><i class="k-pending"></i>รออนุมัติ</span><span><i class="k-hol"></i>วันหยุดบริษัท / นักขัตฤกษ์</span><span><i class="k-sun"></i>วันอาทิตย์</span>');
+</script>
+</body>
+</html>

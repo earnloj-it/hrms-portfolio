@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ภาพร่าง ตารางเวลา ACME-HRMS (ข้อมูลสมมติ)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ภาพร่างเท่านั้น — ชื่อคน/หน่วยงาน/เวลาทั้งหมดเป็นข้อมูลสมมติ */
+:root { --deep:#0878a4; --light:#a9ddf0; --pale:#e6f5fb; --ink:#0e1820; --ink2:#3c4a55; --ink3:#60707b; --line:#d5dee4; --soft:#e8eef1; --ground:#f6f9fa; --shift:#e1eef3; --warn:#b45309; --bad:#b42318; --ok:#1b7f4b; }
+* { box-sizing:border-box; margin:0; }
+body { font-family:Anuphan,"Leelawadee UI",sans-serif; background:#dfe7eb; color:var(--ink); font-variant-numeric:tabular-nums; line-height:1.45; padding:24px 0 60px; }
+.mock { width:1180px; margin:0 auto 48px; }
+.tag { display:flex; align-items:baseline; gap:14px; margin-bottom:10px; } .tag b { font-size:1.45rem; white-space:nowrap; } .tag span { color:var(--ink2); }
+.screen { background:var(--ground); border:1px solid var(--line); border-radius:14px; padding:24px 26px 28px; display:grid; gap:14px; }
+.top { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+h1 { font-size:1.5rem; font-weight:700; } h1 small { font-size:.95rem; font-weight:500; color:var(--ink2); margin-left:8px; }
+.ctl { display:flex; gap:8px; align-items:center; } .ctl span { border:1px solid var(--line); background:#fff; border-radius:8px; padding:7px 13px; font-size:.88rem; white-space:nowrap; }
+.seg { display:inline-flex; } .seg span { border-radius:0; margin-left:-1px; } .seg span:first-child { border-radius:8px 0 0 8px; margin:0; } .seg span:last-child { border-radius:0 8px 8px 0; } .on { background:var(--deep)!important; border-color:var(--deep)!important; color:#fff; font-weight:600; }
+.tabs { display:flex; gap:22px; border-bottom:1px solid var(--line); font-size:.95rem; } .tabs span { padding:6px 0 9px; color:var(--ink2); } .tabs b { margin-left:5px; color:var(--ink); } .tabs .cur { color:var(--deep); font-weight:700; box-shadow:0 2px 0 var(--deep); }
+.panel { background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; } .pad { padding:16px 18px; }
+table { width:100%; border-collapse:collapse; font-size:.92rem; } th { text-align:left; font-size:.8rem; color:var(--ink2); font-weight:700; padding:9px 14px; background:var(--ground); border-bottom:1px solid var(--line); white-space:nowrap; }
+td { padding:8px 14px; border-top:1px solid var(--soft); white-space:nowrap; } .r { text-align:right; } .c { text-align:center; }
+tr.g td { background:var(--shift); font-weight:700; font-size:.85rem; padding:6px 14px; } tr.g span { font-weight:500; color:var(--ink2); margin-left:8px; }
+td .nm { font-weight:600; color:var(--ink); } td small { color:var(--ink3); font-size:.8rem; margin-left:6px; }
+.late { color:var(--warn); font-weight:700; } .bad { color:var(--bad); font-weight:700; } .lv { color:var(--deep); font-weight:600; } .mut { color:var(--ink3); } .ok { color:var(--ink2); }
+.st { display:inline-flex; align-items:center; gap:7px; } .st i { width:12px; height:12px; border-radius:3px; background:var(--deep); flex:none; }
+.st.l i { background:repeating-linear-gradient(135deg,#b45309 0 4px,#d98324 4px 8px); } .st.v i { background:var(--pale); border:1.5px dashed var(--deep); } .st.b i { background:#fff; border:1.5px solid var(--bad); } .st.p i { background:#fff; border:1.5px solid var(--warn); } .st.o i { background:var(--shift); }
+.miss { color:var(--warn); border:1.5px dashed var(--warn); border-radius:3px; padding:0 7px; font-size:.8rem; }
+.sub { font-size:.85rem; color:var(--ink2); } h2 { font-size:1.08rem; font-weight:700; } .rowh { display:flex; justify-content:space-between; align-items:baseline; padding:13px 16px 9px; }
+.split { display:grid; grid-template-columns:minmax(0,1fr) 400px; gap:16px; align-items:start; } tr.sel td { background:var(--pale); }
+.kv { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:10px 0 12px; } .kv div { font-size:.8rem; color:var(--ink2); } .kv b { display:block; font-size:1.25rem; color:var(--ink); }
+.compact td, .compact th { padding:6px 10px; font-size:.86rem; } .off td { background:var(--ground); color:var(--ink3); }
+.note { width:1180px; margin:0 auto 22px; font-size:.92rem; color:var(--ink2); }
+table.day { table-layout:fixed; } .day th:nth-child(1) { width:32%; } .day th:nth-child(2), .day th:nth-child(4) { width:9%; } .day th:nth-child(3) { width:14%; } .day th:nth-child(5) { width:9%; } .day th:nth-child(6) { width:11%; } .day td { overflow:hidden; text-overflow:ellipsis; }
+</style>
+</head>
+<body>
+<p class="note"><b>ภาพร่าง ตารางเวลา</b> — ชื่อคนและเวลาเป็นข้อมูลสมมติ รูปแบบสแกนตามจริง: เข้า / พักออก / พักเข้า / ออก (และสแกนเพิ่มเมื่อทำ OT) แบบ A–C ต่างกันที่หน้ารายวัน ส่วนหน้า "รายคน" และ "ทั้งรอบ" ใช้ร่วมกันทุกแบบ</p>
+<section class="mock" id="a"><div class="tag"><b>แบบ A — ตารางแยกหน่วยงาน</b><span>ทุกคนในตารางเดียว แยกหน่วยงาน แท็บด้านบนกรองเฉพาะกลุ่มที่อยากดู</span></div><div class="screen"></div></section>
+<section class="mock" id="b"><div class="tag"><b>แบบ B — คนที่ต้องตามขึ้นก่อน</b><span>ตารางบน = คนสาย / ไม่มีสแกน / สแกนไม่ครบ พร้อมบอกว่าขาดอะไร · ตารางล่าง = คนที่เรียบร้อย พับตามหน่วยงาน</span></div><div class="screen"></div></section>
+<section class="mock" id="c"><div class="tag"><b>แบบ C — ตาราง + รายคนข้างกัน</b><span>กดชื่อทางซ้าย เห็นเวลาทั้งรอบ 26–25 ของคนนั้นทางขวาทันที ไม่ต้องเปลี่ยนหน้า</span></div><div class="screen"></div></section>
+<section class="mock" id="p"><div class="tag"><b>ใช้ร่วมทุกแบบ 1 — รายคน ทั้งรอบ</b><span>กดชื่อคน (แบบ A, B) แล้วมาหน้านี้</span></div><div class="screen"></div></section>
+<section class="mock" id="r"><div class="tag"><b>ใช้ร่วมทุกแบบ 2 — ทั้งรอบ ก่อนทำเงินเดือน</b><span>สรุปรอบ 26–25 รายคน คนที่มีรายการต้องตรวจขึ้นก่อน</span></div><div class="screen"></div></section>
+<script>
+// [ชื่อ, รหัส, เข้า, พักออก, พักเข้า, ออก, สาย(นาที), หลัง 17:00, สถานะ, ข้อความ]
+const D = [
+ ['D003 ฝ่ายต้นทุน', [['สมชาย ใจดี (ต้น)','60001','07:58','12:01','12:57','18:20',0,'1:20','ok','มาปกติ'],['วิภา ทดลอง (ฝน)','60002','07:46','12:13','12:58','17:08',0,'','ok','มาปกติ'],['ปกรณ์ วงศ์ดี (ปอนด์)','60003','07:51','12:00','12:59','17:03',0,'','ok','มาปกติ']]],
+ ['D004 ฝ่ายบัญชีและการเงิน', [['ธนพล สุขใจ (บอย)','60004','09:01','12:03','12:22','19:00',61,'2:00','late','สาย'],['กมลชนก ดีงาม (เมย์)','60005','07:43','12:01',null,'17:00',0,'','part','ขาดสแกนพักเข้า'],['มาลี ทองคำ (นุ่น)','60006',null,null,null,null,0,'','leave','ลาป่วย']]],
+ ['D012 ฝ่ายก่อสร้างโครงการตัวอย่าง', [['ณัฐวุฒิ มั่นคง (โอ๊ต)','60007','07:37','12:02','12:50','20:25',0,'3:25','ok','มาปกติ'],['ศิริพร บุญมา (แพร)','60008','08:16','12:01','12:56','17:22',16,'','late','สาย'],['อนุชา แก้วใส (เบียร์)','60009','07:49','12:01','12:56',null,0,'','part','ขาดสแกนออก'],['กิตติ ศรีสุข (เอก)','60010',null,null,null,null,0,'','none','ไม่มีสแกน'],['สุนิสา พูลผล (จอย)','60011','07:55','12:43','12:46','17:55',0,'0:55','ok','มาปกติ'],['วีระ นาคทอง (ตั้ม)','60012',null,null,null,null,0,'','off','หยุดประจำ']]],
+];
+const all = D.flatMap(([d, ps]) => ps.map(p => ({ d, n: p[0], id: p[1], in: p[2], lo: p[3], li: p[4], out: p[5], late: p[6], ot: p[7], s: p[8], t: p[9] })));
+const K = { ok: '', late: 'l', part: 'p', none: 'b', leave: 'v', off: 'o' }, C = { ok: 'ok', late: 'late', part: 'late', none: 'bad', leave: 'lv', off: 'mut' };
+const worked = p => ['ok', 'late', 'part'].includes(p.s);
+const cell = (p, k) => p[k] ? (k === 'in' && p.late ? `<span class="late">${p[k]}</span>` : p[k]) : (worked(p) ? '<span class="miss">ไม่มี</span>' : '<span class="mut">–</span>');
+const st = p => `<span class="st ${K[p.s]}"><i></i><span class="${C[p.s]}">${p.t}</span></span>`;
+const lunch = p => worked(p) ? (p.lo && p.li ? `${p.lo} – ${p.li}` : `${cell(p, 'lo')} – ${cell(p, 'li')}`) : '<span class="mut">–</span>';
+const HEAD = '<tr><th>ชื่อ</th><th class="c">เข้า</th><th class="c">พักเที่ยง</th><th class="c">ออก</th><th class="r">สาย</th><th class="r">อยู่หลัง 17:00</th><th>สถานะ</th></tr>';
+const row = (p, dept) => `<tr><td><span class="nm">${p.n}</span><small>${p.id}${dept ? ' · ' + p.d : ''}</small></td><td class="c">${cell(p, 'in')}</td><td class="c">${lunch(p)}</td><td class="c">${cell(p, 'out')}</td><td class="r">${p.late ? `<span class="late">${p.late} นาที</span>` : '<span class="mut">–</span>'}</td><td class="r">${p.ot || '<span class="mut">–</span>'}</td><td>${st(p)}</td></tr>`;
+const TOP = (seg = 0) => `<div class="top"><h1>ตารางเวลา</h1><div class="ctl"><div class="seg"><span class="${seg ? '' : 'on'}">รายวัน</span><span class="${seg ? 'on' : ''}">ทั้งรอบ 26–25</span></div><span>ทุกหน่วยงาน ▾</span>${seg ? '<span>‹</span><span><b>รอบ พ.ย. 2569</b> (26 ต.ค. – 25 พ.ย.)</span><span>›</span>' : '<span>‹</span><span><b>ศุกร์ 27 พ.ย. 2569</b></span><span>›</span><span>วันนี้</span>'}</div></div>`;
+const cnt = s => all.filter(p => p.s === s).length, follow = cnt('late') + cnt('part') + cnt('none');
+const TABS = `<div class="tabs"><span class="cur">ทั้งหมด<b>${all.length}</b></span><span>ต้องตาม<b>${follow}</b></span><span>สาย<b>${cnt('late')}</b></span><span>สแกนไม่ครบ<b>${cnt('part')}</b></span><span>ไม่มีสแกน<b>${cnt('none')}</b></span><span>ลา<b>${cnt('leave')}</b></span><span>หยุด<b>${cnt('off')}</b></span></div>`;
+const put = (id, html) => document.querySelector(`#${id} .screen`).innerHTML = html;
+
+put('a', TOP() + TABS + `<div class="panel"><table class="day">${HEAD}${D.map(([d, ps]) => `<tr class="g"><td colspan="7">${d}<span>${ps.length} คน</span></td></tr>` + all.filter(p => p.d === d).map(p => row(p)).join('')).join('')}</table></div><p class="sub">กดชื่อเพื่อดูเวลาทั้งรอบของคนนั้น · ช่อง <span class="miss">ไม่มี</span> = ควรมีสแกนแต่ไม่พบ</p>`);
+
+const ord = { none: 0, part: 1, late: 2 };
+put('b', TOP() + `<div class="panel"><div class="rowh"><h2><span class="bad">ต้องตาม ${follow} คน</span></h2><span class="sub">ไม่มีสแกน ${cnt('none')} · สแกนไม่ครบ ${cnt('part')} · สาย ${cnt('late')}</span></div><table class="day">${HEAD}${all.filter(p => p.s in ord).sort((a, b) => ord[a.s] - ord[b.s] || b.late - a.late).map(p => row(p, 1)).join('')}</table></div>
+<div class="panel"><div class="rowh"><h2>เรียบร้อย ${all.length - follow} คน</h2><span class="sub">มาปกติ ${cnt('ok')} · ลา ${cnt('leave')} · หยุด ${cnt('off')}</span></div><table class="day">${HEAD}${D.map(([d], i) => { const ps = all.filter(p => p.d === d && !(p.s in ord)); return `<tr class="g"><td colspan="7">${i < 2 ? '▾' : '▸'} ${d}<span>${ps.length} คน</span></td></tr>` + (i < 2 ? ps.map(p => row(p)).join('') : ''); }).join('')}</table></div>`);
+
+// รายคน: รอบ 26 ต.ค. – 25 พ.ย. (สมมติ)
+const DOW = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'], days = [];
+for (let i = 0; i < 31; i++) { const dt = new Date(2026, 9, 26 + i), wd = dt.getDay(), lab = `${DOW[wd]} ${dt.getDate()} ${dt.getMonth() === 9 ? 'ต.ค.' : 'พ.ย.'}`;
+  let p = { lab, in: '07:' + String(46 + (i * 7) % 13).padStart(2, '0'), lo: '12:0' + i % 5, li: '12:5' + i % 9, out: '17:0' + (1 + i % 7), late: 0, ot: '', s: 'ok', t: 'มาปกติ' };
+  if (wd === 0) p = { lab, s: 'off', t: 'หยุดประจำ', late: 0, ot: '' };
+  if (i === 4) Object.assign(p, { in: '08:21', late: 21, s: 'late', t: 'สาย' }); if (i === 9) Object.assign(p, { in: '09:01', late: 61, s: 'late', t: 'สาย', out: '19:00', ot: '2:00' });
+  if (i === 11) p = { lab, s: 'leave', t: 'ลาป่วย', late: 0, ot: '' }; if (i === 15) Object.assign(p, { out: null, s: 'part', t: 'ขาดสแกนออก' }); if (i === 22) p = { lab, s: 'none', t: 'ไม่มีสแกน', late: 0, ot: '' }; if (i === 24) Object.assign(p, { out: '20:05', ot: '3:05' });
+  days.push(p); }
+const pc = s => days.filter(p => p.s === s).length, lm = days.reduce((a, p) => a + p.late, 0);
+const KV = `<div class="kv"><div><b>${pc('ok') + pc('late') + pc('part')}</b>วันที่มา</div><div><b class="late">${lm}</b>นาทีสาย (${pc('late')} ครั้ง)</div><div><b class="late">${pc('part')}</b>สแกนไม่ครบ</div><div><b class="bad">${pc('none')}</b>ไม่มีสแกน</div></div>`;
+put('c', TOP() + TABS + `<div class="split"><div class="panel"><table class="compact"><tr><th>ชื่อ</th><th class="c">เข้า</th><th class="c">ออก</th><th class="r">สาย</th><th>สถานะ</th></tr>${D.map(([d, ps]) => `<tr class="g"><td colspan="5">${d}<span>${ps.length} คน</span></td></tr>` + all.filter(p => p.d === d).map(p => `<tr class="${p.id === '60004' ? 'sel' : ''}"><td><span class="nm">${p.n}</span></td><td class="c">${cell(p, 'in')}</td><td class="c">${cell(p, 'out')}</td><td class="r">${p.late ? `<span class="late">${p.late} นาที</span>` : '<span class="mut">–</span>'}</td><td>${st(p)}</td></tr>`).join('')).join('')}</table></div>
+<div class="panel"><div class="pad" style="padding-bottom:0"><h2>ธนพล สุขใจ (บอย)</h2><p class="sub">60004 · รอบ 26 ต.ค. – 25 พ.ย. 2569</p>${KV}</div><table class="compact"><tr><th>วัน</th><th class="c">เข้า</th><th class="c">ออก</th><th>สถานะ</th></tr>${days.slice(2, 18).map(p => `<tr class="${p.s === 'off' ? 'off' : ''}"><td>${p.lab}</td><td class="c">${cell(p, 'in')}</td><td class="c">${cell(p, 'out')}</td><td>${st(p)}</td></tr>`).join('')}</table></div></div>`);
+
+put('p', `<div class="top"><h1>ธนพล สุขใจ (บอย) <small>60004 · ฝ่ายบัญชีและการเงิน · กะ 08:00–17:00</small></h1><div class="ctl"><span>‹</span><span><b>รอบ พ.ย. 2569</b> (26 ต.ค. – 25 พ.ย.)</span><span>›</span></div></div><div class="panel"><div class="pad" style="padding-bottom:0">${KV}</div><table class="compact"><tr><th>วันที่</th><th class="c">เข้า</th><th class="c">พักเที่ยง</th><th class="c">ออก</th><th class="r">สาย</th><th class="r">อยู่หลัง 17:00</th><th>สถานะ</th></tr>${days.map(p => `<tr class="${p.s === 'off' ? 'off' : ''}"><td>${p.lab}</td><td class="c">${cell(p, 'in')}</td><td class="c">${lunch(p)}</td><td class="c">${cell(p, 'out')}</td><td class="r">${p.late ? `<span class="late">${p.late} นาที</span>` : '<span class="mut">–</span>'}</td><td class="r">${p.ot || '<span class="mut">–</span>'}</td><td>${st(p)}</td></tr>`).join('')}</table></div>`);
+
+// ทั้งรอบ: [ชื่อ, หน่วยงาน, มา, สายครั้ง, สายนาที, ไม่ครบ, ไม่มีสแกน, ลา]
+const R = [['กิตติ ศรีสุข (เอก)','D012',21,2,18,1,4,0],['ธนพล สุขใจ (บอย)','D004',24,2,82,1,1,1],['อนุชา แก้วใส (เบียร์)','D012',25,0,0,3,0,0],['กมลชนก ดีงาม (เมย์)','D004',26,1,4,2,0,0],['ศิริพร บุญมา (แพร)','D012',25,4,47,0,0,1],['สมชาย ใจดี (ต้น)','D003',26,1,6,0,0,0],['วิภา ทดลอง (ฝน)','D003',24,0,0,0,0,2],['ณัฐวุฒิ มั่นคง (โอ๊ต)','D012',26,0,0,0,0,0],['มาลี ทองคำ (นุ่น)','D004',23,0,0,0,0,3]];
+const num = (v, c) => v ? `<span class="${c}">${v}</span>` : '<span class="mut">–</span>';
+put('r', TOP(1) + `<div class="tabs"><span class="cur">ทั้งหมด<b>${R.length}</b></span><span>มีรายการต้องตรวจ<b>4</b></span><span>สายเกิน 30 นาที<b>2</b></span></div><div class="panel"><table><tr><th>ชื่อ</th><th class="r">วันที่มา</th><th class="r">สาย (ครั้ง)</th><th class="r">สายรวม</th><th class="r">สแกนไม่ครบ (วัน)</th><th class="r">ไม่มีสแกน (วัน)</th><th class="r">ลา (วัน)</th><th>ต้องตรวจ</th></tr>${R.map(x => `<tr><td><span class="nm">${x[0]}</span><small>${x[1]}</small></td><td class="r">${x[2]}</td><td class="r">${num(x[3], '')}</td><td class="r">${x[4] ? `<span class="${x[4] > 30 ? 'late' : ''}">${x[4]} นาที</span>` : '<span class="mut">–</span>'}</td><td class="r">${num(x[5], 'late')}</td><td class="r">${num(x[6], 'bad')}</td><td class="r">${num(x[7], 'lv')}</td><td>${x[5] + x[6] ? `<span class="st ${x[6] ? 'b' : 'p'}"><i></i><span class="${x[6] ? 'bad' : 'late'}">${x[5] + x[6]} วัน</span></span>` : '<span class="ok">เรียบร้อย</span>'}</td></tr>`).join('')}</table></div>`);
+</script>
+</body>
+</html>

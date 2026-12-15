@@ -1,0 +1,13 @@
+<?php
+
+namespace App\Filament\Resources\LeaveRequests\Pages;
+
+use App\Filament\Resources\LeaveRequests\LeaveRequestResource;
+use Filament\Resources\Pages\ListRecords;
+
+class ListLeaveRequests extends ListRecords
+{
+    protected static string $resource = LeaveRequestResource::class;
+
+    // ทะเบียนอ่านอย่างเดียว — คีย์/อนุมัติ/แก้ไข ทำที่หน้างานค้าง (PendingWork)
+}

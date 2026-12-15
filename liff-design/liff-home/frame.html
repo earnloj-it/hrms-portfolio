@@ -1,0 +1,10 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>กรอบ 390px สำหรับถ่ายภาพหน้า LIFF</title>
+<style>html,body{margin:0;background:#fff}iframe{display:block;border:0;width:390px}</style>
+<script>
+// Edge แบบไม่มีหน้าจอกว้างขั้นต่ำ ~500px จึงครอบหน้า LIFF ไว้ในกรอบ 390px: frame.html?h=900&u=/liff/home
+const q = new URLSearchParams(location.search), f = document.createElement('iframe');
+f.src = 'http://localhost:8767' + q.get('u'); f.style.height = q.get('h') + 'px';
+document.documentElement.appendChild(f);
+</script>

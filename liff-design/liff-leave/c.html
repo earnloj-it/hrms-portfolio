@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แบบ C · ทีละคำถาม</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+  /* C · ทีละคำถาม: เห็นคำถามเดียวต่อครั้ง ข้อที่ตอบแล้วยุบเป็นบรรทัดสรุปด้านบน กดแก้ได้ — ไม่มีอะไรบนจอเกินกว่าที่ต้องตอบตอนนั้น */
+  .bar { display: flex; gap: 4px; margin-top: 12px; }
+  .bar i { flex: 1; height: 4px; border-radius: 999px; background: var(--line); transition: background .3s; }
+  .bar i.on { background: var(--hr); }
+  .done { padding: 4px 16px; }
+  .done a { display: flex; gap: 12px; align-items: baseline; padding: 11px 0; color: var(--ink); text-decoration: none; }
+  .done a + a { border-top: 1px solid var(--line); }
+  .done span { flex: none; width: 88px; font-size: .84rem; color: var(--ink-3); }
+  .done b { flex: 1; min-width: 0; font-weight: 500; }
+  .done em { font-style: normal; font-size: .84rem; font-weight: 500; color: var(--hr-deep); }
+  .ask { padding: 20px 16px; animation: rise .35s cubic-bezier(.16, 1, .3, 1); }
+  .ask h2 { margin: 0 0 14px; font-size: 1.15rem; font-weight: 600; }
+  .ask .muted { margin: 10px 0 0; }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips label { position: relative; margin: 0; padding: 8px 15px; border: 1px solid var(--field); border-radius: 999px; font-size: .9rem; cursor: pointer; }
+  .chips input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .chips label:has(:checked) { border-color: var(--hr); background: var(--hr-pale); color: var(--hr-deep); font-weight: 600; }
+  .chips label:has(:focus-visible) { outline: 2px solid var(--hr); outline-offset: 2px; }
+  .chips label:has(:disabled) { color: #b9aab1; border-style: dashed; cursor: not-allowed; }
+  .tally { margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: var(--soft); font-size: .92rem; color: var(--ink-2); }
+  .tally b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .ask button { margin-top: 18px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span><b>ACME HR</b>งานบุคคล</span><a class="back" href="#"><svg class="ic" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg>ลางาน</a></div>
+  <h1>ยื่นใบลา</h1>
+  <div class="bar" id="bar"></div>
+</header>
+<main>
+  <section class="done" id="done" hidden></section>
+  <section class="ask" id="ask"></section>
+</main>
+<script src="base.js"></script>
+<script>
+  const s = { type: '', reason: '', who: '', start: '2026-12-14', end: '2026-12-14', part: 'full', hours: 2, at: 0 };
+  const steps = () => ['type', ...(typeOf(s.type)?.why ? ['why'] : []), 'when', 'send'];
+  const answers = {
+    type: () => ['ประเภท', typeOf(s.type).name],
+    why: () => ['สาเหตุ', `${s.reason} · ${s.who}`],
+    when: () => ['วันที่', `${s.start === s.end ? thaiDate(s.start) : thaiDate(s.start) + ' – ' + thaiDate(s.end)} · ${PARTS[s.part]}`],
+  };
+  const ask = {
+    type: () => `<h2>ลาประเภทไหน</h2><select id="type" aria-label="ประเภทการลา"></select><button data-next ${s.type ? '' : 'disabled'}>ถัดไป</button>`,
+    why: () => `<h2>ลาเพราะอะไร</h2><label for="reason">สาเหตุ</label><select id="reason"></select><label for="who">ผู้เกี่ยวข้อง</label><select id="who"></select>
+      <p class="muted">เหตุที่ไม่อยู่ในรายการให้ใช้ลาพักร้อน</p><button data-next>ถัดไป</button>`,
+    when: () => { const t = typeOf(s.type), f = figures(s);
+      return `<h2>ลาวันไหน</h2><div class="two"><div><label for="start">ตั้งแต่</label><input id="start" type="date" value="${s.start}"></div><div><label for="end">ถึง</label><input id="end" type="date" value="${s.end}"></div></div>
+      <label>ช่วงเวลา</label><div class="chips">${Object.entries(PARTS).map(([v, n]) => `<label><input type="radio" name="part" value="${v}" ${v === s.part ? 'checked' : ''} ${v === 'hour' && t.noHour ? 'disabled' : ''}>${n}</label>`).join('')}</div>
+      ${s.part === 'hour' ? '<label for="hours">จำนวนชั่วโมง</label><select id="hours"></select>' : ''}
+      <div class="tally">ใช้สิทธิ <b>${num(f.days)}</b> · ${f.after === null ? t.left : `เหลือ <b>${num(f.after)}</b>`} · ลาทั้งปี <b>${num(f.year)}</b> จากเกณฑ์ 16</div><button data-next>ตรวจสอบ</button>`; },
+    send: () => { const t = typeOf(s.type);
+      return `<h2>ใกล้เสร็จแล้ว</h2>${t.sub ? '<label for="sub">ผู้ปฏิบัติงานแทน</label><select id="sub"></select>' : ''}
+      <label for="file">หลักฐาน <span class="muted">${t.proof ? '(ต้องแนบ)' : '(แนบภายหลังได้)'}</span></label><input id="file" type="file"><button>ยืนยันส่งใบลา</button>`; },
+  };
+  function draw() {
+    const list = steps(), cur = list[s.at];
+    $('#bar').innerHTML = list.map((_, i) => `<i class="${i <= s.at ? 'on' : ''}"></i>`).join('');
+    const done = list.slice(0, s.at).filter((k) => answers[k]);
+    $('#done').hidden = !done.length;
+    $('#done').innerHTML = done.map((k) => { const [n, v] = answers[k](); return `<a href="#" data-go="${list.indexOf(k)}"><span>${n}</span><b>${v}</b><em>แก้</em></a>`; }).join('');
+    $('#ask').innerHTML = ask[cur]();
+    $('#ask').style.animation = 'none'; $('#ask').offsetHeight; $('#ask').style.animation = '';
+    if (cur === 'type') fill($('#type'), typeItems(), 'เลือกประเภทการลา', s.type);
+    if (cur === 'why') { const r = REASONS[typeOf(s.type).why]; fill($('#reason'), r.map(([n]) => [n]), 'เลือกสาเหตุ', s.reason); s.reason = $('#reason').value;
+      fill($('#who'), (r.find(([n]) => n === s.reason)?.[1] ?? []).map((n) => [n]), 'เลือกผู้เกี่ยวข้อง', s.who); s.who = $('#who').value; $('[data-next]').disabled = !s.who; }
+    if ($('#hours')) fill($('#hours'), [1, 2, 3, 4, 5, 6, 7].map((h) => [`${h} ชั่วโมง`, h]), null, s.hours);
+    if ($('#sub')) fill($('#sub'), TEAM.map((n) => [n]), 'เลือกจากทีม');
+  }
+  $('#ask').onchange = (e) => {
+    const { id, name, value } = e.target;
+    if (id === 'type') { s.type = +value; s.reason = s.who = ''; if (typeOf(s.type).noHour && s.part === 'hour') s.part = 'full'; }
+    else if (id === 'reason') { s.reason = value; s.who = ''; }
+    else if (id === 'who') s.who = value;
+    else if (id === 'start') { s.start = value; if (s.end < value) s.end = value; }
+    else if (id === 'end') s.end = value;
+    else if (id === 'hours') s.hours = +value;
+    else if (name === 'part') s.part = value;
+    else return;
+    draw();
+  };
+  $('#ask').onclick = (e) => { if (e.target.matches('[data-next]')) { s.at++; draw(); scrollTo(0, 0); } };
+  $('#done').onclick = (e) => { const a = e.target.closest('[data-go]'); if (a) { e.preventDefault(); s.at = +a.dataset.go; draw(); } };
+  // เปิดตัวอย่างที่ข้อ "ลาวันไหน" ให้เห็นทั้งบรรทัดที่ตอบแล้วและคำถามปัจจุบัน
+  Object.assign(s, { type: 1, reason: 'งานศพบุคคลในครอบครัว', who: 'มารดา', at: 2 });
+  draw();
+</script>
+</body>
+</html>

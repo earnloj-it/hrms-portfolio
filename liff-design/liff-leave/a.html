@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แบบ A · ฟอร์มเดียว</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+  /* A · ฟอร์มเดียว: การ์ดใบเดียว ช่องเลือกเรียงลงมา ช่วงเวลาเป็นแถบสลับ ไม่มีรายการปุ่มยาว */
+  .why { margin-top: 12px; padding: 4px 14px 14px; border-radius: 14px; background: var(--hr-pale); }
+  .why label:first-child { margin-top: 10px; }
+  .why .muted { margin: 8px 0 0; color: var(--ink-2); }
+  .seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 4px; border-radius: 14px; background: var(--soft); }
+  .seg label { position: relative; margin: 0; padding: 9px 0; border-radius: 10px; color: var(--ink-2); font-size: .86rem; text-align: center; cursor: pointer; transition: background .2s, color .2s; }
+  .seg input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .seg label:has(:checked) { background: #fff; color: var(--hr-deep); font-weight: 600; box-shadow: 0 3px 8px -4px rgba(142, 15, 65, .55); }
+  .seg label:has(:focus-visible) { outline: 2px solid var(--hr); outline-offset: 1px; }
+  .seg label:has(:disabled) { color: #b9aab1; cursor: not-allowed; }
+  .dates small { display: block; margin-bottom: 4px; font-size: .78rem; color: var(--ink-3); }
+  .tally { display: flex; justify-content: space-between; align-items: baseline; margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--field); font-size: .9rem; color: var(--ink-2); }
+  .tally b { font-size: 1.05rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; margin: 0; font-size: .95rem; }
+  dt { color: var(--ink-3); } dd { margin: 0; font-weight: 500; text-align: right; font-variant-numeric: tabular-nums; }
+  dl hr { grid-column: 1 / -1; width: 100%; margin: 2px 0; border: 0; border-top: 1px solid var(--line); }
+  .warn { color: var(--warn); }
+  .edit { display: block; margin-top: 12px; color: var(--hr-deep); font-size: .92rem; font-weight: 500; text-align: center; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span><b>ACME HR</b>งานบุคคล</span><a class="back" href="#"><svg class="ic" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg>ลางาน</a></div>
+  <h1 id="title">ยื่นใบลา</h1>
+</header>
+<main id="form">
+  <section>
+    <label for="type">ประเภทการลา</label>
+    <select id="type"></select>
+    <div class="why" id="why">
+      <label for="reason">สาเหตุ</label><select id="reason"></select>
+      <label for="who">ผู้เกี่ยวข้อง</label><select id="who"></select>
+      <p class="muted">เหตุที่ไม่อยู่ในรายการให้ใช้ลาพักร้อน</p>
+    </div>
+    <label>วันที่ลา</label>
+    <div class="two dates">
+      <div><small>ตั้งแต่</small><input id="start" type="date" value="2026-12-14" aria-label="ตั้งแต่วันที่"></div>
+      <div><small>ถึง</small><input id="end" type="date" value="2026-12-14" aria-label="ถึงวันที่"></div>
+    </div>
+    <label>ช่วงเวลา</label>
+    <div class="seg" role="radiogroup" aria-label="ช่วงเวลา"></div>
+    <div id="hoursBox" hidden><label for="hours">จำนวนชั่วโมง</label><select id="hours"></select></div>
+    <div class="tally"><span>ใช้สิทธิ <span id="tDays"></span></span><b id="tLeft"></b></div>
+  </section>
+  <button id="check">ตรวจสอบ</button>
+</main>
+<main id="sum" hidden>
+  <section><dl id="facts"></dl></section>
+  <section>
+    <label for="sub">ผู้ปฏิบัติงานแทน</label><select id="sub"></select>
+    <label for="file">หลักฐาน <span class="muted" id="fileHint"></span></label><input id="file" type="file">
+  </section>
+  <button>ยืนยันส่งใบลา</button>
+  <a class="edit" href="#" id="back">แก้ไข</a>
+</main>
+<script src="base.js"></script>
+<script>
+  const s = { type: 1, reason: 'งานศพบุคคลในครอบครัว', who: 'มารดา', start: '2026-12-14', end: '2026-12-14', part: 'full', hours: 2 };
+  const seg = $('.seg');
+  seg.innerHTML = Object.entries(PARTS).map(([v, t]) => `<label><input type="radio" name="part" value="${v}">${t}</label>`).join('');
+  fill($('#type'), typeItems(), 'เลือกประเภทการลา', s.type);
+  fill($('#hours'), [1, 2, 3, 4, 5, 6, 7].map((h) => [`${h} ชั่วโมง`, h]), null, s.hours);
+  fill($('#sub'), TEAM.map((n) => [n]), 'เลือกจากทีม');
+  function draw() {
+    const t = typeOf(s.type), list = t?.why ? REASONS[t.why] : [];
+    $('#why').hidden = !list.length;
+    fill($('#reason'), list.map(([n]) => [n]), 'เลือกสาเหตุ', s.reason);
+    s.reason = $('#reason').value;
+    fill($('#who'), (list.find(([n]) => n === s.reason)?.[1] ?? []).map((n) => [n]), 'เลือกผู้เกี่ยวข้อง', s.who);
+    s.who = $('#who').value;
+    if (t?.noHour && s.part === 'hour') s.part = 'full';
+    seg.querySelectorAll('input').forEach((r) => { r.checked = r.value === s.part; r.disabled = r.value === 'hour' && !!t?.noHour; });
+    $('#hoursBox').hidden = s.part !== 'hour';
+    const f = figures(s);
+    $('#tDays').textContent = num(f.days);
+    $('#tLeft').textContent = f.after === null ? t.left : `เหลือ ${num(f.after)}`;
+  }
+  $('#type').onchange = (e) => { s.type = +e.target.value; draw(); };
+  $('#reason').onchange = (e) => { s.reason = e.target.value; s.who = ''; draw(); };
+  $('#who').onchange = (e) => { s.who = e.target.value; };
+  $('#hours').onchange = (e) => { s.hours = +e.target.value; draw(); };
+  seg.onchange = (e) => { s.part = e.target.value; draw(); };
+  $('#start').onchange = (e) => { s.start = e.target.value; if (s.end < s.start) $('#end').value = s.end = s.start; draw(); };
+  $('#end').onchange = (e) => { s.end = e.target.value; draw(); };
+  $('#check').onclick = () => {
+    const t = typeOf(s.type), f = figures(s);
+    $('#facts').innerHTML = [['ประเภท', t.name], ...(t.why ? [['สาเหตุ', s.reason], ['ผู้เกี่ยวข้อง', s.who]] : []), ['วันที่', s.start === s.end ? thaiDate(s.start) : `${thaiDate(s.start)} – ${thaiDate(s.end)}`],
+      ['ช่วงเวลา', PARTS[s.part]], null, ['ใช้สิทธิ', num(f.days)], ...(f.after === null ? [] : [['คงเหลือหลังลา', num(f.after)]]), ['วันลารวมทั้งปี', `${num(f.year)} <span class="muted">/ เกณฑ์ 16</span>`]]
+      .map((r) => r ? `<dt>${r[0]}</dt><dd>${r[1]}</dd>` : '<hr>').join('');
+    $('#fileHint').textContent = t.proof ? '(ต้องแนบ)' : '(แนบภายหลังได้)';
+    $('#form').hidden = true; $('#sum').hidden = false; $('#title').textContent = 'ตรวจสอบใบลา'; scrollTo(0, 0);
+  };
+  $('#back').onclick = (e) => { e.preventDefault(); $('#form').hidden = false; $('#sum').hidden = true; $('#title').textContent = 'ยื่นใบลา'; };
+  draw();
+</script>
+</body>
+</html>

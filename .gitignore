@@ -1,0 +1,15 @@
+# ห้ามขึ้นเด็ดขาด
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-journal
+*.log
+vendor/
+node_modules/
+storage/app/private/
+storage/framework/
+bootstrap/cache/*.php
+.profile/
+data/
+logs/

@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ภาพร่างหน้าการสแกน (ข้อมูลดิบ) ACME-HRMS — 3 แบบ (ชื่อคนและเวลาสมมติ)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ภาพร่างหน้าการสแกน — ชื่อคนเป็นชื่อสมมติ; ชื่อหน่วยงานและจำนวนคนตามจริง ณ 3 ธ.ค. 2569; ใช้โทนสีและภาษาภาพ "ตารางงาน" ตาม DESIGN.md */
+:root {
+    --pb-deep: #0878a4; --pb-light: #a9ddf0; --pb-pale: #e6f5fb; --pb-navy: #0b2230;
+    --pb-ink: #0e1820; --pb-ink-2: #3c4a55; --pb-ink-3: #60707b; --pb-line: #d5dee4;
+    --pb-ground: #f6f9fa; --pb-shift: #e1eef3; --pb-ok: #1b7f4b; --pb-warn: #b45309; --pb-bad: #b42318;
+}
+* { box-sizing: border-box; margin: 0; }
+::selection { background: var(--pb-light); color: var(--pb-ink); }
+body { font-family: Anuphan, "Noto Sans Thai", "Leelawadee UI", sans-serif; background: #dfe7eb; color: var(--pb-ink); font-size: 15px; font-variant-numeric: tabular-nums; line-height: 1.5; padding: 28px 0 60px; }
+button, input, select { font: inherit; color: inherit; }
+.mock { width: 1580px; margin: 0 auto 64px; }
+.mock-tag { margin-bottom: 12px; display: flex; align-items: baseline; gap: 14px; }
+.mock-tag b { font-size: 1.6rem; }
+.mock-tag span { color: var(--pb-ink-2); }
+.pair { display: flex; gap: 28px; align-items: flex-start; }
+.screen, .phone { background: var(--pb-ground); border: 1px solid var(--pb-line); border-radius: 14px; display: grid; gap: 16px; align-content: start; }
+.screen { width: 1136px; padding: 26px 28px 28px; }
+.phone { width: 390px; padding: 18px 14px 20px; }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.top h1 { font-size: 1.7rem; font-weight: 700; line-height: 1.2; }
+.top h1 small { font-size: 0.95rem; font-weight: 500; color: var(--pb-ink-2); margin-left: 8px; }
+.phone .top h1 { font-size: 1.4rem; }
+.btn { border: 1px solid var(--pb-line); background: #fff; border-radius: 8px; padding: 8px 14px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.btn.is-main { background: var(--pb-deep); border-color: var(--pb-deep); color: #fff; }
+.btn.is-quiet { border-color: transparent; background: none; color: var(--pb-deep); padding-inline: 6px; }
+.btn:focus-visible, .dept:focus-visible, .tab:focus-visible, .search input:focus-visible { outline: 2px solid var(--pb-deep); outline-offset: 2px; }
+
+/* แถบค้นหา + ตัวกรอง: เห็นตลอด ไม่ซ่อนหลังไอคอน */
+.tools { display: flex; gap: 10px; flex-wrap: wrap; }
+.search { position: relative; flex: 1 1 320px; }
+.search svg { position: absolute; left: 13px; top: 50%; translate: 0 -50%; width: 18px; height: 18px; stroke: var(--pb-ink-3); fill: none; stroke-width: 2; stroke-linecap: round; }
+.search input { width: 100%; height: 44px; border: 1px solid var(--pb-line); border-radius: 8px; background: #fff; padding: 0 14px 0 40px; caret-color: var(--pb-deep); }
+.search input::placeholder { color: var(--pb-ink-3); }
+.pick { height: 44px; border: 1px solid var(--pb-line); border-radius: 8px; background: #fff; padding: 0 12px; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.pick small { color: var(--pb-ink-3); font-size: 0.85rem; }
+.pick b { font-weight: 600; }
+.chev { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.phone .pick { flex: 1 1 100%; justify-content: space-between; }
+.phone .pick b { overflow: hidden; text-overflow: ellipsis; }
+
+.tabs { display: flex; gap: 4px; flex-wrap: wrap; border-bottom: 1px solid var(--pb-line); }
+.tab { border: 0; background: none; padding: 9px 12px 10px; font-weight: 500; color: var(--pb-ink-2); border-bottom: 3px solid transparent; margin-bottom: -1px; display: inline-flex; gap: 7px; align-items: baseline; cursor: pointer; }
+.tab i { font-style: normal; font-size: 0.85rem; color: var(--pb-ink-3); }
+.tab.is-on { color: var(--pb-deep); font-weight: 700; border-bottom-color: var(--pb-deep); }
+.tab.is-on i { color: var(--pb-deep); }
+.phone .tabs { gap: 0; }
+.phone .tab { padding-inline: 6px; font-size: 0.88rem; gap: 5px; }
+
+.panel { background: #fff; border: 1px solid var(--pb-line); border-radius: 12px; overflow: hidden; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+th { text-align: left; font-size: 0.85rem; font-weight: 600; color: var(--pb-ink-2); padding: 10px 14px; border-bottom: 1px solid var(--pb-line); background: var(--pb-ground); white-space: nowrap; }
+td { padding: 0 14px; height: 44px; border-bottom: 1px solid #e9eef1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+tr:last-child td { border-bottom: 0; }
+tbody tr:hover td { background: var(--pb-pale); }
+.c-code { width: 76px; color: var(--pb-ink-2); }
+.c-name a { color: var(--pb-ink); font-weight: 600; text-decoration: none; }
+.c-name small { font-size: 0.9rem; color: var(--pb-ink-3); font-weight: 400; margin-left: 6px; }
+.c-pos, .c-dept { color: var(--pb-ink-2); }
+.c-start { width: 150px; color: var(--pb-ink-2); }
+.c-start small { color: var(--pb-ink-3); margin-left: 6px; }
+.c-st { width: 112px; }
+.c-tick { width: 44px; padding-right: 0; }
+.st { font-weight: 600; font-size: 0.9rem; }
+.st.ok { color: var(--pb-ok); } .st.warn { color: var(--pb-warn); } .st.bad { color: var(--pb-bad); }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 600; color: var(--pb-ink-2); border: 1px solid var(--pb-line); border-radius: 5px; padding: 0 6px; margin-left: 8px; vertical-align: 1px; }
+.foot { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-top: 1px solid var(--pb-line); color: var(--pb-ink-2); font-size: 0.9rem; }
+.box { width: 18px; height: 18px; border: 1.5px solid #9aa9b3; border-radius: 4px; display: inline-grid; place-items: center; background: #fff; vertical-align: middle; }
+.box.is-on { background: var(--pb-deep); border-color: var(--pb-deep); }
+.box.is-on svg { width: 12px; height: 12px; stroke: #fff; fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+/* มือถือ: แถวเป็น 2 บรรทัด ไม่มีตาราง ไม่ต้องเลื่อนข้าง */
+.rows { display: grid; }
+.row { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; padding: 10px 14px; border-bottom: 1px solid #e9eef1; }
+.row:last-child { border-bottom: 0; }
+.row b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row b small { font-weight: 400; color: var(--pb-ink-3); margin-left: 5px; font-size: 0.9rem; }
+.row p { grid-column: 1 / -1; color: var(--pb-ink-2); font-size: 0.9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* แบบ B: หน่วยงานซ้าย รายชื่อขวา */
+.split { display: grid; grid-template-columns: 292px 1fr; gap: 16px; align-items: start; }
+.rail { background: #fff; border: 1px solid var(--pb-line); border-radius: 12px; padding: 8px; display: grid; gap: 1px; }
+.rail h3 { font-size: 0.85rem; font-weight: 700; color: var(--pb-deep); padding: 12px 10px 5px; display: flex; align-items: center; gap: 10px; }
+.rail h3::after { content: ""; flex: 1; height: 1px; background: var(--pb-line); }
+.rail h3 small { font-weight: 500; color: var(--pb-ink-3); order: 2; }
+.dept { border: 0; background: none; text-align: left; display: flex; justify-content: space-between; gap: 10px; padding: 7px 10px; border-radius: 6px; cursor: pointer; }
+.dept span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dept i { font-style: normal; color: var(--pb-ink-3); }
+.dept:hover { background: var(--pb-pale); }
+.dept.is-on { background: var(--pb-deep); color: #fff; font-weight: 600; }
+.dept.is-on i { color: #fff; }
+.pane-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--pb-line); flex-wrap: wrap; }
+.pane-head h2 { font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
+.pane-head h2 small { display: block; font-size: 0.9rem; font-weight: 500; color: var(--pb-ink-2); }
+.pane-head div { display: flex; gap: 8px; }
+
+/* แบบ C: จัดกลุ่มตามหน่วยงาน กางพับได้ */
+.kind { font-size: 0.9rem; font-weight: 700; color: var(--pb-deep); display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+.kind::after { content: ""; flex: 1; height: 1px; background: var(--pb-line); }
+.group + .group { border-top: 1px solid var(--pb-line); }
+.g-head { width: 100%; border: 0; background: var(--pb-ground); display: flex; align-items: center; gap: 10px; padding: 10px 14px; text-align: left; cursor: pointer; }
+.g-head .chev { color: var(--pb-ink-2); transition: rotate .2s cubic-bezier(.16, 1, .3, 1); }
+.group.is-open .g-head .chev { rotate: 90deg; }
+.g-head b { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.g-head code { font: inherit; color: var(--pb-ink-3); }
+.g-head span { margin-left: auto; color: var(--pb-ink-2); font-size: 0.9rem; white-space: nowrap; }
+.phone .g-head code { display: none; }
+.phone .g-head b { white-space: normal; }
+.g-head span em { font-style: normal; color: var(--pb-warn); font-weight: 600; margin-left: 8px; }
+.group:not(.is-open) table, .group:not(.is-open) .rows { display: none; }
+.group.is-open .g-head { border-bottom: 1px solid var(--pb-line); }
+tr.is-picked td { background: var(--pb-pale); }
+.bulk { display: flex; align-items: center; gap: 12px; background: var(--pb-navy); color: #fff; border-radius: 12px; padding: 10px 12px 10px 18px; box-shadow: 0 10px 18px -8px rgb(11 34 48 / .45); }
+.bulk b { font-weight: 600; }
+.bulk span { color: #cfe6f0; font-size: 0.9rem; margin-right: auto; }
+.bulk .btn { background: #fff; border-color: #fff; color: var(--pb-ink); }
+.bulk .btn.is-quiet { background: none; border-color: transparent; color: #cfe6f0; }
+.phone .bulk { flex-wrap: wrap; }
+.phone .bulk span { flex: 1 1 100%; order: 3; }
+.note { color: var(--pb-ink-2); font-size: 0.9rem; max-width: 72ch; }
+
+/* ---- หน้าการสแกน ---- */
+.tools { align-items: center; }
+.datenav { display: inline-flex; gap: 6px; }
+.datenav .btn { height: 44px; display: inline-flex; align-items: center; gap: 8px; }
+.datenav .btn.is-step { width: 44px; justify-content: center; padding: 0; color: var(--pb-deep); }
+.datenav .btn b { font-weight: 700; }
+.datenav svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.phone .datenav { flex: 1 1 100%; } .phone .datenav .btn:not(.is-step) { flex: 1; justify-content: center; }
+.subtabs { display: flex; gap: 4px; padding: 0 10px; border-bottom: 1px solid var(--pb-line); }
+.subtabs .tab { padding: 9px 8px 7px; }
+.phone .subtabs { padding: 0 6px; } .phone .subtabs .tab { padding-inline: 6px; font-size: .88rem; }
+.pane-head h2 small b { font-weight: 600; color: var(--pb-ink); }
+.c-time { width: 76px; font-weight: 600; }
+.c-n { width: 56px; color: var(--pb-ink-2); }
+.c-dev { width: 132px; color: var(--pb-ink-2); }
+.c-via { width: 110px; color: var(--pb-ink-2); }
+.times { display: flex; gap: 0; }
+.times span { width: 66px; font-weight: 600; white-space: nowrap; }
+.times span.is-gps { color: var(--pb-deep); }
+.times span.is-gps::after { content: "GPS"; font-size: .62rem; font-weight: 700; margin-left: 2px; vertical-align: 5px; }
+.times span.is-flag { color: var(--pb-bad); }
+.odd { color: var(--pb-warn); font-weight: 600; font-size: .9rem; }
+.unlinked { color: var(--pb-warn); font-weight: 600; }
+.row .times { grid-column: 1 / -1; margin-top: 2px; } .row .times span { width: 58px; }
+.row i { font-style: normal; color: var(--pb-ink-3); font-size: .9rem; }
+.rail .dept.is-warn i { color: var(--pb-warn); font-weight: 600; }
+.rail .dept.is-on.is-warn i { color: #fff; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
+</svg>
+<main id="app"></main>
+<script>
+// ---------- ข้อมูล: หน่วยงานและชื่อเครื่องจริง + คนและเวลาสแกนสมมติ ----------
+const DEPTS = [
+    ['D001', 'ฝ่ายบริหาร', 0, 'o'], ['D002', 'ฝ่ายออกแบบโครงสร้าง', 1, 'o'], ['D003', 'ฝ่ายต้นทุน', 3, 'o'], ['D004', 'ฝ่ายบัญชีและการเงิน', 4, 'o'],
+    ['D005', 'ฝ่ายสโตร์กลาง', 3, 'o'], ['D006', 'ฝ่ายจัดซื้อ', 3, 'o'], ['D007', 'ฝ่ายทรัพยากรบุคคล', 5, 'o'], ['D008', 'ฝ่าย IT', 1, 'o'],
+    ['D009', 'หน่วยงานรถส่วนกลาง', 9, 'o'], ['D011', 'หน่วยงาน Foxtrot (ฮาเวน่า)', 1, 'o'], ['D015', 'Sales and marketing', 1, 'o'],
+    ['D010', 'Foxtrot', 1, 'p'], ['D012', 'Alpha', 4, 'p'], ['D013', 'The Echo', 3, 'p'], ['D014', 'Delta', 1, 'p'],
+    ['D017', 'Partner Rental', 6, 'p'], ['D018', 'Bravo, Bravo', 15, 'p'], ['D019', 'Charlie', 9, 'p'],
+];
+const DEVICES = [['HS-office', 'สำนักงานใหญ่', 71], ['HS-store', 'สโตร์ / Bravo', 53], ['HS-delta', 'Delta', 49], ['HS-foxtrot', 'Foxtrot', 25], ['HS-branch', 'Branch', 17], ['HS-unknown', 'ไม่ทราบเครื่อง', 46], ['GPS', 'ลงเวลา GPS (มือถือ)', 9]];
+const FIRST = ['นายสมชาย', 'นางสาววิภา', 'นายธนากร', 'นางสาวพิมพ์ชนก', 'นายอนุชา', 'นายกิตติศักดิ์', 'นางสาวสุนิสา', 'นายปรีชา', 'นายวรวุฒิ', 'นางสาวกมลวรรณ', 'นายณัฐพล', 'นายสุรเชษฐ์', 'นางสาวอรทัย', 'นายวีระชัย', 'นายพงศกร'];
+const LAST = ['ใจดี', 'ศรีสุข', 'ทองประเสริฐ', 'แก้วมณี', 'บุญมา', 'รักษ์ไทย', 'สายทอง', 'พรหมมา', 'อินทร์แก้ว', 'วงศ์สวัสดิ์', 'มีสุข', 'จันทร์เพ็ญ', 'เพชรรัตน์'];
+const NICK = ['ต้น', 'ฝน', 'บอล', 'พิม', 'โอ๊ต', 'เก่ง', 'นิด', 'ชา', 'วุฒิ', 'กิ๊ฟ', 'นัท', 'เชษฐ์', 'อ้อ', 'ชัย', 'กร'];
+const hm = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+const LIST = Array.from({ length: 15 }, (_, k) => {
+    const year = 55 + ((k * 7) % 15);
+    const full = [455 + (k * 11) % 34, 720 + (k * 3) % 6, 772 + (k * 5) % 9, 1020 + (k * 13) % 31];
+    const t = k === 4 ? [full[0], full[3]] : k === 9 ? [full[0]] : k === 12 ? [full[0], full[1], full[2]] : full;
+    return { code: String(year) + String(1 + (k * 3) % 31).padStart(3, '0'), name: FIRST[k] + ' ' + LAST[(k * 5) % LAST.length], nick: NICK[k], t,
+        gps: k === 6 ? 0 : -1, dev: k === 6 ? 'GPS' : 'HS-store' };
+});
+const SCANS = LIST.flatMap(p => p.t.map((m, i) => ({ m, p, gps: p.gps === i }))).sort((a, b) => b.m - a.m);
+const icon = id => `<svg class="chev" aria-hidden="true"><use href="#${id}"/></svg>`;
+
+const pageTop = `<div class="top"><h1>การสแกน (ข้อมูลดิบ)</h1></div>`;
+const search = ph => `<label class="search"><svg aria-hidden="true"><use href="#i-search"/></svg><input type="search" placeholder="${ph}" aria-label="ค้นหา"></label>`;
+const datenav = `<span class="datenav"><button class="btn is-step" aria-label="วันก่อนหน้า"><svg><use href="#i-prev"/></svg></button><button class="btn"><svg><use href="#i-cal"/></svg><b>จันทร์ 1 ธ.ค. 2569</b></button><button class="btn is-step" aria-label="วันถัดไป"><svg><use href="#i-next"/></svg></button></span>`;
+const tools = m => `<div class="tools">${search(m ? 'ค้นหาชื่อ รหัส หรือ PIN' : 'ค้นหาชื่อ ชื่อเล่น รหัส หรือ PIN — ค้นทุกหน่วยงานของวันนี้')}${datenav}</div>`;
+const subtabs = items => `<div class="subtabs">${items.map(([t, c], i) => `<button class="tab ${i ? '' : 'is-on'}">${t}<i>${c}</i></button>`).join('')}</div>`;
+const deptRail = (per) => `<nav class="rail" aria-label="หน่วยงาน"><button class="dept"><span>ทุกหน่วยงาน</span><i>${per === 'คน' ? 70 : 275}</i></button>
+    <h3>สำนักงาน / ส่วนกลาง</h3>${railItems('o', per)}<h3>โครงการก่อสร้าง</h3>${railItems('p', per)}
+    <h3>ต้องตรวจ</h3><button class="dept is-warn"><span>PIN ยังไม่ผูกพนักงาน</span><i>${per === 'คน' ? 4 : 9}</i></button></nav>`;
+const railItems = (kind, per) => DEPTS.filter(d => d[3] === kind).map(([code, name, c]) => `<button class="dept ${code === 'D018' ? 'is-on' : ''}"><span>${name}</span><i>${per === 'คน' ? c : (code === 'D018' ? SCANS.length : c * 4 - (c ? 1 : 0))}</i></button>`).join('');
+const pick = (label, value) => `<span class="pick"><small>${label}</small><b>${value}</b>${icon('i-down')}</span>`;
+const times = p => `<span class="times">${p.t.map((m, i) => `<span class="${p.gps === i ? 'is-gps' : ''}">${hm(m)}</span>`).join('')}</span>`;
+const nameCell = p => `<a href="#">${p.name}</a><small>${p.nick}</small>`;
+
+// ---------- แบบ A: หน่วยงานซ้าย + แถวละคน ----------
+const A = m => {
+    const head = `<div class="pane-head"><h2>Bravo, Bravo<small>สแกนแล้ว <b>${LIST.length} จาก 17 คน</b> · ${SCANS.length} ครั้ง</small></h2></div>`;
+    const tabs = subtabs([['ทุกคนที่สแกน', LIST.length], ['สแกนไม่ครบคู่', 2], ['ลงเวลา GPS', 1], ['น่าสงสัย', 0]].slice(0, m ? 3 : 4));
+    if (m) return `${pageTop}${tools(true)}${pick('หน่วยงาน', 'Bravo, Bravo')}
+        <div class="panel">${head}${tabs}<div class="rows">${LIST.slice(0, 6).map(p => `<div class="row"><b>${p.name}<small>${p.nick}</small></b><i>${p.t.length} ครั้ง</i>${times(p)}</div>`).join('')}</div></div>`;
+    return `${pageTop}${tools(false)}<div class="split">${deptRail('คน')}<div class="panel">${head}${tabs}
+        <table><thead><tr><th class="c-code">รหัส</th><th>ชื่อ-สกุล</th><th style="width:292px">เวลาสแกนของวันนี้</th><th class="c-n">ครั้ง</th><th class="c-dev" style="width:100px">เครื่อง</th></tr></thead><tbody>${
+        LIST.map(p => `<tr><td class="c-code">${p.code}</td><td class="c-name">${nameCell(p)}</td><td>${times(p)}</td><td class="c-n">${p.t.length % 2 ? `<span class="odd">${p.t.length}</span>` : p.t.length}</td><td class="c-dev">${p.dev}</td></tr>`).join('')}</tbody></table></div></div>`;
+};
+
+// ---------- แบบ B: หน่วยงานซ้าย + แถวละครั้ง ----------
+const scanTable = (list, last) => `<table><thead><tr><th class="c-time">เวลา</th><th class="c-code">รหัส</th><th>ชื่อ-สกุล</th><th style="width:${last === 'dev' ? 132 : 290}px">${last === 'dev' ? 'เครื่อง' : 'หน่วยงาน'}</th><th class="c-via">ช่องทาง</th></tr></thead><tbody>${
+    list.map(s => `<tr><td class="c-time">${hm(s.m)}</td><td class="c-code">${s.p.code}</td><td class="c-name">${nameCell(s.p)}</td><td class="c-dev" style="width:auto">${last === 'dev' ? (s.gps ? '–' : 'HS-store') : 'Bravo, Bravo'}</td><td class="c-via">${s.gps ? 'GPS' : 'เครื่องสแกน'}</td></tr>`).join('')}</tbody></table>`;
+const scanRows = (list, extra) => `<div class="rows">${list.map(s => `<div class="row"><b>${hm(s.m)}&nbsp;&nbsp;${s.p.name}<small>${s.p.nick}</small></b><i>${s.gps ? 'GPS' : ''}</i><p>${s.p.code} · ${extra}</p></div>`).join('')}</div>`;
+const B = m => {
+    const head = `<div class="pane-head"><h2>Bravo, Bravo<small>${SCANS.length} ครั้ง · ${LIST.length} คน · เรียงจากล่าสุด</small></h2></div>`;
+    const tabs = subtabs([['ทั้งหมด', SCANS.length], ['ลงเวลา GPS', 1], ['น่าสงสัย', 0]]);
+    if (m) return `${pageTop}${tools(true)}${pick('หน่วยงาน', 'Bravo, Bravo')}<div class="panel">${head}${tabs}${scanRows(SCANS.slice(0, 7), 'HS-store')}</div>`;
+    return `${pageTop}${tools(false)}<div class="split">${deptRail('ครั้ง')}<div class="panel">${head}${tabs}${scanTable(SCANS.slice(0, 15), 'dev')}
+        <div class="foot"><span>แสดงครบ ${SCANS.length} ครั้งในหน้าเดียว</span><span>ภาพร่างตัดมา 15 แถว</span></div></div></div>`;
+};
+
+// ---------- แบบ C: เครื่องสแกนซ้าย + แถวละครั้ง ----------
+const C = m => {
+    const head = `<div class="pane-head"><h2>HS-store<small>สโตร์ / Bravo · ${SCANS.length - 1} ครั้ง · ${LIST.length - 1} คน · ล่าสุด 17:30</small></h2></div>`;
+    const list = SCANS.filter(s => !s.gps);
+    const tabs = subtabs([['ทั้งหมด', list.length], ['PIN ยังไม่ผูก', 0], ['น่าสงสัย', 0]]);
+    if (m) return `${pageTop}${tools(true)}${pick('เครื่อง', 'HS-store · สโตร์ / Bravo')}<div class="panel">${head}${tabs}${scanRows(list.slice(0, 7), 'Bravo, Bravo')}</div>`;
+    return `${pageTop}${tools(false)}<div class="split"><nav class="rail" aria-label="เครื่องสแกน"><button class="dept"><span>ทุกเครื่อง</span><i>275</i></button><h3>เครื่อง / จุดสแกน</h3>${
+        DEVICES.map(([sn, name, c]) => `<button class="dept ${sn === 'HS-store' ? 'is-on' : ''}"><span>${sn}${sn === 'GPS' ? '' : ''} <small style="color:inherit;opacity:.75;font-weight:400">${name}</small></span><i>${c}</i></button>`).join('')}
+        <h3>ต้องตรวจ</h3><button class="dept is-warn"><span>PIN ยังไม่ผูกพนักงาน</span><i>9</i></button></nav>
+        <div class="panel">${head}${tabs}${scanTable(list.slice(0, 15), 'dept')}<div class="foot"><span>แสดงครบ ${list.length} ครั้งในหน้าเดียว</span><span>ภาพร่างตัดมา 15 แถว</span></div></div></div>`;
+};
+
+const MOCKS = [
+    ['A', 'หน่วยงานซ้าย + แถวละคน', 'หนึ่งแถวต่อหนึ่งคน เวลาสแกนทั้งวันเรียงในแถวเดียว · เห็นทันทีว่าใครสแกนไม่ครบ', A],
+    ['B', 'หน่วยงานซ้าย + แถวละครั้ง', 'หนึ่งแถวต่อการสแกนหนึ่งครั้ง เรียงตามเวลา · แถวเตี้ย ตัดคอลัมน์ว่างออก', B],
+    ['C', 'เครื่องสแกนซ้าย + แถวละครั้ง', 'เลือกเครื่อง/จุดสแกนจากแถบซ้าย · เหมาะกับการตรวจว่าเครื่องไหนส่งข้อมูลมาหรือไม่', C],
+];
+document.getElementById('app').innerHTML = MOCKS.map(([k, title, sub, fn]) => `<section class="mock" id="mock-${k}"><div class="mock-tag"><b>แบบ ${k} — ${title}</b><span>${sub}</span></div>
+    <div class="pair"><div class="screen">${fn(false)}</div><div class="phone">${fn(true)}</div></div></section>`).join('');
+</script>
+</body>
+</html>

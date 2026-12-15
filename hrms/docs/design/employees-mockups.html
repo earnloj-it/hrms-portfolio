@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ภาพร่างหน้าพนักงาน ACME-HRMS — 3 แบบ (ชื่อคนสมมติ)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ภาพร่างเท่านั้น — ชื่อคนเป็นชื่อสมมติ; ชื่อหน่วยงานและจำนวนคนตามจริง ณ 3 ธ.ค. 2569; ใช้โทนสีและภาษาภาพ "ตารางงาน" ตาม DESIGN.md */
+:root {
+    --pb-deep: #0878a4; --pb-light: #a9ddf0; --pb-pale: #e6f5fb; --pb-navy: #0b2230;
+    --pb-ink: #0e1820; --pb-ink-2: #3c4a55; --pb-ink-3: #60707b; --pb-line: #d5dee4;
+    --pb-ground: #f6f9fa; --pb-shift: #e1eef3; --pb-ok: #1b7f4b; --pb-warn: #b45309; --pb-bad: #b42318;
+}
+* { box-sizing: border-box; margin: 0; }
+::selection { background: var(--pb-light); color: var(--pb-ink); }
+body { font-family: Anuphan, "Noto Sans Thai", "Leelawadee UI", sans-serif; background: #dfe7eb; color: var(--pb-ink); font-size: 15px; font-variant-numeric: tabular-nums; line-height: 1.5; padding: 28px 0 60px; }
+button, input, select { font: inherit; color: inherit; }
+.mock { width: 1580px; margin: 0 auto 64px; }
+.mock-tag { margin-bottom: 12px; display: flex; align-items: baseline; gap: 14px; }
+.mock-tag b { font-size: 1.6rem; }
+.mock-tag span { color: var(--pb-ink-2); }
+.pair { display: flex; gap: 28px; align-items: flex-start; }
+.screen, .phone { background: var(--pb-ground); border: 1px solid var(--pb-line); border-radius: 14px; display: grid; gap: 16px; align-content: start; }
+.screen { width: 1136px; padding: 26px 28px 28px; }
+.phone { width: 390px; padding: 18px 14px 20px; }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.top h1 { font-size: 1.7rem; font-weight: 700; line-height: 1.2; }
+.top h1 small { font-size: 0.95rem; font-weight: 500; color: var(--pb-ink-2); margin-left: 8px; }
+.phone .top h1 { font-size: 1.4rem; }
+.btn { border: 1px solid var(--pb-line); background: #fff; border-radius: 8px; padding: 8px 14px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.btn.is-main { background: var(--pb-deep); border-color: var(--pb-deep); color: #fff; }
+.btn.is-quiet { border-color: transparent; background: none; color: var(--pb-deep); padding-inline: 6px; }
+.btn:focus-visible, .dept:focus-visible, .tab:focus-visible, .search input:focus-visible { outline: 2px solid var(--pb-deep); outline-offset: 2px; }
+
+/* แถบค้นหา + ตัวกรอง: เห็นตลอด ไม่ซ่อนหลังไอคอน */
+.tools { display: flex; gap: 10px; flex-wrap: wrap; }
+.search { position: relative; flex: 1 1 320px; }
+.search svg { position: absolute; left: 13px; top: 50%; translate: 0 -50%; width: 18px; height: 18px; stroke: var(--pb-ink-3); fill: none; stroke-width: 2; stroke-linecap: round; }
+.search input { width: 100%; height: 44px; border: 1px solid var(--pb-line); border-radius: 8px; background: #fff; padding: 0 14px 0 40px; caret-color: var(--pb-deep); }
+.search input::placeholder { color: var(--pb-ink-3); }
+.pick { height: 44px; border: 1px solid var(--pb-line); border-radius: 8px; background: #fff; padding: 0 12px; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.pick small { color: var(--pb-ink-3); font-size: 0.85rem; }
+.pick b { font-weight: 600; }
+.chev { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.phone .pick { flex: 1 1 100%; justify-content: space-between; }
+.phone .pick b { overflow: hidden; text-overflow: ellipsis; }
+
+.tabs { display: flex; gap: 4px; flex-wrap: wrap; border-bottom: 1px solid var(--pb-line); }
+.tab { border: 0; background: none; padding: 9px 12px 10px; font-weight: 500; color: var(--pb-ink-2); border-bottom: 3px solid transparent; margin-bottom: -1px; display: inline-flex; gap: 7px; align-items: baseline; cursor: pointer; }
+.tab i { font-style: normal; font-size: 0.85rem; color: var(--pb-ink-3); }
+.tab.is-on { color: var(--pb-deep); font-weight: 700; border-bottom-color: var(--pb-deep); }
+.tab.is-on i { color: var(--pb-deep); }
+.phone .tabs { gap: 0; }
+.phone .tab { padding-inline: 6px; font-size: 0.88rem; gap: 5px; }
+
+.panel { background: #fff; border: 1px solid var(--pb-line); border-radius: 12px; overflow: hidden; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+th { text-align: left; font-size: 0.85rem; font-weight: 600; color: var(--pb-ink-2); padding: 10px 14px; border-bottom: 1px solid var(--pb-line); background: var(--pb-ground); white-space: nowrap; }
+td { padding: 0 14px; height: 44px; border-bottom: 1px solid #e9eef1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+tr:last-child td { border-bottom: 0; }
+tbody tr:hover td { background: var(--pb-pale); }
+.c-code { width: 76px; color: var(--pb-ink-2); }
+.c-name a { color: var(--pb-ink); font-weight: 600; text-decoration: none; }
+.c-name small { font-size: 0.9rem; color: var(--pb-ink-3); font-weight: 400; margin-left: 6px; }
+.c-pos, .c-dept { color: var(--pb-ink-2); }
+.c-start { width: 150px; color: var(--pb-ink-2); }
+.c-start small { color: var(--pb-ink-3); margin-left: 6px; }
+.c-st { width: 112px; }
+.c-tick { width: 44px; padding-right: 0; }
+.st { font-weight: 600; font-size: 0.9rem; }
+.st.ok { color: var(--pb-ok); } .st.warn { color: var(--pb-warn); } .st.bad { color: var(--pb-bad); }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 600; color: var(--pb-ink-2); border: 1px solid var(--pb-line); border-radius: 5px; padding: 0 6px; margin-left: 8px; vertical-align: 1px; }
+.foot { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-top: 1px solid var(--pb-line); color: var(--pb-ink-2); font-size: 0.9rem; }
+.box { width: 18px; height: 18px; border: 1.5px solid #9aa9b3; border-radius: 4px; display: inline-grid; place-items: center; background: #fff; vertical-align: middle; }
+.box.is-on { background: var(--pb-deep); border-color: var(--pb-deep); }
+.box.is-on svg { width: 12px; height: 12px; stroke: #fff; fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+/* มือถือ: แถวเป็น 2 บรรทัด ไม่มีตาราง ไม่ต้องเลื่อนข้าง */
+.rows { display: grid; }
+.row { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; padding: 10px 14px; border-bottom: 1px solid #e9eef1; }
+.row:last-child { border-bottom: 0; }
+.row b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row b small { font-weight: 400; color: var(--pb-ink-3); margin-left: 5px; font-size: 0.9rem; }
+.row p { grid-column: 1 / -1; color: var(--pb-ink-2); font-size: 0.9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* แบบ B: หน่วยงานซ้าย รายชื่อขวา */
+.split { display: grid; grid-template-columns: 292px 1fr; gap: 16px; align-items: start; }
+.rail { background: #fff; border: 1px solid var(--pb-line); border-radius: 12px; padding: 8px; display: grid; gap: 1px; }
+.rail h3 { font-size: 0.85rem; font-weight: 700; color: var(--pb-deep); padding: 12px 10px 5px; display: flex; align-items: center; gap: 10px; }
+.rail h3::after { content: ""; flex: 1; height: 1px; background: var(--pb-line); }
+.rail h3 small { font-weight: 500; color: var(--pb-ink-3); order: 2; }
+.dept { border: 0; background: none; text-align: left; display: flex; justify-content: space-between; gap: 10px; padding: 7px 10px; border-radius: 6px; cursor: pointer; }
+.dept span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dept i { font-style: normal; color: var(--pb-ink-3); }
+.dept:hover { background: var(--pb-pale); }
+.dept.is-on { background: var(--pb-deep); color: #fff; font-weight: 600; }
+.dept.is-on i { color: #fff; }
+.pane-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--pb-line); flex-wrap: wrap; }
+.pane-head h2 { font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
+.pane-head h2 small { display: block; font-size: 0.9rem; font-weight: 500; color: var(--pb-ink-2); }
+.pane-head div { display: flex; gap: 8px; }
+
+/* แบบ C: จัดกลุ่มตามหน่วยงาน กางพับได้ */
+.kind { font-size: 0.9rem; font-weight: 700; color: var(--pb-deep); display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+.kind::after { content: ""; flex: 1; height: 1px; background: var(--pb-line); }
+.group + .group { border-top: 1px solid var(--pb-line); }
+.g-head { width: 100%; border: 0; background: var(--pb-ground); display: flex; align-items: center; gap: 10px; padding: 10px 14px; text-align: left; cursor: pointer; }
+.g-head .chev { color: var(--pb-ink-2); transition: rotate .2s cubic-bezier(.16, 1, .3, 1); }
+.group.is-open .g-head .chev { rotate: 90deg; }
+.g-head b { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.g-head code { font: inherit; color: var(--pb-ink-3); }
+.g-head span { margin-left: auto; color: var(--pb-ink-2); font-size: 0.9rem; white-space: nowrap; }
+.phone .g-head code { display: none; }
+.phone .g-head b { white-space: normal; }
+.g-head span em { font-style: normal; color: var(--pb-warn); font-weight: 600; margin-left: 8px; }
+.group:not(.is-open) table, .group:not(.is-open) .rows { display: none; }
+.group.is-open .g-head { border-bottom: 1px solid var(--pb-line); }
+tr.is-picked td { background: var(--pb-pale); }
+.bulk { display: flex; align-items: center; gap: 12px; background: var(--pb-navy); color: #fff; border-radius: 12px; padding: 10px 12px 10px 18px; box-shadow: 0 10px 18px -8px rgb(11 34 48 / .45); }
+.bulk b { font-weight: 600; }
+.bulk span { color: #cfe6f0; font-size: 0.9rem; margin-right: auto; }
+.bulk .btn { background: #fff; border-color: #fff; color: var(--pb-ink); }
+.bulk .btn.is-quiet { background: none; border-color: transparent; color: #cfe6f0; }
+.phone .bulk { flex-wrap: wrap; }
+.phone .bulk span { flex: 1 1 100%; order: 3; }
+.note { color: var(--pb-ink-2); font-size: 0.9rem; max-width: 72ch; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+</svg>
+<main id="app"></main>
+
+<script>
+// ---------- ข้อมูล: หน่วยงานจริง + คนสมมติ ----------
+const DEPTS = [
+    ['D001', 'ฝ่ายบริหาร', 4, 'o'], ['D002', 'ฝ่ายออกแบบโครงสร้าง', 1, 'o'], ['D003', 'ฝ่ายต้นทุน', 3, 'o'], ['D004', 'ฝ่ายบัญชีและการเงิน', 4, 'o'],
+    ['D005', 'ฝ่ายสโตร์กลาง', 3, 'o'], ['D006', 'ฝ่ายจัดซื้อ', 3, 'o'], ['D007', 'ฝ่ายทรัพยากรบุคคล', 5, 'o'], ['D008', 'ฝ่าย IT', 1, 'o'],
+    ['D009', 'หน่วยงานรถส่วนกลาง', 10, 'o'], ['D011', 'หน่วยงาน Foxtrot (ฮาเวน่า)', 3, 'o'], ['D015', 'Sales and marketing', 1, 'o'],
+    ['D010', 'Foxtrot', 1, 'p'], ['D012', 'Alpha', 4, 'p'], ['D013', 'The Echo', 3, 'p'], ['D014', 'Delta', 1, 'p'],
+    ['D017', 'Partner Rental', 7, 'p'], ['D018', 'Bravo, Bravo', 17, 'p'], ['D019', 'Charlie', 11, 'p'],
+];
+const FIRST = ['นายสมชาย', 'นางสาววิภา', 'นายธนากร', 'นางสาวพิมพ์ชนก', 'นายอนุชา', 'นายกิตติศักดิ์', 'นางสาวสุนิสา', 'นายปรีชา', 'นายวรวุฒิ', 'นางสาวกมลวรรณ', 'นายณัฐพล', 'นายสุรเชษฐ์', 'นางสาวอารีรัตน์', 'นายชัยวัฒน์', 'นายพงศกร', 'นางสาวจิราพร', 'นายเอกชัย', 'นายศุภชัย', 'นางสาวนันทนา', 'นายวีระพงษ์'];
+const LAST = ['ใจดี', 'ศรีสุข', 'ทองประเสริฐ', 'แก้วมณี', 'บุญมา', 'รักษ์ไทย', 'สายทอง', 'พรหมมา', 'อินทร์แก้ว', 'วงศ์สวัสดิ์', 'มีสุข', 'จันทร์เพ็ญ', 'เพชรรัตน์'];
+const NICK = ['ต้น', 'ฝน', 'บอล', 'พิม', 'โอ๊ต', 'เก่ง', 'นิด', 'ชา', 'วุฒิ', 'กิ๊ฟ', 'นัท', 'เชษฐ์', 'อ้อ', 'ชัย', 'กร', 'จิ๊บ', 'เอก', 'ภูมิ', 'นัน', 'วี'];
+const POS_P = ['PM', 'วิศวกรโครงการ (PE)', 'วิศวกร', 'โฟร์แมน', 'โฟร์แมน', 'เขียนแบบ', 'Survey', 'จป.วิชาชีพ', 'Admin Site', 'QS Engineer', 'ธุรการไซต์', 'โฟร์แมน', 'วิศวกร', 'นักศึกษาฝึกงาน', 'เขียนแบบ', 'โฟร์แมน', 'เจ้าหน้าที่สโตร์'];
+const POS_O = { D001: ['MD', 'MD', 'ผู้บริหาร', 'ผู้บริหาร'], D003: ['QS Engineer'], D004: ['เจ้าหน้าที่บัญชี'], D005: ['เจ้าหน้าที่สโตร์กลาง'], D006: ['เจ้าหน้าที่จัดซื้อ'], D007: ['เจ้าหน้าที่บุคคล'], D008: ['เจ้าหน้าที่ IT'], D009: ['พนักงานขับรถ'], D011: ['สถาปนิก', 'Sales and marketing', 'ธุรการ'], D015: ['Sales and marketing'], D002: ['วิศวกรโครงสร้าง'] };
+let n = 0;
+const PEOPLE = DEPTS.flatMap(([code, name, count, kind]) => Array.from({ length: count }, (_, i) => {
+    const k = n++;
+    const year = 51 + ((k * 7) % 19);
+    const st = year >= 69 && k % 3 !== 0 ? 'warn' : 'ok';
+    return {
+        code: String(year) + String(1 + (k % 31)).padStart(3, '0'), name: FIRST[k % FIRST.length] + ' ' + LAST[(k * 5) % LAST.length], nick: NICK[k % NICK.length],
+        pos: kind === 'p' ? POS_P[i % POS_P.length] : (POS_O[code][i] ?? POS_O[code][0]), dept: name, dcode: code, kind,
+        start: `${String(1 + (k * 3) % 28).padStart(2, '0')}/${String(1 + (k * 5) % 12).padStart(2, '0')}/25${year}`, years: 69 - year, st,
+        type: k % 17 === 5 ? 'เหมา' : k % 23 === 11 ? 'พาร์ทไทม์' : '',
+    };
+}));
+const ST = { ok: 'ทำงานอยู่', warn: 'ทดลองงาน', bad: 'พ้นสภาพ' };
+const icon = (id, cls = 'chev') => `<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
+const count = (list, st) => list.filter(p => p.st === st).length;
+
+// ---------- ชิ้นส่วนร่วม ----------
+const pageTop = () => `<div class="top"><h1>พนักงาน<small>${PEOPLE.length} คน</small></h1><button class="btn is-main">เพิ่มพนักงาน</button></div>`;
+const search = (ph, value = '') => `<label class="search"><svg aria-hidden="true"><use href="#i-search"/></svg><input type="search" placeholder="${ph}" value="${value}" aria-label="ค้นหาพนักงาน"></label>`;
+const tabs = (on = 0) => `<div class="tabs" role="tablist">${[['ทำงานอยู่', PEOPLE.length], ['ทดลองงาน', count(PEOPLE, 'warn')], ['พ้นสภาพ', 11], ['ทั้งหมด', PEOPLE.length + 11]]
+    .map(([t, c], i) => `<button class="tab ${i === on ? 'is-on' : ''}" role="tab" aria-selected="${i === on}">${t}<i>${c}</i></button>`).join('')}</div>`;
+const nameCell = p => `<a href="#">${p.name}</a><small>${p.nick}</small>${p.type ? `<span class="tag">${p.type}</span>` : ''}`;
+const startCell = p => `${p.start}<small>${p.years ? p.years + ' ปี' : 'ปีแรก'}</small>`;
+const box = on => `<span class="box ${on ? 'is-on' : ''}">${on ? icon('i-check', '') : ''}</span>`;
+const table = (list, { dept = false, tick = null } = {}) => `<table><thead><tr>${tick ? '<th class="c-tick"></th>' : ''}<th class="c-code">รหัส</th><th>ชื่อ-สกุล</th><th style="width:${dept ? 17 : 22}%">ตำแหน่ง</th>${dept ? '<th style="width:24%">หน่วยงาน</th>' : ''}<th class="c-start">เริ่มงาน</th><th class="c-st">สถานะ</th></tr></thead><tbody>${
+    list.map((p, i) => `<tr class="${tick?.includes(i) ? 'is-picked' : ''}">${tick ? `<td class="c-tick">${box(tick.includes(i))}</td>` : ''}<td class="c-code">${p.code}</td><td class="c-name">${nameCell(p)}</td><td class="c-pos">${p.pos}</td>${dept ? `<td class="c-dept">${p.dept}</td>` : ''}<td class="c-start">${startCell(p)}</td><td class="c-st"><span class="st ${p.st}">${ST[p.st]}</span></td></tr>`).join('')}</tbody></table>`;
+const rows = (list, dept = false) => `<div class="rows">${list.map(p => `<div class="row"><b>${p.name}<small>${p.nick}</small></b><span class="st ${p.st}">${ST[p.st]}</span><p>${p.code} · ${p.pos}${dept ? ' · ' + p.dept : ''}</p></div>`).join('')}</div>`;
+
+// ---------- แบบ A: รายชื่อแถวเดียว ----------
+const A = m => `${pageTop()}
+    <div class="tools">${search('ค้นหาชื่อ ชื่อเล่น รหัส หรือตำแหน่ง')}
+        <span class="pick"><small>หน่วยงาน</small><b>ทุกหน่วยงาน</b>${icon('i-down')}</span>${m ? '' : `<span class="pick"><small>ประเภท</small><b>ทั้งหมด</b>${icon('i-down')}</span>`}</div>
+    ${tabs()}
+    <div class="panel">${m ? rows(PEOPLE.slice(0, 9), true) : table(PEOPLE.slice(0, 15), { dept: true })}
+        <div class="foot"><span>แสดงครบ ${PEOPLE.length} คนในหน้าเดียว ไม่แบ่งหน้า</span><span>ภาพร่างตัดมา ${m ? 9 : 15} แถว</span></div></div>`;
+
+// ---------- แบบ B: หน่วยงานซ้าย รายชื่อขวา ----------
+const railItems = kind => DEPTS.filter(d => d[3] === kind).map(([code, name, c]) => `<button class="dept ${code === 'D018' ? 'is-on' : ''}"><span>${name}</span><i>${c}</i></button>`).join('');
+const B = m => {
+    const list = PEOPLE.filter(p => p.dcode === 'D018');
+    const head = `<div class="pane-head"><h2>Bravo, Bravo<small>D018 · โครงการก่อสร้าง · ${list.length} คน · ทดลองงาน ${count(list, 'warn')}</small></h2><div><button class="btn">ย้ายคนเข้า</button>${m ? '' : '<button class="btn">แก้ไขหน่วยงาน</button>'}</div></div>`;
+    if (m) {
+        return `${pageTop()}<div class="tools">${search('ค้นหาทุกหน่วยงาน')}<span class="pick"><small>หน่วยงาน</small><b>Bravo, Bravo</b>${icon('i-down')}</span></div>
+            <div class="panel">${head}${rows(list.slice(0, 8))}</div>`;
+    }
+    return `${pageTop()}<div class="tools">${search('ค้นหาชื่อ ชื่อเล่น รหัส หรือตำแหน่ง — ค้นทุกหน่วยงาน')}</div>
+        <div class="split"><nav class="rail" aria-label="หน่วยงาน"><button class="dept"><span>ทุกหน่วยงาน</span><i>${PEOPLE.length}</i></button>
+            <h3>สำนักงาน / ส่วนกลาง</h3>${railItems('o')}<h3>โครงการก่อสร้าง</h3>${railItems('p')}
+            <button class="btn is-quiet" style="justify-self:start;margin-top:6px">+ เพิ่มหน่วยงาน / โครงการใหม่</button></nav>
+        <div class="panel">${head}${table(list)}</div></div>`;
+};
+
+// ---------- แบบ C: จัดกลุ่มตามหน่วยงาน ----------
+const group = (code, m, open, tick) => {
+    const [, name] = DEPTS.find(d => d[0] === code);
+    const list = PEOPLE.filter(p => p.dcode === code);
+    const probation = count(list, 'warn');
+    return `<section class="group ${open ? 'is-open' : ''}"><button class="g-head" aria-expanded="${open}">${icon('i-chev')}<b>${name}</b><code>${code}</code><span>${list.length} คน${probation ? `<em>ทดลองงาน ${probation}</em>` : ''}</span></button>${m ? rows(list.slice(0, 5)) : table(list.slice(0, 9), { tick })}</section>`;
+};
+const C = m => `${pageTop()}
+    <div class="tools">${search('ค้นหาชื่อ ชื่อเล่น รหัส หรือตำแหน่ง')}${m ? '' : '<button class="btn">กางทั้งหมด</button><button class="btn">พับทั้งหมด</button>'}</div>
+    ${tabs()}
+    <h2 class="kind">สำนักงาน / ส่วนกลาง · 38 คน</h2>
+    <div class="panel">${group('D001', m, false)}${group('D003', m, false)}${group('D007', m, !m, [])}${group('D009', m, false)}</div>
+    <h2 class="kind">โครงการก่อสร้าง · 44 คน</h2>
+    <div class="panel">${group('D017', m, false)}${group('D018', m, true, [1, 2, 5])}${group('D019', m, false)}</div>
+    <div class="bulk"><b>เลือก 3 คน</b><span>จาก Bravo, Bravo</span><button class="btn">ย้ายหน่วยงาน…</button><button class="btn is-quiet">ยกเลิก</button></div>`;
+
+const MOCKS = [
+    ['A', 'รายชื่อแถวเดียว', 'ทุกคนในตารางเดียว แถวเตี้ย 6 คอลัมน์ · ค้นหาและตัวกรองอยู่บนหน้าตลอด', A],
+    ['B', 'หน่วยงานซ้าย รายชื่อขวา', 'เลือกหน่วยงาน/โครงการจากแถบซ้าย แล้วเห็นคนของที่นั่น · ย้ายคนและแก้หน่วยงานได้จากหน้านี้', B],
+    ['C', 'จัดกลุ่มตามหน่วยงาน', 'หน้าเดียว แบ่งเป็นกลุ่มกางพับได้เหมือนตารางเวลา · ติ๊กหลายคนแล้วย้ายหน่วยงานพร้อมกัน', C],
+];
+document.getElementById('app').innerHTML = MOCKS.map(([k, title, sub, fn]) => `<section class="mock" id="mock-${k}"><div class="mock-tag"><b>แบบ ${k} — ${title}</b><span>${sub}</span></div>
+    <div class="pair"><div class="screen">${fn(false)}</div><div class="phone">${fn(true)}</div></div></section>`).join('');
+</script>
+</body>
+</html>
